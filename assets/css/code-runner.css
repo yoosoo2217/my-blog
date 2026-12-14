@@ -1,5 +1,5 @@
 /* Code Runner UI — reuses the Windows 95 theme's own button/panel look
-   (see _sass/_main.scss: #c0bec0 grey, #fbfaf7 highlight, ridge/groove
+   (see _sass/_main.scss: #c0bec0 grey, #ffffff highlight, ridge/groove
    borders) so it doesn't clash with the rest of the site. */
 
 .code-runner-wrap {
@@ -13,7 +13,7 @@
 	gap: 6px;
 	background: #c0bec0;
 	border: 2px solid;
-	border-color: #fbfaf7 #000000 #000000 #fbfaf7;
+	border-color: #ffffff #000000 #000000 #ffffff;
 	border-bottom: none;
 	padding: 2px 6px;
 	font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -28,7 +28,7 @@
 .code-runner-btn {
 	background: #c0bec0;
 	border: 2px solid;
-	border-color: #fbfaf7 #000000 #000000 #fbfaf7;
+	border-color: #ffffff #000000 #000000 #ffffff;
 	font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 11px;
 	padding: 1px 8px;
@@ -38,7 +38,7 @@
 }
 
 .code-runner-btn:active {
-	border-color: #000000 #fbfaf7 #fbfaf7 #000000;
+	border-color: #000000 #ffffff #ffffff #000000;
 }
 
 .code-runner-btn[disabled] {
@@ -50,15 +50,15 @@
 	margin: 0 0 15px 0;
 	border: 2px solid;
 	border-style: ridge groove groove ridge;
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 	background: #000000;
 	max-width: 100%;
 	overflow: hidden;
 }
 
 .code-runner-console-title {
-	background: #000080;
-	color: #fbfaf7;
+	background: #000000;
+	color: #ffffff;
 	font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 11px;
 	font-weight: bold;
@@ -71,7 +71,7 @@
 .code-runner-clear-btn {
 	background: #c0bec0;
 	border: 2px solid;
-	border-color: #fbfaf7 #000000 #000000 #fbfaf7;
+	border-color: #ffffff #000000 #000000 #ffffff;
 	font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 10px;
 	padding: 0 4px;
@@ -80,7 +80,7 @@
 }
 
 .code-runner-clear-btn:active {
-	border-color: #000000 #fbfaf7 #fbfaf7 #000000;
+	border-color: #000000 #ffffff #ffffff #000000;
 }
 
 .code-runner-output {

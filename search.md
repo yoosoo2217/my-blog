@@ -15,10 +15,10 @@ show_profile: true
       max-width:400px;
       padding:6px 8px;
       box-sizing:border-box;
-      background:#fbfaf7;
+      background:#ffffff;
       border-width:2px;
       border-style:ridge groove groove ridge;
-      border-color:#7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+      border-color:#7f7d7f #ffffff #ffffff #7f7d7f;
       font-family:Tahoma, 'MS Sans Serif', Geneva, Verdana, sans-serif;
       font-size:13px;
     "
@@ -33,7 +33,7 @@ show_profile: true
 
 <style>
   #search-results mark {
-    background: #0a246a;
+    background: #000000;
     color: #ffffff;
     padding: 0 1px;
   }

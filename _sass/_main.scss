@@ -2,7 +2,7 @@
 $font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
 body {
-	background: #4f8a8b;
+	background: #e4e4e4;
 	font-family: $font-sans;
 	font-size: 13px;
 	line-height: 1.25;
@@ -14,7 +14,7 @@ body {
 // The same two border-color pairs already show up all over this file
 // (raised buttons/panels, sunken/etched panels) — named here so new UI
 // (tabs, group boxes) can reuse them instead of re-deriving the colors.
-$win95-highlight: #fbfaf7;
+$win95-highlight: #ffffff;
 $win95-shadow: #7f7d7f;
 $win95-darkshadow: #404040;
 
@@ -107,8 +107,8 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	width: 6px;
 	height: 6px;
 	margin: 0 9px 0 1px;
-	background: #0a246a;
-	box-shadow: 7px 0 0 #4f8a8b, 0 7px 0 #4f8a8b, 7px 7px 0 #0a246a;
+	background: #000000;
+	box-shadow: 7px 0 0 #e4e4e4, 0 7px 0 #e4e4e4, 7px 7px 0 #000000;
 	// The shadows extend the logo 7px down and right of this 6px box, so lift
 	// the box by half of that to center the visible logo on the button.
 	transform: translateY(-3.5px);
@@ -179,7 +179,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .win95-home-icon {
 	font-size: 16px;
 	line-height: 1;
-	color: #0a246a;
+	color: #000000;
 	font-weight: 700;
 	// The ⌂ glyph sits low in its line box; nudge it up to the button's center.
 	transform: translateY(-1px);
@@ -218,7 +218,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 		width: 22px;
 		box-sizing: border-box;
 		padding: 8px 0;
-		background: #0a246a;
+		background: #000000;
 		color: #ffffff;
 		font-size: 13px;
 		font-weight: 700;
@@ -243,7 +243,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 		font-size: 13px;
 	}
 	li a:hover, li a:focus {
-		background: #0a246a;
+		background: #000000;
 		color: #ffffff;
 	}
 }
@@ -291,7 +291,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	}
 
 	tbody tr:hover {
-		background: #0a246a;
+		background: #000000;
 
 		td, a {
 			color: #ffffff;
@@ -312,7 +312,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .win95-weekflow {
 	border: 1px solid #7f7d7f;
 	box-shadow: inset 1px 1px 0 #ffffff;
-	background: #fbfaf7;
+	background: #ffffff;
 	margin: 1rem 10px 2rem;
 	padding: 26px 30px 24px;
 	box-sizing: border-box;
@@ -334,12 +334,12 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .win95-weekflow-title {
 	font-weight: 700;
 	font-size: 14px;
-	color: #0a246a;
+	color: #000000;
 	flex: 1 1 auto;
 }
 .win95-weekflow-all {
 	font-size: 11px;
-	color: #0a246a;
+	color: #000000;
 	text-decoration: none;
 	flex-shrink: 0;
 }
@@ -362,7 +362,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	margin-bottom: 18px;
 }
 .win95-weekflow-current .win95-weekflow-weeklabel {
-	color: #0a246a;
+	color: #000000;
 }
 .win95-weekflow-range {
 	font-weight: 400;
@@ -407,8 +407,8 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	box-sizing: border-box;
 }
 .win95-weekflow-current .win95-weekflow-node {
-	background: #0a246a;
-	border-color: #0a246a;
+	background: #000000;
+	border-color: #000000;
 }
 .win95-weekflow-date {
 	font-size: 12px;
@@ -416,7 +416,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	color: #7f7d7f;
 }
 .win95-weekflow-current .win95-weekflow-date {
-	color: #0a246a;
+	color: #000000;
 }
 .win95-weekflow-post-title {
 	font-size: 13px;
@@ -454,7 +454,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	margin: 20px auto;
 	background: #c0bec0;
 	border: 0.8px solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 	padding: 2px 0;
 	box-sizing: border-box;
 }
@@ -532,7 +532,7 @@ $win95-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 		height: 11px;
 		float: right;
 		border: 0.8px solid;
-		border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+		border-color: #ffffff #404040 #404040 #ffffff;
 
 		span {
 			font-size: 11px;
@@ -576,10 +576,10 @@ ul.topbar {
 	}
 }
 .post_list, .tag_list, .post_content {
-	background: #fbfaf7;
+	background: #ffffff;
 	border-width: 1px;
 	border-style: solid;
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 }
 .post_list {
 	width: 70.2%;
@@ -649,7 +649,7 @@ ul.topbar {
     padding:0 0 0 2px;
 }
 #tag-list li a {
-    background: #fbfaf7;
+    background: #ffffff;
     display:block;
 }
 #tag-list li ul li {
@@ -689,19 +689,19 @@ ul.topbar {
 	}
 
 	a {
-		color: #0000ff;
+		color: #000000;
 		margin-bottom: 15px;
 	}
 	// Plain links inside post text: site navy with a dotted underline, and the
 	// same navy/white highlight as the explorer on hover. Classed links (home
 	// page lists, buttons) keep their own styles.
 	a:not([class]) {
-		color: #0a246a;
+		color: #000000;
 		text-decoration: underline dotted;
 		text-underline-offset: 3px;
 	}
 	a:not([class]):hover {
-		background: #0a246a;
+		background: #000000;
 		color: #ffffff;
 		text-decoration: none;
 	}
@@ -808,7 +808,7 @@ ul.topbar {
 			fill: #f3cfd3 !important;
 		}
 		.node.cy-mm-local rect {
-			fill: #d5d5ee !important;
+			fill: #e6e6e6 !important;
 		}
 		.node.cy-mm-remote rect {
 			fill: #bfe0c9 !important;
@@ -826,21 +826,21 @@ ul.topbar {
 		.edgePath .path,
 		.messageLine0,
 		.messageLine1 {
-			stroke: #0a246a;
+			stroke: #000000;
 			stroke-width: 1px !important;
 		}
 		.arrowheadPath,
 		.marker,
 		marker path {
-			fill: #0a246a;
-			stroke: #0a246a;
+			fill: #000000;
+			stroke: #000000;
 		}
 
 		// Arrow labels: quiet gray text on the page color, so the line does not
 		// run through the letters; git commands are tinted navy.
 		.edgeLabel rect,
 		.edgeLabel .background {
-			fill: #fbfaf7;
+			fill: #ffffff;
 			stroke: none !important;
 			opacity: 1;
 		}
@@ -851,13 +851,13 @@ ul.topbar {
 		// A page-colored halo around the label text clears the line behind it.
 		.edgeLabel text {
 			paint-order: stroke;
-			stroke: #fbfaf7;
+			stroke: #ffffff;
 			stroke-width: 6px;
 			stroke-linejoin: round;
 		}
 		.edgeLabel.cy-mm-cmd text,
 		.edgeLabel.cy-mm-cmd tspan {
-			fill: #0a246a;
+			fill: #000000;
 		}
 	}
 
@@ -874,7 +874,7 @@ ul.topbar {
 			align-items: center;
 			justify-content: space-between;
 			padding: 2px 4px 2px 6px;
-			background: #0a246a;
+			background: #000000;
 			color: #ffffff;
 			font-family: $font-sans;
 			font-size: 12px;
@@ -884,14 +884,14 @@ ul.topbar {
 			margin-top: 2px;
 			background: #ffffff;
 			border: 0.8px solid;
-			border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+			border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 			box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #c0bec0;
 			overflow-x: auto;
 		}
 		.mermaid {
 			margin: 0;
 			padding: 12px 8px;
-			background: #fbfaf7;
+			background: #ffffff;
 		}
 		pre {
 			margin: 0;
@@ -907,7 +907,7 @@ ul.topbar {
 		// bottom/right edge, plus a second inner shade line.
 		background: #ffffff;
 		border: 0.8px solid;
-		border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+		border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 		border-radius: 0;
 		box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #c0bec0;
 		overflow-x: auto;
@@ -999,7 +999,7 @@ ul.topbar {
 	}
 }
 .hljs {
-	background: #fbfaf7;
+	background: #ffffff;
 }
 .footer {
 	font-size: 12px;
@@ -1009,7 +1009,7 @@ ul.topbar {
 		text-align: center;
 
 		a {
-			color: #24244a;
+			color: #111111;
 		}
 	}
 }
@@ -1127,7 +1127,7 @@ ul.topbar {
 		}
 		a:hover,
 		a:focus {
-			background: #0a246a;
+			background: #000000;
 			color: #ffffff;
 			outline: 0;
 		}
@@ -1194,7 +1194,7 @@ ul.topbar {
 	}
 	a:hover,
 	a:focus {
-		background: #0a246a;
+		background: #000000;
 		color: #ffffff;
 	}
 	img {
@@ -1226,7 +1226,7 @@ ul.topbar {
 .win95-progress-fill {
 	width: 0;
 	height: 100%;
-	background: #0a246a;
+	background: #000000;
 }
 .win95-postbar-modified {
 	color: #555555;
@@ -1348,14 +1348,14 @@ ul.topbar {
 	background-color: #cccccc;
 	border-width: 1px;
 	border-style: solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 } /* this will style the thumb, ignoring the track */
  
 ::-webkit-scrollbar-button {
 	background-color: #cccccc;
 	border-width: 1px;
 	border-style: solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 	background-position: center center;
 	background-repeat: no-repeat;
 
@@ -1427,13 +1427,13 @@ html.win95-no-window-anim {
 // File-explorer folder selection — reuses the same navy/white highlight
 // the Explorer-style post table already uses on hover, rather than
 // inventing a new "selected" look or a new open-folder icon asset.
-// #tag-list li a already sets its own background (#fbfaf7) with an ID
+// #tag-list li a already sets its own background (#ffffff) with an ID
 // selector, which otherwise beats a plain class selector here and left
 // the selected state's white text sitting on that same near-white
 // background instead of the intended navy — so this also has to be
 // scoped under #tag-list to actually win.
 #tag-list .win95-folder.win95-folder-selected > a {
-	background: #0a246a;
+	background: #000000;
 	color: #ffffff;
 }
 
@@ -1450,7 +1450,7 @@ html.win95-no-window-anim {
 	position: fixed;
 	inset: 0;
 	z-index: 10000;
-	background: #4f8a8b;
+	background: #e4e4e4;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1468,7 +1468,7 @@ html.win95-no-window-anim {
 	box-sizing: border-box;
 	padding: 26px 32px 28px;
 	border: 0.8px solid;
-	border-color: #fbfaf7 #7f7d7f #7f7d7f #fbfaf7;
+	border-color: #ffffff #7f7d7f #7f7d7f #ffffff;
 	box-shadow: 0 0 0 1px #000000;
 	font-size: 14px;
 	line-height: 1.8;
@@ -1812,7 +1812,7 @@ ul.win95-postbar {
 }
 .win95-toc-list li a:hover,
 .win95-toc-list li a:focus {
-	background: #0a246a;
+	background: #000000;
 	color: #ffffff;
 }
 
@@ -1823,7 +1823,7 @@ ul.win95-postbar {
 	gap: 6px;
 	background: #000000;
 	border: 0.8px solid;
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 	padding: 4px 8px;
 }
 .win95-hitcounter img {
@@ -1943,7 +1943,7 @@ ul.win95-postbar > li + li {
 .home-progress-fill {
 	width: 0;
 	height: 100%;
-	background: #0a246a;
+	background: #000000;
 }
 .post_content .home-section {
 	margin: 28px 10px 8px;
@@ -2047,9 +2047,9 @@ ul.win95-postbar > li + li {
 .win95-cal-grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	background: #fbfaf7;
+	background: #ffffff;
 	border: 0.8px solid;
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 	padding: 2px 4px 6px;
 	text-align: center;
 }
@@ -2085,12 +2085,12 @@ ul.win95-postbar > li + li {
 	width: 5px;
 	height: 5px;
 	margin-left: -2.5px;
-	background: #0a246a;
+	background: #000000;
 }
 .win95-cal-cell.is-today { outline: 1px dotted #000; outline-offset: -2px; }
 .win95-cal-cell.is-selected,
 .win95-cal-cell.is-selected:hover {
-	background: #0a246a;
+	background: #000000;
 	color: #fff;
 }
 .win95-cal-cell.is-selected::after { background: #fff; }
@@ -2099,9 +2099,9 @@ ul.win95-postbar > li + li {
 	box-sizing: border-box;
 	text-align: left;
 	margin-top: 3px;
-	background: #fbfaf7;
+	background: #ffffff;
 	border: 0.8px solid;
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 	font-size: 12px;
 }
 .win95-cal-hint,
@@ -2141,7 +2141,7 @@ ul.win95-postbar > li + li {
 	text-decoration: none;
 }
 .win95-cal-selected .win95-cal-files a img { display: block; margin: 0; width: 16px; height: 16px; flex-shrink: 0; image-rendering: pixelated; }
-.win95-cal-selected .win95-cal-files a:hover { background: #0a246a; color: #fff; }
+.win95-cal-selected .win95-cal-files a:hover { background: #000000; color: #fff; }
 
 // --- Post reading view: heading / meta / table hierarchy ---------------------
 // Spacing and weight only (no new colors or decorations). Placed last so it
@@ -2287,7 +2287,7 @@ ul.win95-postbar {
 		cursor: pointer;
 
 		input {
-			accent-color: #0a246a;
+			accent-color: #000000;
 			cursor: pointer;
 		}
 	}
@@ -2317,7 +2317,7 @@ ul.win95-postbar {
 			box-shadow: inset 1px 1px 0 $win95-darkshadow;
 		}
 		input {
-			accent-color: #0a246a;
+			accent-color: #000000;
 		}
 	}
 	.quiz-check {
@@ -2346,7 +2346,7 @@ ul.win95-postbar {
 	}
 	.quiz-tag {
 		padding: 1px 8px;
-		background: #0a246a;
+		background: #000000;
 		color: #ffffff;
 		font-size: 11px;
 		font-weight: 700;
@@ -2364,7 +2364,7 @@ ul.win95-postbar {
 	.quiz-progress-fill {
 		width: 0;
 		height: 100%;
-		background: #0a246a;
+		background: #000000;
 	}
 	.quiz-q {
 		margin: 0 0 12px;
@@ -2423,7 +2423,7 @@ ul.win95-postbar {
 			word-break: break-word;
 		}
 		&.is-correct {
-			background: #0a246a;
+			background: #000000;
 			color: #ffffff;
 			@include win95-tb-pressed();
 		}
@@ -2443,7 +2443,7 @@ ul.win95-postbar {
 		border: 0.8px solid;
 		border-color: $win95-shadow $win95-highlight $win95-highlight $win95-shadow;
 		box-shadow: inset 1px 1px 0 $win95-darkshadow, inset -1px -1px 0 #c0bec0;
-		border-left: 4px solid #0a246a;
+		border-left: 4px solid #000000;
 
 		&.is-wrong {
 			border-left-color: #800000;
@@ -2505,7 +2505,7 @@ ul.win95-postbar {
 			white-space: pre-wrap;
 		}
 		.quiz-wrong-a {
-			color: #0a246a;
+			color: #000000;
 		}
 	}
 }

@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
 	<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/atom-one-light.css">
     {% if page.title or page.title == 'me' %}
         <title>{{ page.title }}</title>
@@ -190,6 +191,12 @@
 				</li>
 			</ul>
 			<div class="post_content">
+				{% if page.date %}
+				<header class="post_head">
+					<h1 class="post_head-title">{{ page.title }}</h1>
+					<p class="post_head-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.last_modified_at %}<span> · 수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</span>{% endif %}{% for tag in page.tags %}<span class="post_head-tag">{{ tag }}</span>{% endfor %}</p>
+				</header>
+				{% endif %}
         		{{ content }}
 				{% if page.title %}
 					{% include donate.html %}
@@ -526,20 +533,20 @@
 				fontFamily: 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
 				themeVariables: {
 					fontSize: '14px',
-					background: '#fbfaf7',
+					background: '#ffffff',
 					primaryColor: '#f4f4f4',
 					primaryTextColor: '#000000',
 					primaryBorderColor: '#7f7d7f',
 					secondaryColor: '#f4f4f4',
-					tertiaryColor: '#fbfaf7',
+					tertiaryColor: '#ffffff',
 					mainBkg: '#f4f4f4',
 					nodeBorder: '#7f7d7f',
-					lineColor: '#0a246a',
+					lineColor: '#000000',
 					textColor: '#000000',
 					titleColor: '#000000',
-					clusterBkg: '#fbfaf7',
+					clusterBkg: '#ffffff',
 					clusterBorder: '#7f7d7f',
-					edgeLabelBackground: '#fbfaf7',
+					edgeLabelBackground: '#ffffff',
 					noteBkgColor: '#f4f4f4',
 					noteBorderColor: '#7f7d7f',
 					noteTextColor: '#000000',
@@ -547,14 +554,14 @@
 					actorBorder: '#7f7d7f',
 					actorTextColor: '#000000',
 					actorLineColor: '#b0aeb0',
-					signalColor: '#0a246a',
+					signalColor: '#000000',
 					signalTextColor: '#000000',
 					labelBoxBkgColor: '#f4f4f4',
 					labelBoxBorderColor: '#7f7d7f',
 					labelTextColor: '#000000',
 					loopTextColor: '#000000',
 					activationBkgColor: '#e6e6f5',
-					activationBorderColor: '#0a246a',
+					activationBorderColor: '#000000',
 					sequenceNumberColor: '#ffffff'
 				},
 				// Curved edges keep opposite arrows (push / pull) apart; extra
@@ -602,7 +609,7 @@
 					var bw = parseFloat(rc.getAttribute('width')), bh = parseFloat(rc.getAttribute('height'));
 					if (isNaN(bx) || isNaN(by) || isNaN(bw) || isNaN(bh)) { continue; }
 					var edges = [
-						{ d: 'M' + (bx + 0.5) + ',' + (by + bh - 0.5) + 'L' + (bx + 0.5) + ',' + (by + 0.5) + 'L' + (bx + bw - 0.5) + ',' + (by + 0.5), c: '#fbfaf7' },
+						{ d: 'M' + (bx + 0.5) + ',' + (by + bh - 0.5) + 'L' + (bx + 0.5) + ',' + (by + 0.5) + 'L' + (bx + bw - 0.5) + ',' + (by + 0.5), c: '#ffffff' },
 						{ d: 'M' + (bx + 1.5) + ',' + (by + bh - 1.5) + 'L' + (bx + 1.5) + ',' + (by + 1.5) + 'L' + (bx + bw - 1.5) + ',' + (by + 1.5), c: '#e8e4e8' },
 						{ d: 'M' + (bx + 1.5) + ',' + (by + bh - 1.5) + 'L' + (bx + bw - 1.5) + ',' + (by + bh - 1.5) + 'L' + (bx + bw - 1.5) + ',' + (by + 1.5), c: '#7f7d7f' },
 						{ d: 'M' + (bx + 0.5) + ',' + (by + bh - 0.5) + 'L' + (bx + bw - 0.5) + ',' + (by + bh - 0.5) + 'L' + (bx + bw - 0.5) + ',' + (by + 0.5), c: '#000000' }

@@ -131,7 +131,7 @@
 		</div>
 		<div class="cy-body cy-visitors-body">
 			<img
-				src="https://api.visitorbadge.io/api/visitors?path=yoosoo2217%2Fmy-blog&label=VISITORS"
+				src="https://api.visitorbadge.io/api/visitors?path=yoosoo2217%2Fmy-blog&label=VISITORS&labelColor=%23555555&countColor=%23000000"
 				alt="방문자 수"
 			>
 		</div>
@@ -188,7 +188,7 @@
 		if (!seek) { return; }
 		percent = Math.max(0, Math.min(100, percent));
 		seek.style.background =
-			'linear-gradient(to right, #0a246a 0%, #0a246a ' + percent + '%, #ffffff ' + percent + '%, #ffffff 100%)';
+			'linear-gradient(to right, #000000 0%, #000000 ' + percent + '%, #ffffff ' + percent + '%, #ffffff 100%)';
 	}
 
 	// Refreshes the seek bar/time display from audio.currentTime directly,
@@ -516,8 +516,8 @@
 <style>
 /* Left sidebar: one small design system. Only the outer window frame and the
    title bar are Win95; everything inside is flat (no nested bevels). Colors:
-   navy #0a246a (title bars, active state), gray #c0bec0 (window), off-white
-   #fbfaf7 (content), black text, #7f7d7f for muted text and dividers. */
+   navy #000000 (title bars, active state), gray #c0bec0 (window), off-white
+   #ffffff (content), black text, #7f7d7f for muted text and dividers. */
 .cy-sidebar {
 	flex: 0 0 280px;
 	width: 280px;
@@ -549,7 +549,7 @@
 	box-sizing: border-box;
 	background: #c0bec0;
 	border: 1px solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 	box-shadow: inset -1px -1px 0 #7f7d7f;
 	padding: 2px;
 }
@@ -563,7 +563,7 @@
 	justify-content: space-between;
 	min-height: 24px;
 	padding: 2px 4px 2px 6px;
-	background: #0a246a;
+	background: #000000;
 	color: #ffffff;
 	font-size: 12px;
 	font-weight: bold;
@@ -588,7 +588,7 @@
 	background: #c0bec0;
 	color: #000000;
 	border: 1px solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 	font-size: 8px;
 	font-weight: bold;
 	line-height: 1;
@@ -597,7 +597,7 @@
 .cy-body {
 	margin-top: 2px;
 	padding: 14px 12px;
-	background: #fbfaf7;
+	background: #ffffff;
 	box-sizing: border-box;
 }
 
@@ -629,7 +629,7 @@
 	font-size: 20px;
 	font-weight: 700;
 	line-height: 1.15;
-	color: #0a246a;
+	color: #000000;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -695,7 +695,7 @@
 	cursor: pointer;
 }
 .cy-sublink:hover {
-	color: #0a246a;
+	color: #000000;
 }
 
 /* --- Mini guestbook (inside TODAY IS) ----------------------------------- */
@@ -722,7 +722,7 @@
 	background: #c0bec0;
 	color: #000000;
 	border: 1px solid;
-	border-color: #fbfaf7 #7f7d7f #7f7d7f #fbfaf7;
+	border-color: #ffffff #7f7d7f #7f7d7f #ffffff;
 }
 .cy-mg-title {
 	font-size: 15px;
@@ -735,7 +735,7 @@
 .cy-mg-all {
 	margin-left: auto;
 	font-size: 12px;
-	color: #0a246a;
+	color: #000000;
 	text-decoration: none;
 }
 .cy-mg-all:hover {
@@ -764,7 +764,7 @@
 	border-color: #e0475b;
 }
 .cy-mg-input:focus {
-	outline: 1px dotted #0a246a;
+	outline: 1px dotted #000000;
 	outline-offset: -4px;
 }
 .cy-mg-submit {
@@ -775,7 +775,7 @@
 	background: #c0bec0;
 	color: #000000;
 	border: 0.8px solid;
-	border-color: #fbfaf7 #404040 #404040 #fbfaf7;
+	border-color: #ffffff #404040 #404040 #ffffff;
 	box-shadow: inset -1px -1px 0 #7f7d7f;
 	font-family: inherit;
 	font-size: 13px;
@@ -788,7 +788,7 @@
 }
 .cy-mg-submit:active,
 .cy-mg-submit[disabled] {
-	border-color: #404040 #fbfaf7 #fbfaf7 #404040;
+	border-color: #404040 #ffffff #ffffff #404040;
 	box-shadow: inset 1px 1px 0 #7f7d7f;
 }
 .cy-mg-submit[disabled] {
@@ -820,7 +820,7 @@
 	word-break: keep-all;
 	overflow-wrap: break-word;
 }
-.cy-mg-status.is-ok { color: #0a246a; }
+.cy-mg-status.is-ok { color: #000000; }
 .cy-mg-status.is-error { color: #e0475b; }
 /* Recent messages: no box, only thin dividers between rows. */
 .cy-mg-list {
@@ -1022,14 +1022,14 @@
 	background: #c0bec0;
 	color: #000000;
 	border: 1px solid;
-	border-color: #fbfaf7 #7f7d7f #7f7d7f #fbfaf7;
+	border-color: #ffffff #7f7d7f #7f7d7f #ffffff;
 }
 .cy-mp-btn-main:hover {
 	background: #d2d0d2;
-	border-color: #fbfaf7 #7f7d7f #7f7d7f #fbfaf7;
+	border-color: #ffffff #7f7d7f #7f7d7f #ffffff;
 }
 .cy-mp-btn-main:active {
-	border-color: #7f7d7f #fbfaf7 #fbfaf7 #7f7d7f;
+	border-color: #7f7d7f #ffffff #ffffff #7f7d7f;
 }
 .cy-mp-btn-icon {
 	width: 20px;
@@ -1038,9 +1038,9 @@
 }
 .cy-mp-btn-toggle-on,
 .cy-mp-btn-toggle-on:hover {
-	background: #0a246a;
+	background: #000000;
 	color: #ffffff;
-	border-color: #0a246a;
+	border-color: #000000;
 }
 .cy-mp-vol-row {
 	display: flex;
@@ -1071,7 +1071,7 @@
 .cy-mp-vol-fill {
 	width: 70%;
 	height: 100%;
-	background: #0a246a;
+	background: #000000;
 }
 
 /* --- Hit Counter ------------------------------------------------------- */

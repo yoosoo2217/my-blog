@@ -1,0 +1,672 @@
+// --- Portfolio skin -------------------------------------------------------
+// Keeps the Windows 95 layout and widgets, but restyles the surface to match
+// the portfolio site: white desktop, flat 2px black frames, solid black
+// title bars, hard offset shadows, Sora for Latin headings.
+$pf-ink: #000000;
+$pf-paper: #ffffff;
+$pf-mute: #5f5f5f;
+$pf-line: #d9d9d9;
+$pf-font-display: "Sora", "Pretendard", -apple-system, sans-serif;
+
+body {
+	background: #f4f4f4;
+	background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+	background-size: 22px 22px;
+	color: $pf-ink;
+}
+
+// Windows: flat frame + hard shadow instead of the bevel
+.wrapper,
+.content,
+.cy-window,
+.cy-music-window,
+.cy-visitors-window,
+.win95-start-menu {
+	background: $pf-paper !important;
+	border: 2px solid $pf-ink !important;
+	box-shadow: 6px 6px 0 $pf-ink !important;
+	border-radius: 0 !important;
+}
+
+// Title bars
+.default_title,
+.post_title,
+.cy-titlebar {
+	background: $pf-ink !important;
+	color: $pf-paper !important;
+	font-family: $pf-font-display;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	border: 0 !important;
+}
+.default_title h1,
+.post_title h1,
+.cy-title-text {
+	font-family: $pf-font-display;
+	font-weight: 700;
+	color: $pf-paper !important;
+}
+
+// Title-bar buttons (_ ▢ ×): flat white squares
+.cy-title-btn,
+.default_title .btn,
+.post_title .btn {
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+	border: 1px solid $pf-paper !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+}
+
+// Buttons inside windows: flat, black, invert on hover
+.content button,
+.wrapper button,
+.cy-mg-submit,
+.cy-mp-btn,
+.win95-cal-nav,
+.win95-toc-toggle,
+.post_nav-btn,
+.win95-boot-enter {
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+	border: 1.5px solid $pf-ink !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	transition: background 0.12s, color 0.12s;
+}
+.content button:hover,
+.wrapper button:hover,
+.cy-mg-submit:hover,
+.cy-mp-btn:hover,
+.post_nav-btn:hover,
+.win95-boot-enter:hover {
+	background: $pf-ink !important;
+	color: $pf-paper !important;
+}
+
+// Inputs and sunken panels: thin black line instead of the etched bevel
+.content input,
+.content textarea,
+.content select,
+.cy-window input,
+.cy-window textarea {
+	border: 1.5px solid $pf-ink !important;
+	box-shadow: none !important;
+	background: $pf-paper !important;
+}
+
+// Section labels (STUDY PROGRESS, QUIZ …) in the portfolio's heading face
+.content h2,
+.content h3,
+.post_content h2,
+.post_content h3 {
+	font-family: $pf-font-display;
+	letter-spacing: -0.01em;
+}
+
+// Progress bars: solid black fill on a light track
+.home-progress-fill,
+.win95-progress-fill,
+.win95-boot-bar-fill,
+.cy-mp-vol-fill {
+	background: $pf-ink !important;
+}
+
+// Links in posts: black with an underline, like the portfolio
+.post_content a {
+	color: $pf-ink;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.post_content a:hover {
+	background: $pf-ink;
+	color: $pf-paper;
+	text-decoration: none;
+}
+
+// Taskbar: black bar, white flat buttons
+.win95-taskbar {
+	background: $pf-ink !important;
+	border-top: 0 !important;
+	box-shadow: none !important;
+}
+.win95-start-btn,
+.win95-home-btn,
+.win95-taskbar-window,
+.win95-clock {
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+	border: 1px solid $pf-paper !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	font-weight: 600;
+}
+.win95-start-btn {
+	font-family: $pf-font-display;
+	font-weight: 700;
+}
+.win95-start-icon {
+	background: $pf-ink !important;
+}
+.win95-clock {
+	background: transparent !important;
+	color: $pf-paper !important;
+	border-color: #444 !important;
+}
+
+// Sidebar guestbook header and explorer column headers: white with a black rule
+.cy-mg-head {
+	background: $pf-paper !important;
+	border: 0 !important;
+	border-bottom: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+}
+.post_content blockquote {
+	border-left: 4px solid $pf-ink;
+}
+
+// --- Home window -----------------------------------------------------------
+// Same components as before; typography and surfaces follow the portfolio:
+// "Study Progress" style headings, big numbers, flat black frames.
+.post_content .home-section {
+	margin: 44px 10px 16px;
+	padding: 0 0 10px;
+	border-bottom: 2px solid $pf-ink;
+	font-family: $pf-font-display;
+	font-size: 24px;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	color: $pf-ink;
+
+	b {
+		font-weight: 800;
+	}
+}
+.post_content .home-section:first-of-type {
+	margin-top: 18px;
+}
+
+// Progress: big day count, thick flat bar
+.post_content .home-progress-text {
+	font-family: $pf-font-display;
+	font-size: 22px;
+	color: $pf-ink;
+
+	strong {
+		font-size: 52px;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+}
+.home-progress-pct {
+	display: inline-block;
+	margin-left: 10px;
+	padding: 2px 8px;
+	background: $pf-ink;
+	color: $pf-paper;
+	font: 700 12px $pf-font-display;
+	vertical-align: middle;
+}
+.home-progress-bar {
+	max-width: none;
+	height: 18px;
+	border: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+	background: $pf-paper;
+}
+
+// Quiz: black call-to-action like the portfolio buttons
+.quiz-home {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 0 10px;
+	padding: 18px 20px;
+	border: 2px solid $pf-ink;
+}
+.post_content .quiz-home-text {
+	margin: 0;
+	font-size: 15px;
+	color: $pf-mute;
+}
+.quiz-home .quiz-btn,
+.quiz-home .quiz-btn-primary {
+	background: $pf-ink !important;
+	color: $pf-paper !important;
+	border: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	padding: 10px 18px !important;
+	font: 700 14px $pf-font-display;
+	text-decoration: none !important;
+}
+.quiz-home .quiz-btn:hover {
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+}
+
+// Recent study log: black header row, quiet row lines, row inverts on hover
+.win95-explorer-list {
+	border: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+
+	thead th {
+		background: $pf-ink !important;
+		color: $pf-paper !important;
+		border-bottom: 0 !important;
+		font: 600 12px $pf-font-display;
+		letter-spacing: 0;
+	}
+	tbody td {
+		border-bottom: 1px solid $pf-line;
+		padding: 10px 12px;
+	}
+	tbody tr {
+		cursor: pointer;
+	}
+	tbody tr:hover td,
+	tbody tr:hover td a {
+		background: $pf-ink;
+		color: $pf-paper !important;
+	}
+}
+
+// Calendar: flat grid, black for days with posts
+.win95-cal {
+	border: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+	background: $pf-paper !important;
+}
+.win95-cal-title {
+	font-family: $pf-font-display;
+	font-size: 18px;
+	font-weight: 800;
+}
+.win95-cal-dow {
+	font: 600 11px $pf-font-display;
+	color: $pf-mute;
+}
+.win95-cal-cell {
+	border: 1px solid $pf-line !important;
+	box-shadow: none !important;
+	background: $pf-paper;
+}
+.win95-cal-cell.has-post {
+	border-color: $pf-ink !important;
+}
+.win95-cal-cell.has-post::after {
+	background: $pf-ink !important;
+}
+.win95-cal-cell.is-today {
+	outline: 2px solid $pf-ink;
+	outline-offset: -2px;
+}
+.win95-cal-cell.is-selected,
+.win95-cal-cell.is-selected:hover {
+	background: $pf-ink !important;
+	color: $pf-paper !important;
+}
+.win95-cal-selected {
+	border: 0 !important;
+	border-top: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+}
+
+// Weekly flow: a black band, like the portfolio's Experience section
+.win95-weekflow {
+	background: $pf-ink !important;
+	color: $pf-paper;
+	border: 0 !important;
+	box-shadow: none !important;
+
+	.win95-weekflow-weeklabel,
+	.win95-weekflow-range,
+	.win95-weekflow-date,
+	.win95-weekflow-more,
+	.win95-weekflow-title,
+	.win95-weekflow-all {
+		color: #bdbdbd !important;
+	}
+	.win95-weekflow-current .win95-weekflow-weeklabel,
+	.win95-weekflow-current .win95-weekflow-date {
+		color: $pf-paper !important;
+	}
+	.win95-weekflow-post-title {
+		color: $pf-paper !important;
+	}
+	.win95-weekflow-line::before {
+		background: #555555 !important;
+	}
+	.win95-weekflow-node {
+		background: $pf-ink !important;
+		border: 2px solid $pf-paper !important;
+		box-shadow: none !important;
+	}
+	.win95-weekflow-current .win95-weekflow-node {
+		background: $pf-paper !important;
+	}
+	.win95-weekflow-item:hover .win95-weekflow-post-title {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+.win95-cal-dow.is-sun,
+.win95-cal-cell.is-sun {
+	color: $pf-mute !important;
+}
+
+// --- Layout and hierarchy ---------------------------------------------------
+// Home: the six sections are grouped into rows so the summary (progress,
+// quiz) and the "what did I study" pair (recent log, calendar) read together.
+.home-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 36px 28px;
+	align-items: start;
+	margin-top: 18px;
+}
+.home-row + .home-row {
+	margin-top: 44px;
+}
+.post_content .home-block .home-section {
+	margin-top: 0;
+}
+.home-row-b {
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.home-block {
+	min-width: 0;
+}
+.home-block .home-progress,
+.home-block .quiz-home,
+.home-block .win95-explorer-list,
+.home-block .win95-cal {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+.home-row .quiz-home {
+	flex-direction: column;
+	align-items: flex-start;
+	min-height: 118px;
+	justify-content: space-between;
+}
+.home-row .win95-cal {
+	width: auto !important;
+	max-width: none !important;
+}
+.home-row .win95-explorer-list {
+	margin-top: 12px;
+	margin-bottom: 0;
+}
+@media (max-width: 900px) {
+	.home-row,
+	.home-row-b {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// Post: a real article header, a readable column and a clearer heading scale.
+.post_head {
+	max-width: 760px;
+	margin: 28px auto 32px;
+	padding-bottom: 20px;
+	border-bottom: 2px solid $pf-ink;
+}
+.post_content .post_head-title {
+	margin: 0 0 14px;
+	font-family: $pf-font-display;
+	font-size: clamp(26px, 3.2vw, 38px);
+	font-weight: 800;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: $pf-ink;
+	word-break: keep-all;
+}
+.post_head-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin: 0 !important;
+	font: 600 13px $pf-font-display;
+	color: $pf-mute;
+}
+.post_head-meta time {
+	margin-right: 6px;
+	color: $pf-ink;
+}
+.post_head-tag {
+	padding: 2px 8px;
+	border: 1.5px solid $pf-ink;
+	font: 600 12px $pf-font-display;
+	color: $pf-ink;
+}
+
+.win95-explorer-collapsed .post_content {
+	font-size: 16px;
+	line-height: 1.8;
+	word-break: keep-all;
+}
+.win95-explorer-collapsed .post_content > *:not(.post_head) {
+	max-width: 760px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.win95-explorer-collapsed .post_content > pre,
+.win95-explorer-collapsed .post_content > table,
+.win95-explorer-collapsed .post_content > .highlight,
+.win95-explorer-collapsed .post_content > div:has(> pre),
+.win95-explorer-collapsed .post_content > figure,
+.win95-explorer-collapsed .post_content > .win95-codewin,
+.win95-explorer-collapsed .post_content > p:has(> img) {
+	max-width: 880px;
+}
+.win95-explorer-collapsed .post_content p,
+.win95-explorer-collapsed .post_content li {
+	font-size: 16px;
+	line-height: 1.8;
+}
+.win95-explorer-collapsed .post_content h2 {
+	margin-top: 56px;
+	margin-bottom: 16px;
+	padding-bottom: 8px;
+	border-bottom: 2px solid $pf-ink;
+	font-size: 26px;
+	font-weight: 800;
+	line-height: 1.3;
+}
+.win95-explorer-collapsed .post_content h3 {
+	margin-top: 36px;
+	margin-bottom: 10px;
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.35;
+}
+.win95-explorer-collapsed .post_content h4 {
+	margin-top: 24px;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+// Previous / next and related posts: two clear cards, then a plain list
+.post_nav {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px;
+	max-width: 880px;
+	margin: 48px auto 0 !important;
+	padding: 0 16px;
+}
+.post_nav-btn {
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+	min-height: 76px;
+	padding: 14px 18px !important;
+	text-decoration: none !important;
+}
+.post_nav-next {
+	justify-content: flex-end;
+	text-align: right;
+}
+.post_nav-label {
+	display: block;
+	font: 600 12px $pf-font-display;
+	color: $pf-mute;
+}
+.post_nav-btn:hover .post_nav-label {
+	color: #bdbdbd;
+}
+.post_nav-title {
+	display: block;
+	margin-top: 4px;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+.post_nav-disabled {
+	opacity: 0.4;
+}
+.post_related {
+	max-width: 880px;
+	margin: 24px auto 40px !important;
+	padding: 0 16px;
+	border: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+.post_related-head {
+	padding: 0 0 8px !important;
+	border-bottom: 2px solid $pf-ink !important;
+	background: transparent !important;
+	font: 800 16px $pf-font-display;
+	color: $pf-ink !important;
+}
+.post_related-list a {
+	display: flex !important;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 0 !important;
+	border-bottom: 1px solid $pf-line;
+	font-size: 15px;
+	text-decoration: none !important;
+}
+.post_related-date {
+	margin-left: auto;
+	font: 600 12px $pf-font-display;
+	color: $pf-mute;
+}
+@media (max-width: 640px) {
+	.post_nav {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// Pocket-money note: sits at the end of the reading column instead of the far edge
+.win95-explorer-collapsed .post_content > .donate {
+	float: none !important;
+	box-sizing: border-box;
+	max-width: 760px;
+	text-align: left;
+	padding: 16px 20px !important;
+	border: 1.5px solid $pf-ink;
+}
+.win95-explorer-collapsed .post_content > .donate p {
+	text-align: left !important;
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 4px 0;
+}
+
+// --- Boot / landing screen --------------------------------------------------
+// Same sequence (lines → OK → bar → enter), drawn as one portfolio-style
+// window: black title strip, white body, hard shadow, black call-to-action.
+.win95-boot {
+	background: #f4f4f4 !important;
+	background-image: radial-gradient(#d4d4d4 1px, transparent 1px) !important;
+	background-size: 22px 22px !important;
+}
+.win95-boot-text {
+	width: min(480px, 90vw) !important;
+	padding: 0 0 28px !important;
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+	border: 2px solid $pf-ink !important;
+	box-shadow: 10px 10px 0 $pf-ink !important;
+	white-space: normal !important;
+	font-family: ui-monospace, "Courier New", monospace;
+	font-size: 13px;
+}
+.win95-boot-title {
+	margin: 0 0 18px;
+	padding: 14px 28px !important;
+	background: $pf-ink;
+	color: $pf-paper !important;
+	border: 0 !important;
+	font: 800 17px $pf-font-display;
+	letter-spacing: 0 !important;
+}
+.win95-boot-bios,
+.win95-boot-lines,
+.win95-boot-bar,
+.win95-boot-welcome,
+.win95-boot-enter {
+	margin-left: 28px !important;
+	margin-right: 28px !important;
+	width: auto !important;
+}
+.win95-boot-bios {
+	margin-top: 0 !important;
+	margin-bottom: 14px !important;
+	color: $pf-mute !important;
+}
+.win95-boot-line {
+	color: $pf-ink;
+	line-height: 2;
+}
+.win95-boot-dots {
+	border-bottom: 1px dotted #9a9a9a !important;
+}
+.win95-boot-ok {
+	padding: 0 6px;
+	background: $pf-ink;
+	color: $pf-paper !important;
+	font: 700 11px/1.6 $pf-font-display;
+}
+.win95-boot-bar {
+	height: 18px !important;
+	padding: 3px !important;
+	background: $pf-paper !important;
+	border: 2px solid $pf-ink !important;
+}
+.win95-boot-bar-fill {
+	background: repeating-linear-gradient(90deg, $pf-ink 0, $pf-ink 8px, transparent 8px, transparent 10px) !important;
+}
+.win95-boot-welcome {
+	color: $pf-ink !important;
+	font: 800 15px $pf-font-display;
+	letter-spacing: 0 !important;
+}
+.win95-boot-enter {
+	display: block;
+	box-sizing: border-box;
+	width: calc(100% - 56px) !important;
+	margin-top: 18px !important;
+	padding: 13px 16px !important;
+	background: $pf-ink !important;
+	color: $pf-paper !important;
+	border: 2px solid $pf-ink !important;
+	box-shadow: none !important;
+	font: 700 15px $pf-font-display !important;
+}
+.win95-boot-enter:hover {
+	background: $pf-paper !important;
+	color: $pf-ink !important;
+}
+.win95-boot-enter:focus-visible {
+	outline: 2px solid $pf-ink !important;
+	outline-offset: 3px !important;
+}
