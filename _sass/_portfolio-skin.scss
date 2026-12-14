@@ -698,22 +698,6 @@ body {
 	}
 }
 
-// Pocket-money note: sits at the end of the reading column instead of the far edge
-.win95-explorer-collapsed .post_content > .donate {
-	float: none !important;
-	box-sizing: border-box;
-	max-width: 880px;
-	text-align: left;
-	padding: 16px 20px !important;
-	border: 1.5px solid $pf-ink;
-}
-.win95-explorer-collapsed .post_content > .donate p {
-	text-align: left !important;
-	font-size: 14px;
-	line-height: 1.6;
-	margin: 4px 0;
-}
-
 // --- Boot / landing screen --------------------------------------------------
 // Same sequence (lines → OK → bar → enter), drawn as one portfolio-style
 // window: black title strip, white body, hard shadow, black call-to-action.
