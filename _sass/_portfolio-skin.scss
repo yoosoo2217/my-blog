@@ -6,6 +6,8 @@ $pf-ink: #000000;
 $pf-paper: #ffffff;
 $pf-mute: #5f5f5f;
 $pf-line: #d9d9d9;
+$pf-post-indent: 48px; // post column sits a little in from the window's left edge
+$pf-shadow: #dcdcdc; // soft gray offset shadow, as on the portfolio hero card
 $pf-font-display: "Sora", "Pretendard", -apple-system, sans-serif;
 
 body {
@@ -24,7 +26,7 @@ body {
 .win95-start-menu {
 	background: $pf-paper !important;
 	border: 2px solid $pf-ink !important;
-	box-shadow: 6px 6px 0 $pf-ink !important;
+	box-shadow: 8px 8px 0 $pf-shadow !important;
 	border-radius: 0 !important;
 }
 
@@ -168,12 +170,14 @@ body {
 // --- Home window -----------------------------------------------------------
 // Same components as before; typography and surfaces follow the portfolio:
 // "Study Progress" style headings, big numbers, flat black frames.
-.post_content .home-section {
-	margin: 44px 10px 16px;
-	padding: 0 0 10px;
-	border-bottom: 2px solid $pf-ink;
+// .content prefix: beats main's ".content .post_content h2" (38px top margin).
+// Vertical rhythm on the home page: 28px between sections, 12px heading → box.
+.content .post_content .home-section {
+	margin: 28px 0 12px; // no side margin: headings and boxes share one left/right edge
+	padding: 0 0 8px;
+	border-bottom: 1px solid $pf-line;
 	font-family: $pf-font-display;
-	font-size: 24px;
+	font-size: 22px;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	color: $pf-ink;
@@ -182,18 +186,15 @@ body {
 		font-weight: 800;
 	}
 }
-.post_content .home-section:first-of-type {
-	margin-top: 18px;
-}
 
 // Progress: big day count, thick flat bar
 .post_content .home-progress-text {
 	font-family: $pf-font-display;
-	font-size: 22px;
+	font-size: 18px;
 	color: $pf-ink;
 
 	strong {
-		font-size: 52px;
+		font-size: 40px;
 		font-weight: 800;
 		letter-spacing: -0.03em;
 		line-height: 1;
@@ -210,7 +211,7 @@ body {
 }
 .home-progress-bar {
 	max-width: none;
-	height: 18px;
+	height: 14px;
 	border: 2px solid $pf-ink !important;
 	box-shadow: none !important;
 	background: $pf-paper;
@@ -224,12 +225,13 @@ body {
 	gap: 16px;
 	flex-wrap: wrap;
 	margin: 0 10px;
-	padding: 18px 20px;
+	padding: 12px 14px;
 	border: 2px solid $pf-ink;
 }
 .post_content .quiz-home-text {
 	margin: 0;
-	font-size: 15px;
+	font-size: 14px;
+	line-height: 1.6;
 	color: $pf-mute;
 }
 .quiz-home .quiz-btn,
@@ -239,8 +241,8 @@ body {
 	border: 2px solid $pf-ink !important;
 	box-shadow: none !important;
 	border-radius: 0 !important;
-	padding: 10px 18px !important;
-	font: 700 14px $pf-font-display;
+	padding: 7px 14px !important;
+	font: 700 13px $pf-font-display;
 	text-decoration: none !important;
 }
 .quiz-home .quiz-btn:hover {
@@ -260,9 +262,12 @@ body {
 		font: 600 12px $pf-font-display;
 		letter-spacing: 0;
 	}
+	thead th {
+		padding: 6px 10px;
+	}
 	tbody td {
 		border-bottom: 1px solid $pf-line;
-		padding: 10px 12px;
+		padding: 7px 10px;
 	}
 	tbody tr {
 		cursor: pointer;
@@ -282,7 +287,7 @@ body {
 }
 .win95-cal-title {
 	font-family: $pf-font-display;
-	font-size: 18px;
+	font-size: 16px;
 	font-weight: 800;
 }
 .win95-cal-dow {
@@ -290,6 +295,8 @@ body {
 	color: $pf-mute;
 }
 .win95-cal-cell {
+	padding: 4px 0 10px; // bottom room keeps the "has post" dot clear of the number
+	font-size: 12px;
 	border: 1px solid $pf-line !important;
 	box-shadow: none !important;
 	background: $pf-paper;
@@ -359,61 +366,102 @@ body {
 }
 
 // --- Layout and hierarchy ---------------------------------------------------
+// Tighter page rhythm: 14px between windows, less padding inside the document.
+.top-row,
+.top-row.has-sidebar {
+	margin-top: 14px;
+}
+.wrapper,
+.content {
+	margin-bottom: 14px;
+}
+.top-row .content {
+	margin-top: 14px;
+}
+.content .post_content {
+	padding: 12px 18px 18px;
+}
+// Pages without the sidebar (posts, tags): wider windows, less empty side space.
+// :where() keeps this weak so the maximized-window rules still win.
+:where(.top-row:not(.has-sidebar)) .wrapper,
+:where(.top-row:not(.has-sidebar)) .content {
+	width: min(96%, 1240px);
+}
+
 // Home: the six sections are grouped into rows so the summary (progress,
 // quiz) and the "what did I study" pair (recent log, calendar) read together.
 .home-row {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 36px 28px;
-	align-items: start;
-	margin-top: 18px;
+	gap: 20px;
+	// stretch: boxes side by side end on the same line
+	align-items: stretch;
+	margin-top: 8px;
 }
 .home-row + .home-row {
-	margin-top: 44px;
+	margin-top: 28px;
 }
-.post_content .home-block .home-section {
+.content .post_content .home-block .home-section {
 	margin-top: 0;
 }
-.home-row-b {
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-}
 .home-block {
+	display: flex;
+	flex-direction: column;
 	min-width: 0;
 }
+// Every box starts on the heading's left edge and ends on its right edge,
+// so both rows share one grid line down the page.
 .home-block .home-progress,
 .home-block .quiz-home,
 .home-block .win95-explorer-list,
-.home-block .win95-cal {
-	margin-left: 10px;
-	margin-right: 10px;
+.home-block .win95-cal,
+.post_content .win95-weekflow {
+	margin-left: 0;
+	margin-right: 0;
+}
+.home-block .home-progress,
+.home-row .quiz-home,
+.home-row .win95-explorer-list,
+.home-row .win95-cal,
+.post_content .win95-weekflow {
+	margin-top: 0; // the heading's 12px bottom margin is the only gap
+	margin-bottom: 0;
+}
+// The quiz box keeps its own small height; only the log and calendar stretch.
+.home-row .win95-explorer-list,
+.home-row .win95-cal {
+	flex: 1 1 auto;
 }
 .home-row .quiz-home {
 	flex-direction: column;
 	align-items: flex-start;
-	min-height: 118px;
+	gap: 10px;
 	justify-content: space-between;
 }
 .home-row .win95-cal {
 	width: auto !important;
 	max-width: none !important;
 }
-.home-row .win95-explorer-list {
-	margin-top: 12px;
-	margin-bottom: 0;
+// Sidebar + windows: the sidebar shrinks (CSS zoom) to fit the screen height,
+// so the windows start 28px after its actual width instead of after 280px.
+@media (min-width: 901px) {
+	.top-row.has-sidebar {
+		padding-left: calc(280px * var(--cy-zoom, 1) + 20px);
+	}
 }
+
 @media (max-width: 900px) {
-	.home-row,
-	.home-row-b {
+	.home-row {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
 // Post: a real article header, a readable column and a clearer heading scale.
 .post_head {
-	max-width: 760px;
-	margin: 28px auto 32px;
-	padding-bottom: 20px;
-	border-bottom: 2px solid $pf-ink;
+	max-width: 880px;
+	margin: 32px auto 22px $pf-post-indent;
+	padding-bottom: 14px;
+	border-bottom: 1px solid $pf-line;
 }
 .post_content .post_head-title {
 	margin: 0 0 14px;
@@ -450,36 +498,109 @@ body {
 	line-height: 1.8;
 	word-break: keep-all;
 }
+// Left-aligned reading column: every block starts on the same left edge.
 .win95-explorer-collapsed .post_content > *:not(.post_head) {
-	max-width: 760px;
-	margin-left: auto;
-	margin-right: auto;
-}
-.win95-explorer-collapsed .post_content > pre,
-.win95-explorer-collapsed .post_content > table,
-.win95-explorer-collapsed .post_content > .highlight,
-.win95-explorer-collapsed .post_content > div:has(> pre),
-.win95-explorer-collapsed .post_content > figure,
-.win95-explorer-collapsed .post_content > .win95-codewin,
-.win95-explorer-collapsed .post_content > p:has(> img) {
 	max-width: 880px;
+	margin-left: $pf-post-indent;
+	margin-right: auto;
 }
 .win95-explorer-collapsed .post_content p,
 .win95-explorer-collapsed .post_content li {
 	font-size: 16px;
 	line-height: 1.8;
 }
+// Readability: softer black for long text, more air between paragraphs,
+// markdown tables and inline code no longer shrink to 13px.
+.win95-explorer-collapsed .post_content p,
+.win95-explorer-collapsed .post_content li,
+.win95-explorer-collapsed .post_content blockquote {
+	color: #222222;
+}
+.win95-explorer-collapsed .post_content > p {
+	margin-bottom: 20px;
+}
+// Tables fill the reading column (same left/right edge as text and code)
+// instead of shrinking to their content and floating in the middle.
+.win95-explorer-collapsed .post_content > table {
+	width: calc(100% - #{$pf-post-indent});
+	max-width: 880px;
+	margin-top: 8px;
+	margin-bottom: 24px;
+	font-size: 15px;
+	line-height: 1.6;
+
+	th,
+	td {
+		padding: 10px 14px;
+		border-color: $pf-line;
+	}
+	th {
+		background: #f4f4f4;
+	}
+}
+// Code boxes: same width as the text column, compact line rows.
+// 002.js draws each code block as a line-number <table>, which was picking up
+// the markdown-table margins and cell padding (27px rows, 22px blank below).
+.win95-explorer-collapsed .post_content > .win95-codewin {
+	box-sizing: border-box; // frame included, so it ends on the text column's right edge
+	margin-top: 8px;
+	margin-bottom: 24px;
+}
+.post_content pre code table {
+	margin: 0 !important;
+	border: 0 !important;
+	line-height: 1.6;
+}
+.post_content pre code table th,
+.post_content pre code table td {
+	padding: 0 0 0 12px !important;
+	border: 0 !important;
+}
+// line-number gutter: a thin rule between the numbers and the code
+.post_content pre code table tr > :first-child {
+	padding: 0 12px 0 0 !important;
+	border-right: 1px solid $pf-line !important;
+	text-align: right;
+}
+.post_content p code,
+.post_content li code,
+.post_content td code {
+	font-size: 0.88em;
+	padding: 2px 5px;
+	background: #f2f2f2;
+	border-color: $pf-line;
+}
+.win95-explorer-list tbody td {
+	font-size: 13px;
+}
+// Weekly flow: tighter box so it reads as one strip, not a banner
+.post_content .win95-weekflow {
+	padding: 18px 22px 16px;
+}
+.win95-weekflow .win95-weekflow-weeks {
+	gap: 28px;
+}
+.win95-weekflow .win95-weekflow-weeklabel {
+	margin-bottom: 12px;
+}
+.win95-weekflow .win95-weekflow-more {
+	margin-top: 10px;
+}
+.post_content .quiz-home-text {
+	color: #444444;
+}
+
 .win95-explorer-collapsed .post_content h2 {
-	margin-top: 56px;
+	margin-top: 40px;
 	margin-bottom: 16px;
 	padding-bottom: 8px;
-	border-bottom: 2px solid $pf-ink;
+	border-bottom: 1px solid $pf-line;
 	font-size: 26px;
 	font-weight: 800;
 	line-height: 1.3;
 }
 .win95-explorer-collapsed .post_content h3 {
-	margin-top: 36px;
+	margin-top: 28px;
 	margin-bottom: 10px;
 	font-size: 20px;
 	font-weight: 800;
@@ -496,9 +617,9 @@ body {
 	display: grid !important;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: 16px;
-	max-width: 880px;
-	margin: 48px auto 0 !important;
-	padding: 0 16px;
+	max-width: 916px; // 880px column + 18px side padding
+	margin: 48px 0 0 $pf-post-indent !important;
+	padding: 0 18px;
 }
 .post_nav-btn {
 	display: flex !important;
@@ -531,9 +652,9 @@ body {
 	opacity: 0.4;
 }
 .post_related {
-	max-width: 880px;
-	margin: 24px auto 40px !important;
-	padding: 0 16px;
+	max-width: 916px; // 880px column + 18px side padding
+	margin: 24px 0 40px $pf-post-indent !important;
+	padding: 0 18px;
 	border: 0 !important;
 	box-shadow: none !important;
 	background: transparent !important;
@@ -569,7 +690,7 @@ body {
 .win95-explorer-collapsed .post_content > .donate {
 	float: none !important;
 	box-sizing: border-box;
-	max-width: 760px;
+	max-width: 880px;
 	text-align: left;
 	padding: 16px 20px !important;
 	border: 1.5px solid $pf-ink;
@@ -595,7 +716,7 @@ body {
 	background: $pf-paper !important;
 	color: $pf-ink !important;
 	border: 2px solid $pf-ink !important;
-	box-shadow: 10px 10px 0 $pf-ink !important;
+	box-shadow: 10px 10px 0 $pf-shadow !important;
 	white-space: normal !important;
 	font-family: ui-monospace, "Courier New", monospace;
 	font-size: 13px;
@@ -669,4 +790,19 @@ body {
 .win95-boot-enter:focus-visible {
 	outline: 2px solid $pf-ink !important;
 	outline-offset: 3px !important;
+}
+
+// Small screens: no indent, the column uses the full width
+@media (max-width: 700px) {
+	.win95-explorer-collapsed .post_content > *:not(.post_head),
+	.post_head {
+		margin-left: 0;
+	}
+	.win95-explorer-collapsed .post_content > table {
+		width: 100%;
+	}
+	.post_nav,
+	.post_related {
+		margin-left: 0 !important;
+	}
 }

@@ -430,13 +430,18 @@
 (function () {
 	var box = document.querySelector('.cy-sidebar-sticky');
 	if (!box) { return; }
+	var row = box.closest('.top-row');
 	function fit() {
 		box.style.zoom = '';
+		if (row) { row.style.removeProperty('--cy-zoom'); }
 		if (window.innerWidth <= 900) { return; } // stacked layout, no sticky
 		var room = window.innerHeight - 62; // 16px top offset + 30px taskbar + margin
 		var natural = box.offsetHeight;
 		if (natural > room && natural > 0) {
-			box.style.zoom = String(Math.max(0.55, room / natural));
+			var z = Math.max(0.55, room / natural);
+			box.style.zoom = String(z);
+			// lets the windows on the right start right after the shrunken sidebar
+			if (row) { row.style.setProperty('--cy-zoom', String(z)); }
 		}
 	}
 	fit();
