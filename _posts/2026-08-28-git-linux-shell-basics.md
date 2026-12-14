@@ -1,6 +1,8 @@
 ---
 title: "리눅스 셸 기초"
 date: 2026-08-28 09:00:00
+category: Study
+subcategory: "Tools & Environment"
 tags:
   - Git
 ---

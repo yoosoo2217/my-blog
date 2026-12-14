@@ -1,6 +1,8 @@
 ---
 title: "Spring MVC 요청 매핑"
 date: 2026-10-28
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

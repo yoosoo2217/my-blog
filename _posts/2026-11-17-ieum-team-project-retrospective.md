@@ -1,6 +1,8 @@
 ---
 title: "IEUM 팀 프로젝트 회고"
 date: 2026-11-17
+category: Projects
+subcategory: "IEUM"
 tags:
   - project
   - React

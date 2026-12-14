@@ -1,6 +1,8 @@
 ---
 title: "싱글톤 패턴"
 date: 2026-10-06
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

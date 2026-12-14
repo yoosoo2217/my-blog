@@ -1,6 +1,8 @@
 ---
 title: "MySQL 서브쿼리 정리"
 date: 2026-10-13
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

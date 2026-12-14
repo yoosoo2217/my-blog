@@ -1,6 +1,8 @@
 ---
 title: "파일 입출력과 try-with-resources"
 date: 2026-10-08
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

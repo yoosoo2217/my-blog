@@ -1,6 +1,8 @@
 ---
 title: "제네릭 기초"
 date: 2026-10-07
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

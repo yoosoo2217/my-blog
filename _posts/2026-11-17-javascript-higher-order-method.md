@@ -1,6 +1,8 @@
 ---
 title: "JavaScript 배열 고차 함수"
 date: 2026-11-17
+category: Study
+subcategory: "Frontend"
 last_modified_at: 2026-11-18
 tags:
   - JavaScript

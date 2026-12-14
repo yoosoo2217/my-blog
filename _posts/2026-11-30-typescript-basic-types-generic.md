@@ -1,6 +1,8 @@
 ---
 title: "TypeScript 기본 타입과 제네릭"
 date: 2026-11-30
+category: Study
+subcategory: "Frontend"
 tags:
   - TypeScript
   - JavaScript

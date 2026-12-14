@@ -1,6 +1,8 @@
 ---
 title: "Git 브랜치 전략"
 date: 2026-08-29
+category: Study
+subcategory: "Tools & Environment"
 tags:
   - Git
 ---

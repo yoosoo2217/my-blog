@@ -1,6 +1,8 @@
 ---
 title: "Servlet 3: 요청 파라미터"
 date: 2026-10-21
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

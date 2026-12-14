@@ -1,6 +1,8 @@
 ---
 title: "예외 처리 기초"
 date: 2026-10-08
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

@@ -1,6 +1,8 @@
 ---
 title: "Thymeleaf 기본 문법"
 date: 2026-10-30
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

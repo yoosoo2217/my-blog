@@ -1,6 +1,8 @@
 ---
 title: "Spring ViewResolver와 뷰 반환"
 date: 2026-10-29
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

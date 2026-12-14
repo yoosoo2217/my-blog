@@ -1,6 +1,8 @@
 ---
 title: "메뉴 등록 카테고리 조회 오류"
 date: 2026-11-04
+category: Troubleshooting
+subcategory: "Backend"
 tags:
   - project
   - Java

@@ -1,6 +1,8 @@
 ---
 title: "pinder 팀 프로젝트 회고"
 date: 2026-09-22
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - pinder

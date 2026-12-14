@@ -1,6 +1,8 @@
 ---
 title: "필드, 생성자, static 키워드"
 date: 2026-10-01 10:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

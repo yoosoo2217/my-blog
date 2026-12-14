@@ -1,6 +1,8 @@
 ---
 title: "데이터베이스 설계 3: 논리적 모델링"
 date: 2026-10-14
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

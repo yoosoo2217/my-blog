@@ -1,6 +1,8 @@
 ---
 title: "Next.js App Router 라우팅"
 date: 2026-12-01
+category: Study
+subcategory: "Frontend"
 tags:
   - Next.js
   - React

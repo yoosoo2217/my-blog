@@ -1,6 +1,8 @@
 ---
 title: "변수와 자료형 정리"
 date: 2026-09-28 10:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

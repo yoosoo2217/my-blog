@@ -1,6 +1,8 @@
 ---
 title: "마크다운 문법 정리"
 date: 2026-08-28 10:00:00
+category: Study
+subcategory: "Tools & Environment"
 tags:
   - Markdown
 ---

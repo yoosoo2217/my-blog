@@ -1,6 +1,8 @@
 ---
 title: "카레이서와 자동차 추상화 구현"
 date: 2026-10-02 09:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

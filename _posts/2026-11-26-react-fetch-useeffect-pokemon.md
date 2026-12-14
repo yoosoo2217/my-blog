@@ -1,6 +1,8 @@
 ---
 title: "React fetch 데이터 요청과 포켓몬 도감"
 date: 2026-11-26
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

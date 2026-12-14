@@ -1,6 +1,8 @@
 ---
 title: "Spring 핸들러 메서드 파라미터"
 date: 2026-10-28
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

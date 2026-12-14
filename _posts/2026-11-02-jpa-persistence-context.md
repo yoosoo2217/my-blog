@@ -1,6 +1,8 @@
 ---
 title: "JPA 영속성 컨텍스트"
 date: 2026-11-02
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

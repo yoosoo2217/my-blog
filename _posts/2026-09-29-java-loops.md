@@ -1,6 +1,8 @@
 ---
 title: "반복문"
 date: 2026-09-29 09:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

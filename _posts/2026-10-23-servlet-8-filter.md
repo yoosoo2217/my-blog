@@ -1,6 +1,8 @@
 ---
 title: "Servlet 8: 필터"
 date: 2026-10-23
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

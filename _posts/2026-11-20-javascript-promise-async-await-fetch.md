@@ -1,6 +1,8 @@
 ---
 title: "Promise, async/await, fetch"
 date: 2026-11-20
+category: Study
+subcategory: "Frontend"
 tags:
   - JavaScript
 ---

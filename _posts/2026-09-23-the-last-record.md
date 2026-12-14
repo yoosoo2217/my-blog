@@ -1,6 +1,8 @@
 ---
 title: "THE LAST RECORD 개발 정리"
 date: 2026-09-23
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - 개발

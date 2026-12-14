@@ -1,6 +1,8 @@
 ---
 title: "상속과 컴포지션"
 date: 2026-10-01 13:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

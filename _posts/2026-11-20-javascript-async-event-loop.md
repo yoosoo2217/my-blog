@@ -1,6 +1,8 @@
 ---
 title: "JavaScript 비동기와 이벤트 루프"
 date: 2026-11-20
+category: Study
+subcategory: "Frontend"
 tags:
   - JavaScript
 ---

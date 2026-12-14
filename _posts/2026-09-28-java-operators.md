@@ -1,6 +1,8 @@
 ---
 title: "산술·비교·논리·증감 연산자"
 date: 2026-09-28 11:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

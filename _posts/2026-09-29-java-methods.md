@@ -1,6 +1,8 @@
 ---
 title: "메소드"
 date: 2026-09-29 10:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

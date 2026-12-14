@@ -1,6 +1,8 @@
 ---
 title: "React useState와 리렌더링"
 date: 2026-11-25
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

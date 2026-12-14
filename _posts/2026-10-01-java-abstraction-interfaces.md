@@ -1,6 +1,8 @@
 ---
 title: "추상화, 추상클래스와 인터페이스"
 date: 2026-10-01 11:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

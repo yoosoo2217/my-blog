@@ -1,6 +1,8 @@
 ---
 title: "Java MVC 패키지 구조"
 date: 2026-10-19
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - Java

@@ -1,6 +1,8 @@
 ---
 title: "인터페이스 기초"
 date: 2026-10-06
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

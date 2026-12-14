@@ -1,6 +1,8 @@
 ---
 title: "학점 계산기"
 date: 2026-10-01
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - 개발

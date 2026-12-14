@@ -1,6 +1,8 @@
 ---
 title: "매개변수와 클래스 메서드 호출"
 date: 2026-09-30
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

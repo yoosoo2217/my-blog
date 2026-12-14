@@ -1,6 +1,8 @@
 ---
 title: "Keepsy 첫 화면 성능 개선"
 date: 2026-12-09
+category: Projects
+subcategory: "Keepsy"
 tags:
   - project
   - Next.js

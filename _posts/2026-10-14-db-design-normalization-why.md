@@ -1,6 +1,8 @@
 ---
 title: "데이터베이스 설계 4: 정규화"
 date: 2026-10-14
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

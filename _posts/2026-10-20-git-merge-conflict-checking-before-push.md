@@ -1,6 +1,8 @@
 ---
 title: "Git 병합 충돌 확인"
 date: 2026-10-20
+category: Troubleshooting
+subcategory: "Environment"
 tags:
   - project
   - Git

@@ -1,6 +1,8 @@
 ---
 title: "Spring 의존성 주입 방식 3종"
 date: 2026-10-26
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

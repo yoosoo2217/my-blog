@@ -1,6 +1,8 @@
 ---
 title: "상속과 오버라이딩"
 date: 2026-10-06
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

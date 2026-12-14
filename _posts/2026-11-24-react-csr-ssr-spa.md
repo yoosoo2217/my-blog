@@ -1,6 +1,8 @@
 ---
 title: "React CSR과 SPA 동작 방식"
 date: 2026-11-24
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

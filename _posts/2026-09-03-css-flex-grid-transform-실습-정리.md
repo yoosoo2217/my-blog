@@ -1,6 +1,8 @@
 ---
 title: "CSS flex·grid·transform 정리"
 date: 2026-09-03
+category: Study
+subcategory: "Frontend"
 tags:
   - CSS
   - 실습

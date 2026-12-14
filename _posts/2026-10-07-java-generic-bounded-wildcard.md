@@ -1,6 +1,8 @@
 ---
 title: "제네릭 타입 제한과 와일드카드"
 date: 2026-10-07
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

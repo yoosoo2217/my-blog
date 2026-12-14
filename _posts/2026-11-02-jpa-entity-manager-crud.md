@@ -1,6 +1,8 @@
 ---
 title: "EntityManager CRUD"
 date: 2026-11-02
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

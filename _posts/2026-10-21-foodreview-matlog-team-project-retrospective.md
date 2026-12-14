@@ -1,6 +1,8 @@
 ---
 title: "맛집로그 팀 프로젝트 회고"
 date: 2026-10-21
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - Java

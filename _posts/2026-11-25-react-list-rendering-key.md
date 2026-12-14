@@ -1,6 +1,8 @@
 ---
 title: "React 반복 렌더링과 key"
 date: 2026-11-25
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

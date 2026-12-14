@@ -1,6 +1,8 @@
 ---
 title: "리뷰 기능 MVC 구현"
 date: 2026-10-20
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - Java

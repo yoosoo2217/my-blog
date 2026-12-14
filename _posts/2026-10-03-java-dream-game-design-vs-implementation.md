@@ -1,6 +1,8 @@
 ---
 title: "꿈꾸는 나 게임 설계와 구현"
 date: 2026-10-03
+category: Projects
+subcategory: "Personal Projects"
 tags:
   - project
   - 개발

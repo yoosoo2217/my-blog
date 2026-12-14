@@ -1,6 +1,8 @@
 ---
 title: "JDBC Statement와 ResultSet"
 date: 2026-10-15
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - SQL

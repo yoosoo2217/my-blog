@@ -1,6 +1,8 @@
 ---
 title: "메소드 오버로딩"
 date: 2026-10-06
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

@@ -1,6 +1,8 @@
 ---
 title: "Servlet 2: 생명주기와 요청 처리"
 date: 2026-10-21
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

@@ -1,6 +1,8 @@
 ---
 title: "규칙 검증 위치 분리"
 date: 2026-11-05
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

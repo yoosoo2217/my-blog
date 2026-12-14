@@ -1,6 +1,8 @@
 ---
 title: "데이터베이스 필요성"
 date: 2026-10-12
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

@@ -1,6 +1,8 @@
 ---
 title: "React JSX와 컴포넌트"
 date: 2026-11-23
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

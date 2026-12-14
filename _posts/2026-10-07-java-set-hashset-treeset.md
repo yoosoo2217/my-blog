@@ -1,6 +1,8 @@
 ---
 title: "HashSet과 TreeSet 정리"
 date: 2026-10-07
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

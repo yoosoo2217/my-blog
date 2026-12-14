@@ -1,6 +1,8 @@
 ---
 title: "Spring IoC 컨테이너 기초"
 date: 2026-10-26
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

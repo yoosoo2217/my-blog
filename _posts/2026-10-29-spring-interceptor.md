@@ -1,6 +1,8 @@
 ---
 title: "Spring 인터셉터"
 date: 2026-10-29
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

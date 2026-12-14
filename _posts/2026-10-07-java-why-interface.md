@@ -1,6 +1,8 @@
 ---
 title: "인터페이스의 필요성"
 date: 2026-10-07
+category: Study
+subcategory: "Backend"
 tags:
   - more
 ---

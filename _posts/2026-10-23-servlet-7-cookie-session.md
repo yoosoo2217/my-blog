@@ -1,6 +1,8 @@
 ---
 title: "Servlet 7: 쿠키와 세션"
 date: 2026-10-23
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

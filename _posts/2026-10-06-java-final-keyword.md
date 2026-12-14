@@ -1,6 +1,8 @@
 ---
 title: "final 필드 초기화"
 date: 2026-10-06
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

@@ -126,6 +126,8 @@
 			<img src="{{ site.baseurl }}/assets/img/mycomputer.png" />
 			{% if page.tag %}
 				<h1>{{ page.tag }}</h1>
+			{% elsif page.cat %}
+				<h1>{{ page.title }}</h1>
 			{% elsif page.date %}
 				<h1>{{ site.name }}</h1>
 			{% else %}
@@ -136,12 +138,32 @@
 		{% include topbar.html %}
 		<div class="tag_list">
 			<ul id="tag-list">
-				<li class="win95-folder{% unless page.tag %} win95-folder-selected{% endunless %}"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/img/disk.png" />(C:)</a>
+				<li class="win95-folder{% unless page.tag or page.cat %} win95-folder-selected{% endunless %}"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/img/disk.png" />(C:)</a>
 			<ul>
-				{% assign tags = site.tags | sort %}
-				{% for tag in tags %}
-				<li class="win95-folder{% if page.tag == tag[0] %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/tag/{{ tag | first | slugify }}/" title="{{ tag[0] | replace:'-', ' ' }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ tag[0] | replace:'-', ' ' }}</a></li>
+				{% for c in site.data.categories %}
+				<li class="win95-folder{% if page.cat == c.name and page.subcat == nil %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/" title="{{ c.name }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ c.name }}</a>
+					<ul>
+						{% for s in c.subs %}
+						<li class="win95-folder{% if page.cat == c.name and page.subcat == s.name %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/{{ s.slug }}/" title="{{ s.name }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ s.name }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
 				{% endfor %}
+				<li class="win95-folder"><a href="{{ site.baseurl }}/me/" title="About"><img src="{{ site.baseurl }}/assets/img/folder.ico" />About</a>
+					<ul>
+						<li class="win95-folder"><a href="{{ site.url }}/#about" title="Profile"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Profile</a></li>
+						<li class="win95-folder"><a href="{{ site.url }}/#skills" title="Tech Stack"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Tech Stack</a></li>
+						<li class="win95-folder"><a href="{{ site.url }}/#experience" title="Career &amp; Activities"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Career &amp; Activities</a></li>
+					</ul>
+				</li>
+				<li class="win95-folder"><span class="win95-folder-name"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Tags</span>
+					<ul>
+						{% assign tags = site.tags | sort %}
+						{% for tag in tags %}
+						<li class="win95-folder{% if page.tag == tag[0] %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/tag/{{ tag | first | slugify }}/" title="{{ tag[0] | replace:'-', ' ' }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ tag[0] | replace:'-', ' ' }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
 			</ul>
 				</li>
 			</ul>
@@ -149,6 +171,9 @@
 		<div class="post_list post_list-details" id="post_list">
 			{% if page.tag %}
 				{% assign list_posts = site.tags[page.tag] | sort: "date" | reverse %}
+			{% elsif page.cat %}
+				{% assign list_posts = site.posts | where: "category", page.cat %}
+				{% if page.subcat %}{% assign list_posts = list_posts | where: "subcategory", page.subcat %}{% endif %}
 			{% else %}
 				{% assign list_posts = site.posts %}
 			{% endif %}
@@ -162,6 +187,8 @@
 		<div class="post_total">
 			{% if page.tag %}
 				<div class="left">{{ site.tags[page.tag] | size }} object(s)</div>
+			{% elsif page.cat %}
+				<div class="left">{{ list_posts | size }} object(s)</div>
 			{% else %}
 				<div class="left">{{ site.posts | size }} object(s)</div>
 			{% endif %}
@@ -192,9 +219,12 @@
 			</ul>
 			<div class="post_content">
 				{% if page.date %}
-				<header class="post_head">
+				{% assign ptype = site.data.categories | where: "name", page.category | first %}
+				{% assign read_min = content | strip_html | size | divided_by: 500 | at_least: 1 %}
+				<header class="post_head{% if ptype %} post_head--{{ ptype.slug }}{% endif %}">
+					{% if ptype %}{% assign psub = ptype.subs | where: "name", page.subcategory | first %}<p class="post_head-cat"><span class="post_head-type">{{ ptype.label }}</span><a href="{{ site.baseurl }}/category/{{ ptype.slug }}/">{{ ptype.name }}</a>{% if psub %}<span class="post_head-sep">›</span><a href="{{ site.baseurl }}/category/{{ ptype.slug }}/{{ psub.slug }}/">{{ psub.name }}</a>{% endif %}</p>{% endif %}
 					<h1 class="post_head-title">{{ page.title }}</h1>
-					<p class="post_head-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.last_modified_at %}<span> · 수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</span>{% endif %}{% for tag in page.tags %}<span class="post_head-tag">{{ tag }}</span>{% endfor %}</p>
+					<p class="post_head-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.last_modified_at %}<span> · 수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</span>{% endif %}<span class="post_head-read">약 {{ read_min }}분</span>{% for tag in page.tags %}<span class="post_head-tag">{{ tag }}</span>{% endfor %}</p>
 				</header>
 				{% endif %}
         		{{ content }}
@@ -244,6 +274,13 @@
 				{% endif %}
 			</div>
 			{% assign related = "" | split: "" %}
+			{% if page.category %}
+				{% assign cat_posts = site.posts | where: "category", page.category %}
+				{% if page.subcategory %}{% assign cat_posts = cat_posts | where: "subcategory", page.subcategory %}{% endif %}
+				{% for p in cat_posts %}
+					{% if p.url != page.url and related.size < 3 %}{% assign related = related | push: p %}{% endif %}
+				{% endfor %}
+			{% endif %}
 			{% for tag in page.tags %}
 				{% assign tag_posts_rel = site.tags[tag] | sort: "date" | reverse %}
 				{% for p in tag_posts_rel %}

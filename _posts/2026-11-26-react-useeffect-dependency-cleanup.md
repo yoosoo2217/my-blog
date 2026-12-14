@@ -1,6 +1,8 @@
 ---
 title: "React useEffect 의존성 배열과 정리 함수"
 date: 2026-11-26
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

@@ -1,6 +1,8 @@
 ---
 title: "형변환과 데이터 손실"
 date: 2026-09-28 10:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

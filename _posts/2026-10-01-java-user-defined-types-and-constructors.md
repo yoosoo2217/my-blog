@@ -1,6 +1,8 @@
 ---
 title: "사용자 정의 자료형과 생성자"
 date: 2026-10-01 09:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

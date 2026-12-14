@@ -1,6 +1,8 @@
 ---
 title: "Map과 HashMap"
 date: 2026-10-08
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

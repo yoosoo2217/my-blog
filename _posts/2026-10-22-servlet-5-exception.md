@@ -1,6 +1,8 @@
 ---
 title: "Servlet 5: 예외 처리"
 date: 2026-10-22
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

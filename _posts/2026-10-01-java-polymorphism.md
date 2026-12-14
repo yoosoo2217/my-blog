@@ -1,6 +1,8 @@
 ---
 title: "다형성과 오버라이딩, 형변환"
 date: 2026-10-01 12:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

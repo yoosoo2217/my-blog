@@ -1,6 +1,8 @@
 ---
 title: "Spring MVC 예외 처리"
 date: 2026-10-29
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

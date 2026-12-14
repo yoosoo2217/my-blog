@@ -1,6 +1,8 @@
 ---
 title: "React props와 children"
 date: 2026-11-25
+category: Study
+subcategory: "Frontend"
 tags:
   - React
   - JavaScript

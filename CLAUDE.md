@@ -209,7 +209,12 @@ tags:
 | `tags` | 필수 | 리스트 형식. 사이드바에 각 태그가 폴더처럼 표시된다. 현재 존재하는 태그: `Java`, `Git`, `명령어`, `HTML`, `CSS`, `Markdown`, `pinder`, `개발`, `기획`, `실습`, `more`, `project` |
 | `last_modified_at` | 선택 | 글을 크게 고쳤을 때만 `2026-10-08` 형식으로 추가한다. 글 상단 날짜 옆에 "· 수정 Oct 8, 2026"으로 표시된다 (없으면 표시 안 됨) |
 
-`layout`, `parent`, `nav_order`, `categories`는 이 테마에서 별도로 넣지 않아도 된다 (`layout`은 defaults로 자동 적용, 나머지는 이 테마에서 쓰이지 않음).
+| `category` | 필수 (2026-12-15~) | `Study` / `Projects` / `Troubleshooting` 중 하나. 탐색기 트리의 카테고리 폴더와 글 상단 라벨이 이 값으로 만들어진다 |
+| `subcategory` | 필수 (2026-12-15~) | 따옴표로 감싼다. 가능한 값은 `_data/categories.json` (예: `"Frontend"`, `"Tools & Environment"`, `"Keepsy"`) |
+
+`layout`, `parent`, `nav_order`는 이 테마에서 별도로 넣지 않아도 된다 (`layout`은 defaults로 자동 적용, 나머지는 이 테마에서 쓰이지 않음). 카테고리는 복수형 `categories`가 아니라 단수형 `category`를 쓴다.
+
+**유형별 템플릿과 새 글 만들기**: `_templates/study.md`, `project.md`, `troubleshooting.md`에 유형별 절 구성이 있고, `python scripts/new_post.py <study|project|troubleshooting> "<제목>" --slug <slug> --sub <세부 카테고리> --tags <태그...>`로 `_posts/`에 새 글을 만든다. 자세한 규칙은 `_templates/README.md`. 새 카테고리가 필요하면 `_data/categories.json`에 추가하고 `category/` 폴더에 목록 페이지(.md)를 같은 형식으로 만든다.
 
 **새 태그가 필요할 때**: 그냥 글의 `tags:` 목록에 새 태그 이름을 적으면 사이드바에 자동으로 나타난다. 다만 태그를 클릭했을 때 보여줄 목록 페이지가 있어야 하므로, `tag/` 폴더에 그 태그용 파일을 하나 만들어야 한다.
 
@@ -255,12 +260,14 @@ bundle exec jekyll serve
 
 ## 6. 글 전체 템플릿
 
-Agent는 초안 작성 시 아래 골격을 따른다. **Front Matter를 포함한 완성된 파일 형태**로 제공한다.
+Agent는 초안 작성 시 아래 골격을 따른다. 단, 본문 절 구성은 글 유형별 템플릿(`_templates/study.md`, `project.md`, `troubleshooting.md`)이 있으면 그것을 우선한다. 아래 STAR 골격은 유형 구분이 애매할 때 쓰는 기본형이다. **Front Matter를 포함한 완성된 파일 형태**로 제공한다.
 
 ```markdown
 ---
-title: "[짧은 명사구 제목 — 예: 'Git 병합 충돌 확인'. 질문형·설명형·부제는 쓰지 않는다. 상세 규칙은 .claude/skills/note/SKILL.md 2-5, 2-6 참고]"
+title: "[기술명] 짧은 명사구 제목 — 예: '[Git] 병합 충돌 확인'. 질문형·설명형·부제는 쓰지 않는다. 상세 규칙은 .claude/skills/note/SKILL.md 2-5, 2-6 참고"
 date: [YYYY-MM-DD — 파일명의 날짜와 동일하게]
+category: [Study | Projects | Troubleshooting]
+subcategory: "[_data/categories.json의 세부 카테고리]"
 tags:
   - [태그 1 — 기존 태그와 가능하면 일치, 없으면 새로 만들어도 됨]
   - [태그 2]

@@ -1,6 +1,8 @@
 ---
 title: "Git add, commit, push"
 date: 2026-08-30
+category: Study
+subcategory: "Tools & Environment"
 tags:
   - Git
 ---

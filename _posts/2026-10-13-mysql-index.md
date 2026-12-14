@@ -1,6 +1,8 @@
 ---
 title: "MySQL 인덱스 정리"
 date: 2026-10-13
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

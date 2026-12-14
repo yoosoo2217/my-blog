@@ -1,6 +1,8 @@
 ---
 title: "Spring 파일 업로드"
 date: 2026-10-30
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - Spring

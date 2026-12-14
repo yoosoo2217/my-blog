@@ -1,6 +1,8 @@
 ---
 title: "String과 배열(Array) 기초"
 date: 2026-10-01 09:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

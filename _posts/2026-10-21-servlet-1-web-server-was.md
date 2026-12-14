@@ -1,6 +1,8 @@
 ---
 title: "Servlet 1: Web Server와 WAS"
 date: 2026-10-21
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

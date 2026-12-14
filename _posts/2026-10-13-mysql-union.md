@@ -1,6 +1,8 @@
 ---
 title: "MySQL UNION"
 date: 2026-10-13
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

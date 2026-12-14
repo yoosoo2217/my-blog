@@ -1,6 +1,8 @@
 ---
 title: "데이터베이스 설계 1: 요구사항 분석과 제약조건"
 date: 2026-10-14
+category: Study
+subcategory: "Backend"
 tags:
   - SQL
 ---

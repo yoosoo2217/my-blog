@@ -1,6 +1,8 @@
 ---
 title: "자바 프로그램 실행"
 date: 2026-09-28 09:30:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

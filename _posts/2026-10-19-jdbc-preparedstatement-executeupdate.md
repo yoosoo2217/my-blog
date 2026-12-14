@@ -1,6 +1,8 @@
 ---
 title: "JDBC PreparedStatement 조회와 수정"
 date: 2026-10-19
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - SQL

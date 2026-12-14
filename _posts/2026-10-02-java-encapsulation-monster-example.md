@@ -1,6 +1,8 @@
 ---
 title: "캡슐화 예제"
 date: 2026-10-02 09:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

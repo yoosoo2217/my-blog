@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Study",
+    "slug": "study",
+    "label": "STUDY",
+    "description": "개발 공부와 기술 개념 정리",
+    "subs": [
+      { "name": "Frontend", "slug": "frontend" },
+      { "name": "Backend", "slug": "backend" },
+      { "name": "Computer Science", "slug": "computer-science" },
+      { "name": "Tools & Environment", "slug": "tools-environment" }
+    ]
+  },
+  {
+    "name": "Projects",
+    "slug": "projects",
+    "label": "PROJECT",
+    "description": "프로젝트의 기획, 설계, 개발, 개선 경험",
+    "subs": [
+      { "name": "Keepsy", "slug": "keepsy" },
+      { "name": "IEUM", "slug": "ieum" },
+      { "name": "Personal Projects", "slug": "personal-projects" }
+    ]
+  },
+  {
+    "name": "Troubleshooting",
+    "slug": "troubleshooting",
+    "label": "TROUBLESHOOTING",
+    "description": "개발 중 만난 오류와 해결 과정",
+    "subs": [
+      { "name": "Frontend", "slug": "frontend" },
+      { "name": "Backend", "slug": "backend" },
+      { "name": "Environment", "slug": "environment" },
+      { "name": "Performance", "slug": "performance" }
+    ]
+  }
+]

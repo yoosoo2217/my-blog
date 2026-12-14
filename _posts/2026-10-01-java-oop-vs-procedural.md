@@ -1,6 +1,8 @@
 ---
 title: "객체지향과 절차지향"
 date: 2026-10-01 10:00:00
+category: Study
+subcategory: "Backend"
 tags:
   - Java
 ---

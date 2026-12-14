@@ -1,6 +1,8 @@
 ---
 title: "commit, push, PR 정리"
 date: 2026-08-31 10:00:00
+category: Study
+subcategory: "Tools & Environment"
 tags:
   - Git
 ---

@@ -177,7 +177,7 @@ body {
 	padding: 0 0 6px;
 	border-bottom: 1px solid $pf-line;
 	font-family: $pf-font-display;
-	font-size: 19px;
+	font-size: 17px;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	color: $pf-ink;
@@ -190,11 +190,11 @@ body {
 // Progress: big day count, thick flat bar
 .post_content .home-progress-text {
 	font-family: $pf-font-display;
-	font-size: 15px;
+	font-size: 14px;
 	color: $pf-ink;
 
 	strong {
-		font-size: 32px;
+		font-size: 28px;
 		font-weight: 800;
 		letter-spacing: -0.03em;
 		line-height: 1;
@@ -230,7 +230,7 @@ body {
 }
 .post_content .quiz-home-text {
 	margin: 0;
-	font-size: 13px;
+	font-size: 12px;
 	line-height: 1.6;
 	color: $pf-mute;
 }
@@ -241,8 +241,8 @@ body {
 	border: 2px solid $pf-ink !important;
 	box-shadow: none !important;
 	border-radius: 0 !important;
-	padding: 6px 12px !important;
-	font: 700 12px $pf-font-display;
+	padding: 5px 11px !important;
+	font: 700 11px $pf-font-display;
 	text-decoration: none !important;
 }
 .quiz-home .quiz-btn:hover {
@@ -267,7 +267,7 @@ body {
 	}
 	tbody td {
 		border-bottom: 1px solid $pf-line;
-		padding: 6px 10px;
+		padding: 5px 10px;
 	}
 	tbody tr {
 		cursor: pointer;
@@ -287,7 +287,7 @@ body {
 }
 .win95-cal-title {
 	font-family: $pf-font-display;
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 800;
 }
 .win95-cal-dow {
@@ -295,7 +295,7 @@ body {
 	color: $pf-mute;
 }
 .win95-cal-cell {
-	padding: 3px 0 9px; // bottom room keeps the "has post" dot clear of the number
+	padding: 2px 0 8px; // bottom room keeps the "has post" dot clear of the number
 	font-size: 11px;
 	border: 1px solid $pf-line !important;
 	box-shadow: none !important;
@@ -496,6 +496,50 @@ body {
 	font: 600 12px $pf-font-display;
 	color: $pf-ink;
 }
+.post_head-read {
+	margin-right: 6px;
+}
+
+// Category line above the title: type label + category › subcategory.
+// Study = outlined, Project = filled, Troubleshooting = dashed.
+.post_content .post_head-cat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin: 0 0 12px !important;
+	font: 600 13px $pf-font-display;
+	color: $pf-mute;
+}
+.post_head-cat a {
+	color: $pf-mute;
+	text-decoration: none;
+}
+.post_head-cat a:hover {
+	color: $pf-ink;
+	text-decoration: underline;
+}
+.post_head-type {
+	padding: 2px 8px;
+	border: 1.5px solid $pf-ink;
+	font: 800 11px $pf-font-display;
+	letter-spacing: 0.08em;
+	color: $pf-ink;
+}
+.post_head--projects .post_head-type {
+	background: $pf-ink;
+	color: $pf-paper;
+}
+.post_head--troubleshooting .post_head-type {
+	border-style: dashed;
+}
+
+// "Tags" folder in the explorer tree has no page of its own
+#tag-list .win95-folder-name {
+	display: block;
+	background: #ffffff;
+	cursor: default;
+}
 
 .win95-explorer-collapsed .post_content {
 	font-size: 16px;
@@ -591,7 +635,10 @@ body {
 }
 // Weekly flow: tighter box so it reads as one strip, not a banner
 .post_content .win95-weekflow {
-	padding: 14px 18px 12px;
+	padding: 12px 16px 10px;
+}
+.win95-weekflow .win95-weekflow-weeklabel {
+	font-size: 12px;
 }
 .win95-weekflow .win95-weekflow-post-title {
 	font-size: 12px;
@@ -809,3 +856,4 @@ body {
 		margin-left: 0 !important;
 	}
 }
+

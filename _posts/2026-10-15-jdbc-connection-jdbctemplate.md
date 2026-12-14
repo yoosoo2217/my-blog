@@ -1,6 +1,8 @@
 ---
 title: "JDBC MySQL 접속"
 date: 2026-10-15
+category: Study
+subcategory: "Backend"
 tags:
   - Java
   - SQL
