@@ -504,6 +504,18 @@ body {
 	margin-left: $pf-post-indent;
 	margin-right: auto;
 }
+// Lists: the column rule above replaces main's 30px list indent, which left the
+// "01." / "■" markers hanging outside the column. Keep them inside instead.
+.win95-explorer-collapsed .post_content > ol,
+.win95-explorer-collapsed .post_content > ul {
+	box-sizing: border-box;
+}
+.win95-explorer-collapsed .post_content > ol {
+	padding-left: 1.8em;
+}
+.win95-explorer-collapsed .post_content > ul {
+	padding-left: 1.4em;
+}
 .win95-explorer-collapsed .post_content p,
 .win95-explorer-collapsed .post_content li {
 	font-size: 16px;
