@@ -173,11 +173,11 @@ body {
 // .content prefix: beats main's ".content .post_content h2" (38px top margin).
 // Vertical rhythm on the home page: 28px between sections, 12px heading → box.
 .content .post_content .home-section {
-	margin: 28px 0 12px; // no side margin: headings and boxes share one left/right edge
-	padding: 0 0 8px;
+	margin: 32px 0 12px; // no side margin: headings and boxes share one left/right edge
+	padding: 0 0 6px;
 	border-bottom: 1px solid $pf-line;
 	font-family: $pf-font-display;
-	font-size: 22px;
+	font-size: 19px;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	color: $pf-ink;
@@ -190,11 +190,11 @@ body {
 // Progress: big day count, thick flat bar
 .post_content .home-progress-text {
 	font-family: $pf-font-display;
-	font-size: 18px;
+	font-size: 15px;
 	color: $pf-ink;
 
 	strong {
-		font-size: 40px;
+		font-size: 32px;
 		font-weight: 800;
 		letter-spacing: -0.03em;
 		line-height: 1;
@@ -203,15 +203,15 @@ body {
 .home-progress-pct {
 	display: inline-block;
 	margin-left: 10px;
-	padding: 2px 8px;
+	padding: 1px 6px;
 	background: $pf-ink;
 	color: $pf-paper;
-	font: 700 12px $pf-font-display;
+	font: 700 11px $pf-font-display;
 	vertical-align: middle;
 }
 .home-progress-bar {
 	max-width: none;
-	height: 14px;
+	height: 10px;
 	border: 2px solid $pf-ink !important;
 	box-shadow: none !important;
 	background: $pf-paper;
@@ -225,12 +225,12 @@ body {
 	gap: 16px;
 	flex-wrap: wrap;
 	margin: 0 10px;
-	padding: 12px 14px;
+	padding: 10px 12px;
 	border: 2px solid $pf-ink;
 }
 .post_content .quiz-home-text {
 	margin: 0;
-	font-size: 14px;
+	font-size: 13px;
 	line-height: 1.6;
 	color: $pf-mute;
 }
@@ -241,8 +241,8 @@ body {
 	border: 2px solid $pf-ink !important;
 	box-shadow: none !important;
 	border-radius: 0 !important;
-	padding: 7px 14px !important;
-	font: 700 13px $pf-font-display;
+	padding: 6px 12px !important;
+	font: 700 12px $pf-font-display;
 	text-decoration: none !important;
 }
 .quiz-home .quiz-btn:hover {
@@ -259,15 +259,15 @@ body {
 		background: $pf-ink !important;
 		color: $pf-paper !important;
 		border-bottom: 0 !important;
-		font: 600 12px $pf-font-display;
+		font: 600 11px $pf-font-display;
 		letter-spacing: 0;
 	}
 	thead th {
-		padding: 6px 10px;
+		padding: 5px 10px;
 	}
 	tbody td {
 		border-bottom: 1px solid $pf-line;
-		padding: 7px 10px;
+		padding: 6px 10px;
 	}
 	tbody tr {
 		cursor: pointer;
@@ -287,7 +287,7 @@ body {
 }
 .win95-cal-title {
 	font-family: $pf-font-display;
-	font-size: 16px;
+	font-size: 14px;
 	font-weight: 800;
 }
 .win95-cal-dow {
@@ -295,8 +295,8 @@ body {
 	color: $pf-mute;
 }
 .win95-cal-cell {
-	padding: 4px 0 10px; // bottom room keeps the "has post" dot clear of the number
-	font-size: 12px;
+	padding: 3px 0 9px; // bottom room keeps the "has post" dot clear of the number
+	font-size: 11px;
 	border: 1px solid $pf-line !important;
 	box-shadow: none !important;
 	background: $pf-paper;
@@ -381,6 +381,10 @@ body {
 .content .post_content {
 	padding: 12px 18px 18px;
 }
+// Home (sidebar pages): more inner air so the sections don't look crammed
+.top-row.has-sidebar .content .post_content {
+	padding: 20px 32px 28px;
+}
 // Pages without the sidebar (posts, tags): wider windows, less empty side space.
 // :where() keeps this weak so the maximized-window rules still win.
 :where(.top-row:not(.has-sidebar)) .wrapper,
@@ -393,13 +397,13 @@ body {
 .home-row {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 20px;
+	gap: 20px 32px;
 	// stretch: boxes side by side end on the same line
 	align-items: stretch;
 	margin-top: 8px;
 }
 .home-row + .home-row {
-	margin-top: 28px;
+	margin-top: 32px;
 }
 .content .post_content .home-block .home-section {
 	margin-top: 0;
@@ -583,11 +587,14 @@ body {
 	border-color: $pf-line;
 }
 .win95-explorer-list tbody td {
-	font-size: 13px;
+	font-size: 12px;
 }
 // Weekly flow: tighter box so it reads as one strip, not a banner
 .post_content .win95-weekflow {
-	padding: 18px 22px 16px;
+	padding: 14px 18px 12px;
+}
+.win95-weekflow .win95-weekflow-post-title {
+	font-size: 12px;
 }
 .win95-weekflow .win95-weekflow-weeks {
 	gap: 28px;
