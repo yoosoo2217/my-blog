@@ -619,7 +619,7 @@ body {
 	gap: 16px;
 	max-width: 916px; // 880px column + 18px side padding
 	margin: 48px 0 0 $pf-post-indent !important;
-	padding: 0 18px;
+	padding: 0 8px 0 28px; // sits outside .post_content, which is inset 10px: this lines it up with the text
 }
 .post_nav-btn {
 	display: flex !important;
@@ -654,7 +654,7 @@ body {
 .post_related {
 	max-width: 916px; // 880px column + 18px side padding
 	margin: 24px 0 40px $pf-post-indent !important;
-	padding: 0 18px;
+	padding: 0 8px 0 28px; // sits outside .post_content, which is inset 10px: this lines it up with the text
 	border: 0 !important;
 	box-shadow: none !important;
 	background: transparent !important;
