@@ -2306,6 +2306,39 @@ ul.win95-postbar > li {
 	}
 }
 
+// Archive header (tag / category): same guard as .page-hero above, so the
+// post-body p/h1 rules do not resize it.
+.content .post_content .tag-hero-eyebrow {
+	margin: 0 0 4px !important;
+	font: 700 9px/1.4 $display !important;
+	letter-spacing: 0.2em;
+	color: $mute;
+}
+
+.content .post_content .tag-hero-title {
+	margin: 0 0 6px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	font: 800 clamp(30px, 4vw, 44px)/1.05 $display !important;
+	letter-spacing: -0.03em;
+}
+
+.content .post_content .tag-hero-meta {
+	margin: 0 !important;
+	font: 500 11px/1.5 $display !important;
+	letter-spacing: 0.04em;
+	color: $mute;
+}
+
+// Hit counter: the text fallback only shows when the badge image fails.
+.cy-hit-fallback {
+	display: none;
+}
+
+.is-offline .cy-hit-fallback {
+	display: inline;
+}
+
 // --- 9.6 Not found ---------------------------------------------------------
 .not-found-actions {
 	display: flex;
