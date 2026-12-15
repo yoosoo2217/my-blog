@@ -450,7 +450,7 @@ ul.win95-postbar > li {
 	display: flex;
 	align-items: baseline;
 	gap: 10px;
-	margin: 32px 0 12px;
+	margin: 40px 0 16px;
 	padding: 0 0 6px;
 	border-bottom: 1px solid $ink;
 	font-family: $display;
@@ -488,11 +488,11 @@ ul.win95-postbar > li {
 }
 
 .home-row {
-	gap: 20px 32px;
+	gap: 28px 32px;
 }
 
 .home-row + .home-row {
-	margin-top: 32px;
+	margin-top: 40px;
 }
 
 // Progress
@@ -1072,7 +1072,7 @@ ul.win95-postbar > li {
 	align-items: center;
 	gap: 18px;
 	max-width: 860px;
-	margin: 0 auto 26px;
+	margin: 20px auto 26px;
 	padding-bottom: 24px;
 	border-bottom: 2px solid $ink;
 }
@@ -1682,7 +1682,6 @@ ul.win95-postbar > li {
 	height: 12px;
 	margin: 0 6px 0 0 !important;
 	vertical-align: -2px;
-	image-rendering: pixelated;
 }
 
 // The streak badge is a 495 × 195 SVG; let it fill the black frame instead of
@@ -2489,7 +2488,151 @@ img.ui-icon.fav-empty-star {
 }
 
 // Explorer title bar is black, so the black line icon is inverted to white.
-.default_title img.win95-title-line-icon {
+.default_title img.win95-title-line-icon,
+.post_title img.win95-title-line-icon {
 	image-rendering: auto;
+	filter: invert(1);
+}
+
+// Sidebar title buttons use the same icons and size as the main windows'.
+.cy-title-btn .fa {
+	font-size: 9px;
+	line-height: 1;
+}
+
+// --- Guestbook link: same look as the black "퀴즈 풀기" button --------------
+.cy-window .cy-mg-write {
+	height: 32px;
+	margin: 12px 0 14px;
+	padding: 0 14px !important;
+	gap: 7px;
+	background: $ink !important;
+	color: $paper !important;
+	border: 2px solid $ink !important;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.cy-window .cy-mg-write img.ui-icon {
+	filter: invert(1);
+}
+
+.cy-window .cy-mg-write:hover {
+	background: $paper !important;
+	color: $ink !important;
+}
+
+.cy-window .cy-mg-write:hover img.ui-icon {
+	filter: none;
+}
+
+// GitHub card: no black hover box
+.post_content a.home-github:hover {
+	background: transparent !important;
+	color: $ink !important;
+}
+
+// --- Category / tag archive -------------------------------------------------
+.post_content .tag-hero-icon,
+.post_content .tag-subfolder img {
+	border: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+// Rows sit flush so each one has the same height between its dividers.
+.post_content a.tag-row {
+	margin: 0 !important;
+}
+
+// --- Explorer tree: full-width rows, dark-grey selection --------------------
+.tag_list ul li {
+	max-width: none !important;
+}
+
+#tag-list li.win95-folder-selected > a,
+#tag-list li.win95-folder-selected > a:hover {
+	background: #4a4a4a !important;
+}
+
+// --- Explorer panes: narrower tree, one text size for tree and list --------
+@media (min-width: 751px) {
+	.tag_list {
+		width: 24%;
+	}
+
+	.post_list {
+		width: 74.2%;
+	}
+
+	// Status bar cells line up with the two panes above (+2px for their borders).
+	.post_total {
+		display: flex !important;
+		gap: 3px;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+
+	.post_total .left,
+	.post_total .right {
+		float: none !important;
+		width: auto !important;
+		margin: 0 !important;
+		box-sizing: border-box;
+	}
+
+	.post_total .left {
+		flex: 0 0 calc(24% + 2px);
+	}
+
+	.post_total .right {
+		flex: 0 0 calc(74.2% + 2px);
+	}
+}
+
+// Tree rows: 28px each, the same height as the post list rows.
+#tag-list li a {
+	height: 28px;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	font-size: 12px;
+}
+
+#tag-list li ul li {
+	margin: 0 0 0 13px !important;
+	background-position: 0 14px !important;
+}
+
+// Explorer list header: same black header as the Recent Study Log table.
+.post_list .tag-results-cols span {
+	padding: 6px 10px !important;
+	background: $ink !important;
+	color: $paper !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	font: 600 10px $display !important;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	line-height: 1.3;
+}
+
+// Portfolio link under the guestbook one: outlined, so the two read as a pair.
+.cy-window .cy-mg-write + .cy-mg-portfolio {
+	margin-top: -6px;
+	background: $paper !important;
+	color: $ink !important;
+}
+
+.cy-window .cy-mg-portfolio img.ui-icon {
+	filter: none;
+}
+
+.cy-window .cy-mg-portfolio:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+.cy-window .cy-mg-portfolio:hover img.ui-icon {
 	filter: invert(1);
 }

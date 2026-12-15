@@ -126,7 +126,7 @@
     <tbody>
       {% for post in site.posts limit:6 %}
       <tr onclick="location.href='{{ site.baseurl }}{{ post.url }}'">
-        <td><a href="{{ site.baseurl }}{{ post.url }}"><img class="home-log-file" src="{{ site.baseurl }}/assets/img/file.ico" alt="" />{{ post.title }}</a></td>
+        <td><a href="{{ site.baseurl }}{{ post.url }}"><img class="home-log-file" src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="" />{{ post.title }}</a></td>
         <td>Document</td>
         <td>{{ post.date | date: "%m/%d" }}</td>
       </tr>

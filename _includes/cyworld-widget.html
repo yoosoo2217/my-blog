@@ -4,7 +4,7 @@
 		<div class="cy-titlebar">
 			<span class="cy-title-text">TODAY IS...</span>
 			<span class="cy-winbtns" aria-hidden="true">
-				<span class="cy-title-btn">_</span><span class="cy-title-btn">▢</span><span class="cy-title-btn">X</span>
+				<span class="cy-title-btn"><span class="fa fa-window-minimize"></span></span><span class="cy-title-btn"><span class="fa fa-window-maximize"></span></span><span class="cy-title-btn"><span class="fa fa-times"></span></span>
 			</span>
 		</div>
 
@@ -32,15 +32,9 @@
 				<a class="cy-sublink" href="https://github.com/yoosoo2217/my-blog/edit/main/_data/tmi.yml" target="_blank" rel="noopener">EDIT</a>
 			</div>
 
-			{% assign gb = site.data.guestbook %}
 			<section class="cy-mg" aria-label="방명록">
-				<div class="cy-mg-head">
-					<span class="cy-mg-title">Guestbook</span>
-					<span class="cy-mg-count">{{ gb.count | default: 0 }}</span>
-					<a class="cy-mg-all" href="{{ site.baseurl }}/guestbook/">ALL ↗</a>
-				</div>
-
 				<a class="cy-mg-submit cy-mg-write" href="{{ site.baseurl }}/guestbook/"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="">방명록 쓰러 가기</a>
+				<a class="cy-mg-submit cy-mg-write cy-mg-portfolio" href="{{ site.url }}/" target="_blank" rel="noopener"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/briefcase.png" alt="">포트폴리오 보러 가기</a>
 
 			</section>
 		</div>
@@ -50,7 +44,7 @@
 		<div class="cy-titlebar">
 			<span class="cy-title-text">Cruise FM</span>
 			<span class="cy-winbtns" aria-hidden="true">
-				<span class="cy-title-btn">_</span><span class="cy-title-btn">▢</span><span class="cy-title-btn">X</span>
+				<span class="cy-title-btn"><span class="fa fa-window-minimize"></span></span><span class="cy-title-btn"><span class="fa fa-window-maximize"></span></span><span class="cy-title-btn"><span class="fa fa-times"></span></span>
 			</span>
 		</div>
 
@@ -96,7 +90,7 @@
 		<div class="cy-titlebar">
 			<span class="cy-title-text">Hit Counter</span>
 			<span class="cy-winbtns" aria-hidden="true">
-				<span class="cy-title-btn">_</span><span class="cy-title-btn">▢</span><span class="cy-title-btn">X</span>
+				<span class="cy-title-btn"><span class="fa fa-window-minimize"></span></span><span class="cy-title-btn"><span class="fa fa-window-maximize"></span></span><span class="cy-title-btn"><span class="fa fa-times"></span></span>
 			</span>
 		</div>
 		<div class="cy-body cy-visitors-body">
@@ -588,35 +582,6 @@
 	margin: 14px -18px 0;
 	padding: 14px 18px 0;
 	border-top: 1px solid #c8c6c8;
-}
-/* Gray toolbar strip with a thin raised edge, like the menu rows of the
-   explorer and post windows. */
-.cy-mg-head {
-	display: flex;
-	align-items: baseline;
-	gap: 8px;
-	padding: 2px 10px;
-	background: #c0bec0;
-	color: #000000;
-	border: 1px solid;
-	border-color: #ffffff #7f7d7f #7f7d7f #ffffff;
-}
-.cy-mg-title {
-	font-size: 15px;
-	font-weight: 600;
-}
-.cy-mg-count {
-	font-size: 14px;
-	color: #404040;
-}
-.cy-mg-all {
-	margin-left: auto;
-	font-size: 12px;
-	color: #000000;
-	text-decoration: none;
-}
-.cy-mg-all:hover {
-	text-decoration: underline;
 }
 /* Sidebar guestbook: one link to the real guestbook page (giscus needs a GitHub login there). */
 .cy-mg-write {
