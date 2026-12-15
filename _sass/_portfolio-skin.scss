@@ -502,7 +502,7 @@ body {
 
 // Category line above the title: type label + category › subcategory.
 // Study = outlined, Project = filled, Troubleshooting = dashed.
-.post_content .post_head-cat {
+.win95-explorer-collapsed .post_content p.post_head-cat {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -511,11 +511,13 @@ body {
 	font: 600 13px $pf-font-display;
 	color: $pf-mute;
 }
-.post_head-cat a {
+.win95-explorer-collapsed .post_content .post_head-cat a {
+	margin: 0;
+	font: inherit;
 	color: $pf-mute;
 	text-decoration: none;
 }
-.post_head-cat a:hover {
+.win95-explorer-collapsed .post_content .post_head-cat a:hover {
 	color: $pf-ink;
 	text-decoration: underline;
 }

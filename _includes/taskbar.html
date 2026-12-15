@@ -10,9 +10,10 @@
 		<img class="win95-taskbar-window-icon" src="{{ site.baseurl }}/assets/img/file.ico" alt="" />
 		<span class="win95-taskbar-window-text">{{ site.name }}</span>
 	</div>
-	<div class="win95-taskbar-window" title="TAG: {{ page.tag }}">
+	{% if page.cat %}{% assign task_label = page.title %}{% else %}{% assign task_label = "TAG: " | append: page.tag %}{% endif %}
+	<div class="win95-taskbar-window" title="{{ task_label }}">
 		<img class="win95-taskbar-window-icon" src="{{ site.baseurl }}/assets/img/folder.ico" alt="" />
-		<span class="win95-taskbar-window-text">TAG: {{ page.tag }}</span>
+		<span class="win95-taskbar-window-text">{{ task_label }}</span>
 	</div>
 	{% else %}
 	<div class="win95-taskbar-window" title="{{ page.title | default: site.name }}">

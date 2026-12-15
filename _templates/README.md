@@ -12,6 +12,8 @@
 | 프로젝트 | `Projects` | `Keepsy` · `IEUM` · `Personal Projects` | [project.md](project.md) | PROJECT (검정 채움) |
 | 트러블슈팅 | `Troubleshooting` | `Frontend` · `Backend` · `Environment` · `Performance` | [troubleshooting.md](troubleshooting.md) | TROUBLESHOOTING (점선) |
 
+![탐색기 트리의 카테고리 폴더와 Projects 목록](../assets/img/guide-category-tree.jpg)
+
 - 카테고리 목록의 원본은 `_data/categories.json`이다. 탐색기 트리, 글 머리말, 카테고리 목록 페이지가 모두 이 파일을 읽는다.
 - About(Profile, Tech Stack, Career & Activities)은 글이 아니라 `/me/` 페이지와 포트폴리오로 연결된다.
 
@@ -60,6 +62,8 @@ tags:
 `subcategory`는 `&` 같은 특수문자가 있을 수 있으니 항상 따옴표로 감싼다.
 
 ## 3. 글 화면이 만들어지는 방식
+
+![글 상단: 유형 라벨, 카테고리 경로, 제목, 작성일, 읽기 시간, 태그](../assets/img/guide-post-header.png)
 
 | 위치 | 요소 | 만드는 곳 |
 |------|------|-----------|
