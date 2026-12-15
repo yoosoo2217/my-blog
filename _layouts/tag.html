@@ -52,3 +52,40 @@ Category pages (page.cat / page.subcat, see category/*.md) reuse this layout.
 	<p class="tag-archive-empty">아직 이 폴더에 글이 없어요.</p>
 	{% endfor %}
 </div>
+
+{% assign per_page = 12 %}
+{% if archive_posts.size > per_page %}
+<nav class="tag-pager" id="tag-pager" aria-label="페이지" data-per-page="{{ per_page }}"></nav>
+<script>
+// Static site, so the archive pages in the browser: show one page of rows,
+// keep the page in the URL hash so "back" from a post returns to it.
+(function () {
+	var rows = document.querySelectorAll('.tag-archive .tag-row');
+	var pager = document.getElementById('tag-pager');
+	var per = +pager.getAttribute('data-per-page');
+	var pages = Math.ceil(rows.length / per);
+	function show(n) {
+		n = Math.min(Math.max(n, 1), pages);
+		for (var i = 0; i < rows.length; i++) {
+			rows[i].hidden = i < (n - 1) * per || i >= n * per;
+		}
+		var html = '<button type="button" data-p="' + (n - 1) + '"' + (n === 1 ? ' disabled' : '') + ' aria-label="이전 페이지">◀</button>';
+		for (var p = 1; p <= pages; p++) {
+			html += '<button type="button" data-p="' + p + '"' + (p === n ? ' aria-current="page"' : '') + '>' + p + '</button>';
+		}
+		html += '<button type="button" data-p="' + (n + 1) + '"' + (n === pages ? ' disabled' : '') + ' aria-label="다음 페이지">▶</button>';
+		pager.innerHTML = html;
+		return n;
+	}
+	var start = parseInt((location.hash.match(/^#page-(\d+)$/) || [])[1], 10) || 1;
+	show(start);
+	pager.addEventListener('click', function (e) {
+		var b = e.target.closest('button[data-p]');
+		if (!b || b.disabled) return;
+		var n = show(+b.getAttribute('data-p'));
+		history.replaceState(null, '', n === 1 ? location.pathname : '#page-' + n);
+		document.querySelector('.tag-archive').scrollIntoView({ block: 'start' });
+	});
+})();
+</script>
+{% endif %}

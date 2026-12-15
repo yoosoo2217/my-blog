@@ -443,14 +443,14 @@ ul.win95-postbar > li {
 
 // --- 5. Home dashboard -----------------------------------------------------
 .content .post_content.is-home {
-	padding: 20px 32px 28px;
+	padding: 40px 32px 36px;
 }
 
 .content .post_content .home-section {
 	display: flex;
 	align-items: baseline;
 	gap: 10px;
-	margin: 40px 0 16px;
+	margin: 52px 0 18px;
 	padding: 0 0 6px;
 	border-bottom: 1px solid $ink;
 	font-family: $display;
@@ -488,11 +488,11 @@ ul.win95-postbar > li {
 }
 
 .home-row {
-	gap: 28px 32px;
+	gap: 40px 32px;
 }
 
 .home-row + .home-row {
-	margin-top: 40px;
+	margin-top: 52px;
 }
 
 // Progress
@@ -1093,7 +1093,7 @@ ul.win95-postbar > li {
 
 .tag-hero-title {
 	margin: 0 0 6px;
-	font: 800 clamp(30px, 4vw, 44px)/1.05 $display;
+	font: 800 clamp(24px, 3vw, 32px)/1.1 $display;
 	letter-spacing: -0.03em;
 	word-break: break-word;
 }
@@ -1139,7 +1139,7 @@ ul.win95-postbar > li {
 .tag-row-title {
 	flex: 1 1 auto;
 	min-width: 0;
-	font-size: 14.5px;
+	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.5;
 }
@@ -1169,7 +1169,7 @@ ul.win95-postbar > li {
 	gap: 6px;
 	padding: 5px 10px;
 	border: 1px solid $ink;
-	font: 600 12px $display;
+	font: 600 11px $display;
 	color: $ink !important;
 	text-decoration: none !important;
 	background: $paper;
@@ -2067,7 +2067,7 @@ ul.win95-postbar > li {
 	}
 
 	.tag-row-title {
-		font-size: 13.5px;
+		font-size: 12.5px;
 	}
 
 	.about-avatar {
@@ -2248,7 +2248,7 @@ ul.win95-postbar > li {
 	margin: 0 0 6px !important;
 	padding: 0 !important;
 	border: 0 !important;
-	font: 800 clamp(30px, 4vw, 44px)/1.05 $display !important;
+	font: 800 clamp(24px, 3vw, 32px)/1.1 $display !important;
 	letter-spacing: -0.03em;
 }
 
@@ -2750,4 +2750,49 @@ img.ui-icon.fav-empty-star {
 #tag-list li ul li {
 	margin-left: 0 !important;
 	padding-left: 14px !important;
+}
+
+// Study log note icons: no frame from the post image rule.
+.post_content img.home-log-file {
+	border: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	padding: 0 !important;
+}
+
+// --- Folder page pagination ---------------------------------------------------
+.post_content .tag-row[hidden] {
+	display: none !important;
+}
+
+.tag-pager {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	max-width: 860px;
+	margin: 28px auto 0;
+}
+
+.post_content .tag-pager button {
+	min-width: 28px;
+	height: 28px;
+	padding: 0 8px !important;
+	background: $paper !important;
+	color: $ink !important;
+	border: 1px solid $line !important;
+	font: 600 11px $display;
+	cursor: pointer;
+}
+
+.post_content .tag-pager button:hover:not(:disabled),
+.post_content .tag-pager button[aria-current="page"] {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $ink !important;
+}
+
+.post_content .tag-pager button:disabled {
+	color: #c4c4c4 !important;
+	cursor: default;
 }
