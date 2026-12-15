@@ -291,6 +291,13 @@ function renderCalendar() {
     grid.appendChild(cell);
   }
 
+  // Fill the last week so the grid is a full rectangle.
+  for (var j = (firstDay + lastDate) % 7; j > 0 && j < 7; j++) {
+    var tail = document.createElement("div");
+    tail.className = "win95-cal-cell is-empty";
+    grid.appendChild(tail);
+  }
+
 }
 
 

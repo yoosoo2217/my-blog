@@ -551,9 +551,10 @@ ul.win95-postbar > li {
 	display: grid;
 	grid-template-columns: 36px minmax(0, 1fr);
 	align-items: center;
-	gap: 6px 14px;
+	align-content: center;
+	gap: 8px 14px;
 	margin: 0;
-	padding: 12px 14px;
+	padding: 14px 18px;
 	border: 2px solid $ink;
 }
 
@@ -570,9 +571,11 @@ ul.win95-postbar > li {
 	line-height: 1;
 }
 
-.post_content .quiz-home-text {
-	margin: 0;
-	font-size: 12.5px;
+.content .post_content .quiz-home-text {
+	margin: 0 !important;
+	word-break: keep-all; // break between words, never inside one
+	text-wrap: pretty;
+	font-size: 11.5px;
 	line-height: 1.65;
 	color: $mute;
 }
@@ -587,11 +590,19 @@ ul.win95-postbar > li {
 
 // Recent log table
 .win95-explorer-list {
+	display: flex;
+	flex-direction: column;
 	border: 2px solid $ink !important;
 	box-shadow: none !important;
 }
 
+.win95-explorer-list table {
+	flex: 1 1 auto;
+	height: 100%;
+}
+
 .win95-explorer-list thead th {
+	vertical-align: middle !important; // beats the post-table "top" rule in _main.scss
 	padding: 7px 12px !important;
 	font: 600 10px $display !important;
 	letter-spacing: 0.1em !important;
@@ -599,6 +610,7 @@ ul.win95-postbar > li {
 }
 
 .win95-explorer-list tbody td {
+	vertical-align: middle !important; // beats the post-table "top" rule in _main.scss
 	padding: 5px 10px !important;
 	font-size: 12px !important;
 }
@@ -651,11 +663,22 @@ ul.win95-postbar > li {
 .win95-cal-grid {
 	border: 0 !important;
 	border-top: 1px solid $ink !important;
+	border-bottom: 2px solid $ink !important; // one thick line under the last week
 	padding: 0 !important;
 }
 
+// The last week's own bottom borders would sit on top of the grid's line.
+.win95-cal-cell:nth-last-child(-n+7) {
+	border-bottom: 0 !important;
+}
+
 .win95-cal-dow {
-	padding: 8px 0 6px !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	box-sizing: border-box;
+	padding: 0 !important;
 	margin: 0 !important;
 	border-bottom: 1px solid $ink !important;
 	font: 600 9px $display !important;
@@ -665,8 +688,13 @@ ul.win95-postbar > li {
 }
 
 .win95-cal-cell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	box-sizing: border-box;
 	margin: 0 !important;
-	padding: 2px 0 8px !important;
+	padding: 0 !important;
 	border: 0 !important;
 	border-right: 1px solid #ececec !important;
 	border-bottom: 1px solid #ececec !important;
@@ -679,6 +707,7 @@ ul.win95-postbar > li {
 
 .win95-cal-cell.has-post {
 	font-weight: 800 !important;
+	border-color: #ececec !important; // _portfolio-skin.scss made these black
 }
 
 .win95-cal-cell.has-post::after {
@@ -723,99 +752,16 @@ ul.win95-postbar > li {
 	font-size: 10px !important;
 }
 
-// Weekly flow: two vertical timelines instead of a stretched horizontal one.
+// Weekly flow: horizontal timeline from _main.scss / _portfolio-skin.scss.
 .post_content .win95-weekflow {
 	padding: 12px 16px 10px !important;
 }
 
-.win95-weekflow .win95-weekflow-weeks {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 0;
-}
-
-.win95-weekflow .win95-weekflow-col {
-	min-width: 0;
-	padding-right: 26px;
-}
-
-.win95-weekflow .win95-weekflow-col + .win95-weekflow-col {
-	padding-right: 0;
-	padding-left: 26px;
-	border-left: 1px solid #333333;
-}
-
-.win95-weekflow .win95-weekflow-weeklabel {
-	display: flex;
-	align-items: baseline;
-	gap: 8px;
-	margin-bottom: 14px !important;
-	font: 700 12px $display;
-	letter-spacing: 0.04em;
-}
-
-.win95-weekflow .win95-weekflow-range {
-	margin-left: 0;
-	font: 400 10px $mono;
-	color: #9a9a9a !important;
-}
-
-.win95-weekflow .win95-weekflow-line {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	padding-top: 0;
-}
-
-.win95-weekflow .win95-weekflow-line::before {
-	top: 5px;
-	bottom: 5px;
-	left: 4px;
-	right: auto;
-	width: 1px;
-	height: auto;
-	background: #444444 !important;
-}
-
-.win95-weekflow .win95-weekflow-item {
-	position: relative;
-	display: flex;
-	flex-direction: row;
-	align-items: baseline;
-	gap: 10px;
-	padding-left: 18px;
-	flex: 0 1 auto;
-}
-
-.win95-weekflow .win95-weekflow-node {
-	position: absolute;
-	left: 0;
-	top: 5px;
-	width: 9px;
-	height: 9px;
-	margin: 0;
-}
-
-.win95-weekflow .win95-weekflow-date {
-	flex: 0 0 36px;
-	font: 700 10px $mono;
-}
-
-.win95-weekflow .win95-weekflow-post-title {
-	margin-top: 0;
-	font-size: 12px !important;
-	line-height: 1.55;
-}
-
-.win95-weekflow .win95-weekflow-more {
-	margin-top: 12px !important;
-	padding-left: 18px;
-	font: 400 10px $mono;
-}
-
 // GitHub works
 .home-github {
-	display: flex;
+	display: inline-flex;
+	max-width: 100%;
+	box-sizing: border-box;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 10px;
@@ -1742,7 +1688,7 @@ ul.win95-postbar > li {
 // The streak badge is a 495 × 195 SVG; let it fill the black frame instead of
 // floating as a small card in the middle of it.
 .home-github img {
-	width: 100% !important;
+	width: 360px !important;
 	max-width: 100% !important;
 	height: auto;
 }
@@ -2089,22 +2035,6 @@ ul.win95-postbar > li {
 		font-size: 26px;
 	}
 
-	.win95-weekflow .win95-weekflow-weeks {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.win95-weekflow .win95-weekflow-col {
-		padding-right: 0;
-	}
-
-	.win95-weekflow .win95-weekflow-col + .win95-weekflow-col {
-		margin-top: 18px;
-		padding-top: 18px;
-		padding-left: 0;
-		border-left: 0;
-		border-top: 1px solid #333333;
-	}
-
 	.post_nav {
 		grid-template-columns: minmax(0, 1fr);
 		margin-top: 36px !important;
@@ -2415,4 +2345,95 @@ ul.win95-postbar > li {
 		color: $ink !important;
 		text-decoration: underline !important;
 	}
+}
+
+// --- Line icons ---------------------------------------------------------------
+// 24px black PNGs in assets/img/icons replace the emoji and text glyphs.
+// They are black, so wherever a button turns black (hover, pressed, on) the
+// icon is inverted to white.
+img.ui-icon {
+	display: inline-block;
+	width: 14px !important;
+	height: 14px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	vertical-align: -2px;
+	flex-shrink: 0;
+}
+
+.win95-fav-toggle,
+.win95-toc-toggle,
+.cy-mg-write {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5px;
+}
+
+.wrapper ul.topbar li.win95-menu-fav a {
+	gap: 5px;
+}
+
+.cy-mg-write img.ui-icon {
+	width: 15px !important;
+	height: 15px !important;
+}
+
+.cy-mp-art img.ui-icon {
+	width: 20px !important;
+	height: 20px !important;
+}
+
+.cy-mp-btn-icon img.ui-icon,
+.cy-mp-btn-skip img.ui-icon {
+	width: 13px !important;
+	height: 13px !important;
+}
+
+.win95-copy-btn img.ui-icon {
+	width: 12px !important;
+	height: 12px !important;
+	vertical-align: middle;
+}
+
+.win95-fav-toggle[aria-pressed="true"] {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $ink !important;
+}
+
+.win95-fav-toggle:hover img.ui-icon,
+.win95-fav-toggle[aria-pressed="true"] img.ui-icon,
+.win95-toc-toggle:hover img.ui-icon,
+.win95-toc-toggle[aria-expanded="true"] img.ui-icon,
+.cy-mg-submit:hover img.ui-icon,
+.cy-mp-btn:hover img.ui-icon,
+.cy-mp-btn-toggle-on img.ui-icon,
+.win95-copy-btn:hover img.ui-icon,
+.wrapper ul.topbar li a:hover img.ui-icon,
+.wrapper ul.topbar li a:focus-visible img.ui-icon,
+.wrapper ul.topbar li a[aria-current="page"] img.ui-icon {
+	filter: invert(1);
+}
+
+.tag-hero-icon {
+	width: 36px !important;
+	height: 36px !important;
+	image-rendering: auto !important;
+}
+
+.tag-subfolder img {
+	image-rendering: auto !important;
+}
+
+.tag-subfolder:hover img {
+	filter: invert(1) !important;
+}
+
+img.ui-icon.fav-empty-star {
+	display: block;
+	width: 40px !important;
+	height: 40px !important;
+	margin: 0 auto 10px !important;
 }

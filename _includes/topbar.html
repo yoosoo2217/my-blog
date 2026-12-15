@@ -3,5 +3,5 @@
 	<li><a href="{{ site.baseurl }}/search/"{% if page.url == '/search/' %} aria-current="page"{% endif %}><u>검</u>색</a></li>
 	<li><a href="{{ site.baseurl }}/guestbook/"{% if page.url == '/guestbook/' %} aria-current="page"{% endif %}><u>방</u>명록</a></li>
 	{% if site.github and site.github != 'default' %}<li><a href="https://github.com/{{ site.github }}" target="_blank" rel="noopener"><u>G</u>itHub</a></li>{% endif %}
-	<li class="win95-menu-fav"><a href="{{ site.baseurl }}/favorites/"{% if page.url == '/favorites/' %} aria-current="page"{% endif %}>☆ Favorite</a></li>
+	<li class="win95-menu-fav"><a href="{{ site.baseurl }}/favorites/"{% if page.url == '/favorites/' %} aria-current="page"{% endif %}><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/star.png" alt="">Favorite</a></li>
 </ul>

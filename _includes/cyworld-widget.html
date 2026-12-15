@@ -40,15 +40,7 @@
 					<a class="cy-mg-all" href="{{ site.baseurl }}/guestbook/">ALL ↗</a>
 				</div>
 
-				<form class="cy-mg-form" id="cy-mg-form" novalidate>
-					<label class="cy-sr" for="cy-mg-input">방명록 한 줄 메시지</label>
-					<input class="cy-mg-input" id="cy-mg-input" type="text" autocomplete="off" placeholder="한 줄 메시지 남기기..." />
-					<button class="cy-mg-submit" id="cy-mg-submit" type="submit" title="방명록 페이지에서 GitHub 로그인 후 등록됩니다">등록</button>
-				</form>
-				<div class="cy-mg-foot">
-					<span class="cy-mg-chars" id="cy-mg-chars">0자</span>
-					<p class="cy-mg-status" id="cy-mg-status" role="status" aria-live="polite"></p>
-				</div>
+				<a class="cy-mg-submit cy-mg-write" href="{{ site.baseurl }}/guestbook/"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="">방명록 쓰러 가기</a>
 
 			</section>
 		</div>
@@ -66,14 +58,14 @@
 			<audio id="cy-bgm" src="{{ site.baseurl }}/assets/audio/bgm.mp3" preload="none"></audio>
 
 			<div class="cy-mp-top">
-				<div class="cy-mp-art">💿</div>
+				<div class="cy-mp-art"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/disc.png" alt=""></div>
 				<div class="cy-mp-meta">
 					<span class="cy-mp-title">Roasted</span>
 					<span class="cy-mp-artist">Aves · Track 01</span>
 				</div>
 				<div class="cy-mp-utils">
-					<button type="button" id="cy-repeat-btn" class="cy-mp-btn cy-mp-btn-icon cy-mp-btn-toggle-on" aria-pressed="true" title="반복 재생 켜짐" aria-label="반복 재생">🔁</button>
-					<button type="button" id="cy-heart-btn" class="cy-mp-btn cy-mp-btn-icon" title="즐겨찾기 추가" aria-pressed="false" aria-label="즐겨찾기">♡</button>
+					<button type="button" id="cy-repeat-btn" class="cy-mp-btn cy-mp-btn-icon cy-mp-btn-toggle-on" aria-pressed="true" title="반복 재생 켜짐" aria-label="반복 재생"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/repeat.png" alt=""></button>
+					<button type="button" id="cy-heart-btn" class="cy-mp-btn cy-mp-btn-icon" title="즐겨찾기 추가" aria-pressed="false" aria-label="즐겨찾기"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/heart.png" alt=""></button>
 				</div>
 			</div>
 
@@ -84,20 +76,18 @@
 			</div>
 
 			<div class="cy-mp-transport">
-				<button type="button" id="cy-restart-btn" class="cy-mp-btn cy-mp-btn-skip" title="처음으로" aria-label="처음으로">|◀</button>
-				<button type="button" id="cy-rewind-btn" class="cy-mp-btn cy-mp-btn-skip" title="10초 뒤로" aria-label="10초 뒤로">◀◀</button>
-				<button type="button" id="cy-play-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="재생">▶</button>
-				<button type="button" id="cy-pause-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="일시정지">❚❚</button>
-				<button type="button" id="cy-stop-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="정지">■</button>
-				<button type="button" id="cy-forward-btn" class="cy-mp-btn cy-mp-btn-skip" title="10초 앞으로" aria-label="10초 앞으로">▶▶</button>
-				<button type="button" id="cy-end-btn" class="cy-mp-btn cy-mp-btn-skip" title="트랙 끝으로 이동" aria-label="트랙 끝으로 이동">▶|</button>
+				<button type="button" id="cy-restart-btn" class="cy-mp-btn cy-mp-btn-skip" title="처음으로" aria-label="처음으로"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/skip-back.png" alt=""></button>
+				<button type="button" id="cy-play-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="재생"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/play.png" alt=""></button>
+				<button type="button" id="cy-pause-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="일시정지"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/pause.png" alt=""></button>
+				<button type="button" id="cy-stop-btn" class="cy-mp-btn cy-mp-btn-main" aria-label="정지"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/stop.png" alt=""></button>
+				<button type="button" id="cy-end-btn" class="cy-mp-btn cy-mp-btn-skip" title="트랙 끝으로 이동" aria-label="트랙 끝으로 이동"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/skip-forward.png" alt=""></button>
 			</div>
 
 			<div class="cy-mp-vol-row">
 				<span class="cy-mp-vol-label">VOL</span>
-				<button type="button" id="cy-vol-down" class="cy-mp-btn cy-mp-btn-skip cy-mp-vol-btn" title="볼륨 작게" aria-label="볼륨 작게">−</button>
+				<button type="button" id="cy-vol-down" class="cy-mp-btn cy-mp-btn-skip cy-mp-vol-btn" title="볼륨 작게" aria-label="볼륨 작게"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/square-minus.png" alt=""></button>
 				<div class="cy-mp-vol-meter"><div class="cy-mp-vol-fill" id="cy-vol-fill"></div></div>
-				<button type="button" id="cy-vol-up" class="cy-mp-btn cy-mp-btn-skip cy-mp-vol-btn" title="볼륨 크게" aria-label="볼륨 크게">+</button>
+				<button type="button" id="cy-vol-up" class="cy-mp-btn cy-mp-btn-skip cy-mp-vol-btn" title="볼륨 크게" aria-label="볼륨 크게"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/square-plus.png" alt=""></button>
 			</div>
 		</div>
 	</div>
@@ -142,8 +132,6 @@
 	var pauseBtn = document.getElementById('cy-pause-btn');
 	var stopBtn = document.getElementById('cy-stop-btn');
 	var restartBtn = document.getElementById('cy-restart-btn');
-	var rewindBtn = document.getElementById('cy-rewind-btn');
-	var forwardBtn = document.getElementById('cy-forward-btn');
 	var endBtn = document.getElementById('cy-end-btn');
 	var repeatBtn = document.getElementById('cy-repeat-btn');
 	var heartBtn = document.getElementById('cy-heart-btn');
@@ -177,7 +165,7 @@
 	// Refreshes the seek bar/time display from audio.currentTime directly,
 	// instead of waiting on a 'timeupdate' event — that event isn't
 	// guaranteed to fire promptly right after a programmatic seek (e.g.
-	// clicking rewind/forward/restart while paused), so those buttons call
+	// clicking restart/end while paused), so those buttons call
 	// this themselves rather than relying on it.
 	function refreshSeekUI() {
 		if (currentEl) { currentEl.textContent = formatTime(audio.currentTime); }
@@ -220,27 +208,9 @@
 	if (restartBtn) {
 		restartBtn.addEventListener('click', function () { audio.currentTime = 0; refreshSeekUI(); });
 	}
-	if (rewindBtn) {
-		rewindBtn.addEventListener('click', function () {
-			audio.currentTime = Math.max(0, audio.currentTime - 10);
-			refreshSeekUI();
-		});
-	}
-	if (forwardBtn) {
-		forwardBtn.addEventListener('click', function () {
-			// No artificial upper bound here: with preload="none", duration
-			// is NaN (falsy) until playback/loading actually starts, which
-			// used to clamp this to 0 and made the button do nothing before
-			// the track had ever been played once.
-			audio.currentTime = audio.duration
-				? Math.min(audio.duration, audio.currentTime + 10)
-				: audio.currentTime + 10;
-			refreshSeekUI();
-		});
-	}
 	if (endBtn) {
 		// Symmetric to the restart ("|◀") button: jumps to the end of the
-		// track instead of the start. Same NaN-duration guard as forward.
+		// track instead of the start. Guards against a NaN duration before the track has loaded.
 		endBtn.addEventListener('click', function () {
 			audio.currentTime = audio.duration ? Math.max(0, audio.duration - 0.25) : audio.currentTime;
 			refreshSeekUI();
@@ -251,7 +221,6 @@
 	if (heartBtn) {
 		var HEART_KEY = 'cy-bgm-favorite';
 		var setHeartUI = function (isFav) {
-			heartBtn.textContent = isFav ? '♥' : '♡';
 			heartBtn.setAttribute('aria-pressed', String(isFav));
 			heartBtn.classList.toggle('cy-mp-btn-toggle-on', isFav);
 			heartBtn.title = isFav ? '즐겨찾기 해제' : '즐겨찾기 추가';
@@ -322,86 +291,6 @@
 			seeking = false;
 		});
 	}
-})();
-</script>
-
-<script>
-// Mini guestbook. The real guestbook is giscus (GitHub Discussions) on
-// /guestbook/ and needs a GitHub login, so this box cannot post by itself:
-// it validates the line, copies it to the clipboard and opens the guestbook
-// page, where the visitor pastes it into the giscus box and signs in.
-(function () {
-	var form = document.getElementById('cy-mg-form');
-	var input = document.getElementById('cy-mg-input');
-	var btn = document.getElementById('cy-mg-submit');
-	var status = document.getElementById('cy-mg-status');
-	var chars = document.getElementById('cy-mg-chars');
-	if (!form || !input || !btn || !status) { return; }
-
-	var NOTICE_KEY = 'cy-mg-notice';
-	var GB_URL = '{{ site.baseurl }}/guestbook/';
-	var busy = false;
-
-	function trimSlash(p) { return p.replace(/\/+$/, ''); }
-	function show(msg, kind) {
-		form.classList.toggle('is-error', kind === 'error');
-		status.textContent = msg;
-		status.className = 'cy-mg-status' + (kind ? ' is-' + kind : '');
-	}
-	function counter() { if (chars) { chars.textContent = input.value.length + '자'; } }
-	function onGuestbookPage() { return trimSlash(location.pathname) === trimSlash(GB_URL); }
-
-	function copy(text) {
-		if (navigator.clipboard && navigator.clipboard.writeText) {
-			return navigator.clipboard.writeText(text);
-		}
-		return Promise.reject(new Error('clipboard unavailable'));
-	}
-
-	input.addEventListener('input', function () {
-		counter();
-		if (!busy && status.classList.contains('is-error')) { show(''); }
-	});
-
-	form.addEventListener('submit', function (e) {
-		e.preventDefault();
-		if (busy) { return; }
-		var text = input.value.trim();
-		if (!text) {
-			show('메시지를 입력해 주세요.', 'error');
-			input.focus();
-			return;
-		}
-		busy = true;
-		btn.disabled = true;
-		copy(text).then(function () {
-			var note = '복사했어요. 아래 입력창에 붙여넣고 GitHub 로그인 후 등록하면 완료돼요.';
-			if (onGuestbookPage()) {
-				show(note, 'ok');
-				var box = document.querySelector('.gb-comments');
-				if (box && box.scrollIntoView) { box.scrollIntoView({ block: 'center' }); }
-				busy = false;
-				btn.disabled = false;
-				return;
-			}
-			try { sessionStorage.setItem(NOTICE_KEY, note); } catch (err) { /* private mode etc. */ }
-			show('방명록 페이지로 이동합니다…', 'ok');
-			location.href = GB_URL;
-		}).catch(function () {
-			// Nothing was copied or sent: keep the text so it is not lost.
-			show('아직 등록되지 않았어요. 복사에 실패했으니 방명록 페이지에서 직접 입력해 주세요.', 'error');
-			busy = false;
-			btn.disabled = false;
-		});
-	});
-
-	try {
-		var pending = sessionStorage.getItem(NOTICE_KEY);
-		if (pending && onGuestbookPage()) {
-			show(pending, 'ok');
-			sessionStorage.removeItem(NOTICE_KEY);
-		}
-	} catch (err) { /* private mode etc. */ }
 })();
 </script>
 
@@ -729,87 +618,17 @@
 .cy-mg-all:hover {
 	text-decoration: underline;
 }
-/* One row: sunken field + raised gray button, same height. */
-.cy-mg-form {
+/* Sidebar guestbook: one link to the real guestbook page (giscus needs a GitHub login there). */
+.cy-mg-write {
 	display: flex;
-	align-items: stretch;
-	gap: 6px;
-	margin-top: 8px;
-}
-.cy-mg-input {
-	flex: 1 1 0;
-	min-width: 0;
-	box-sizing: border-box;
-	height: 26px;
-	padding: 0 10px;
-	background: #ffffff;
-	color: #000000;
-	border: 1px solid #c8c6c8;
-	font-family: inherit;
-	font-size: 13px;
-}
-.cy-mg-form.is-error .cy-mg-input {
-	border-color: #e0475b;
-}
-.cy-mg-input:focus {
-	outline: 1px dotted #000000;
-	outline-offset: -4px;
-}
-.cy-mg-submit {
-	flex: 0 0 auto;
-	box-sizing: border-box;
-	height: 26px;
-	padding: 0 16px;
-	background: #c0bec0;
-	color: #000000;
-	border: 0.8px solid;
-	border-color: #ffffff #404040 #404040 #ffffff;
-	box-shadow: inset -1px -1px 0 #7f7d7f;
-	font-family: inherit;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	margin: 8px 0 12px;
 	font-size: 13px;
 	font-weight: 600;
-	white-space: nowrap;
-	cursor: pointer;
+	text-decoration: none;
 }
-.cy-mg-submit:hover {
-	background: #cfcdcf;
-}
-.cy-mg-submit:active,
-.cy-mg-submit[disabled] {
-	border-color: #404040 #ffffff #ffffff #404040;
-	box-shadow: inset 1px 1px 0 #7f7d7f;
-}
-.cy-mg-submit[disabled] {
-	cursor: default;
-	color: #7f7d7f;
-}
-/* Counter on the left, messages (errors/notes) after it. */
-.cy-mg-foot {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 2px 10px;
-	margin: 8px 0 12px;
-	min-height: 16px;
-}
-.cy-mg-chars {
-	flex: 0 0 auto;
-	font-size: 13px;
-	line-height: 1.4;
-	color: #5a585a;
-}
-.cy-mg-status {
-	flex: 1 1 100px;
-	min-width: 0;
-	margin: 0;
-	font-size: 12px;
-	line-height: 1.4;
-	color: #7f7d7f;
-	word-break: keep-all;
-	overflow-wrap: break-word;
-}
-.cy-mg-status.is-ok { color: #000000; }
-.cy-mg-status.is-error { color: #e0475b; }
 /* --- Cruise FM --------------------------------------------------------- */
 .cy-mp-body {
 	display: flex;

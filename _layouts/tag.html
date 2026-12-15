@@ -23,7 +23,7 @@ Category pages (page.cat / page.subcat, see category/*.md) reuse this layout.
 {% assign archive_oldest = archive_asc | first %}
 
 <div class="tag-hero">
-	<img class="tag-hero-icon" src="{{ site.baseurl }}/assets/img/folder.ico" alt="" />
+	<img class="tag-hero-icon" src="{{ site.baseurl }}/assets/img/icons/folder.png" alt="" />
 	<div class="tag-hero-text">
 		<p class="tag-hero-eyebrow">{{ archive_label }}{% if page.subcat %} · {{ page.cat | upcase }}{% endif %}</p>
 		<h1 class="tag-hero-title">{{ archive_title }}</h1>
@@ -36,7 +36,7 @@ Category pages (page.cat / page.subcat, see category/*.md) reuse this layout.
 <div class="tag-subfolders">
 	{% for s in archive_cat.subs %}
 	{% assign sub_count = archive_posts | where: "subcategory", s.name | size %}
-	<a class="tag-subfolder" href="{{ site.baseurl }}/category/{{ archive_cat.slug }}/{{ s.slug }}/"><img src="{{ site.baseurl }}/assets/img/folder.ico" alt="" />{{ s.name }} <span>{{ sub_count }}</span></a>
+	<a class="tag-subfolder" href="{{ site.baseurl }}/category/{{ archive_cat.slug }}/{{ s.slug }}/"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" alt="" />{{ s.name }} <span>{{ sub_count }}</span></a>
 	{% endfor %}
 </div>
 {% endif %}

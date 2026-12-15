@@ -246,10 +246,10 @@
 				</li>
 				{% if page.date %}
 				<li>
-					<button type="button" class="win95-fav-toggle" id="win95-fav-toggle" data-url="{{ site.baseurl }}{{ page.url }}" data-title="{{ page.title | escape }}" aria-pressed="false" title="즐겨찾기에 추가">☆ Favorite</button>
+					<button type="button" class="win95-fav-toggle" id="win95-fav-toggle" data-url="{{ site.baseurl }}{{ page.url }}" data-title="{{ page.title | escape }}" aria-pressed="false" title="즐겨찾기에 추가"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/star.png" alt="">Favorite</button>
 				</li>
 				<li class="win95-toc-wrap" id="win95-toc-wrap" hidden>
-					<button type="button" class="win95-toc-toggle" id="win95-toc-toggle" aria-expanded="false" aria-haspopup="true" title="목차 열기">☷ Contents</button>
+					<button type="button" class="win95-toc-toggle" id="win95-toc-toggle" aria-expanded="false" aria-haspopup="true" title="목차 열기"><img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/toc.png" alt="">Contents</button>
 					<ul class="win95-toc-list" id="win95-toc-list" hidden></ul>
 				</li>
 				{% endif %}
@@ -415,14 +415,17 @@
 					var btn = document.createElement('button');
 					btn.type = 'button';
 					btn.className = 'win95-copy-btn';
-					btn.textContent = 'copy';
+					var COPY_ICON = '<img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/copy.png" alt="">';
+					btn.innerHTML = COPY_ICON;
+					btn.setAttribute('aria-label', '코드 복사');
+					btn.title = '코드 복사';
 					btn.addEventListener('click', function () {
 						var text = pre.getAttribute('data-code-text') || '';
 						var done = function () {
 							btn.textContent = 'copied';
 							btn.classList.add('win95-copy-btn-done');
 							setTimeout(function () {
-								btn.textContent = 'copy';
+								btn.innerHTML = COPY_ICON;
 								btn.classList.remove('win95-copy-btn-done');
 							}, 1500);
 						};
@@ -502,7 +505,6 @@
 				};
 				var url = favBtn.getAttribute('data-url');
 				var setState = function (isFav) {
-					favBtn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
 					favBtn.title = isFav ? '즐겨찾기 해제' : '즐겨찾기에 추가';
 					favBtn.setAttribute('aria-pressed', String(isFav));
 				};

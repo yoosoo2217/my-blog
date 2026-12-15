@@ -8,14 +8,14 @@ show_profile: true
 <header class="page-hero">
   <p class="page-hero-eyebrow">Favorites</p>
   <h1 class="page-hero-title">다시 보고 싶은 글</h1>
-  <p class="page-hero-lead">글에서 ☆ Favorite를 눌러 두면 이 브라우저에 모여요. 나중에 한 번에 다시 읽을 수 있습니다.</p>
+  <p class="page-hero-lead">글에서 <img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/star.png" alt=""> Favorite를 눌러 두면 이 브라우저에 모여요. 나중에 한 번에 다시 읽을 수 있습니다.</p>
 </header>
 
-<p id="fav-hint" class="fav-hint">글 페이지의 "☆ Favorite" 버튼을 눌러두면 여기 모아서 볼 수 있어요. 이 브라우저에만 저장돼요.</p>
+<p id="fav-hint" class="fav-hint">글 페이지의 "<img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/star.png" alt=""> Favorite" 버튼을 눌러두면 여기 모아서 볼 수 있어요. 이 브라우저에만 저장돼요.</p>
 <div id="fav-empty" class="fav-empty" style="display:none;">
-  <span class="fav-empty-star" aria-hidden="true">☆</span>
+  <img class="ui-icon fav-empty-star" src="{{ site.baseurl }}/assets/img/icons/star.png" alt="">
   <p class="fav-empty-title">아직 즐겨찾기가 없어요</p>
-  <p class="fav-empty-text">마음에 드는 글에서 ☆ Favorite를 누르면 이곳에 차곡차곡 쌓입니다.</p>
+  <p class="fav-empty-text">마음에 드는 글에서 <img class="ui-icon" src="{{ site.baseurl }}/assets/img/icons/star.png" alt=""> Favorite를 누르면 이곳에 차곡차곡 쌓입니다.</p>
   <a class="fav-empty-btn" href="{{ site.baseurl }}/">글 둘러보기 →</a>
 </div>
 
@@ -64,7 +64,7 @@ show_profile: true
         var a = document.createElement('a');
         a.className = 'result-title';
         a.href = post.url;
-        a.textContent = '★ ' + post.title;
+        a.textContent = post.title;
         top.appendChild(a);
 
         var dateSpan = document.createElement('span');
