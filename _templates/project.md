@@ -2,7 +2,7 @@
 title: "[프로젝트명] 개선한 내용"
 date: YYYY-MM-DD
 category: Projects
-subcategory: "Keepsy"   # Keepsy | IEUM | Personal Projects
+subcategory: "Keepsy"   # Keepsy | IEUM | Pinder | Personal Projects
 tags:
   - project
   - React

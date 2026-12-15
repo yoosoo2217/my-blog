@@ -9,7 +9,7 @@
 | 유형 | `category` | `subcategory` | 템플릿 | 머리말 라벨 |
 |------|-----------|---------------|--------|-------------|
 | 공부 기록 | `Study` | `Frontend` · `Backend` · `Computer Science` · `Tools & Environment` | [study.md](study.md) | STUDY (테두리) |
-| 프로젝트 | `Projects` | `Keepsy` · `IEUM` · `Personal Projects` | [project.md](project.md) | PROJECT (검정 채움) |
+| 프로젝트 | `Projects` | `Keepsy` · `IEUM` · `Pinder` · `Personal Projects` | [project.md](project.md) | PROJECT (검정 채움) |
 | 트러블슈팅 | `Troubleshooting` | `Frontend` · `Backend` · `Environment` · `Performance` | [troubleshooting.md](troubleshooting.md) | TROUBLESHOOTING (점선) |
 
 ![탐색기 트리의 카테고리 폴더와 Projects 목록](../assets/img/guide-category-tree.jpg)

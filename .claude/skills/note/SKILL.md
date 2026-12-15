@@ -126,7 +126,7 @@ description: 이번 대화에서 배운 내용을 "나중에 다시 읽어도 �
 
 **프로젝트 글에만 적용한다. 공부 노트에는 적용하지 않는다.** 팀 프로젝트나 개인 프로젝트를 다루는 글(개발 진행, 회고, 기능 구현, 프로젝트에서 겪은 트러블슈팅)은 아래를 따른다.
 
-* **카테고리**: `category: Projects`, `subcategory`는 `Keepsy` / `IEUM` / `Personal Projects` 중 하나. 프로젝트에서 겪은 오류 하나를 다루는 글은 `Troubleshooting`으로 쓰고 프로젝트 글에서 링크한다.
+* **카테고리**: `category: Projects`, `subcategory`는 `Keepsy` / `IEUM` / `Pinder` / `Personal Projects` 중 하나. 프로젝트에서 겪은 오류 하나를 다루는 글은 `Troubleshooting`으로 쓰고 프로젝트 글에서 링크한다.
 * **태그**: `tags`에 반드시 `project`를 넣는다. 기술 태그(`Java`, `Git`, `SQL` 등)는 그대로 함께 넣는다. 한 글에 태그가 여러 개여도 된다(중복 허용).
 * **`project` 태그 목록 페이지**: `tag/project.md`가 이미 있다. 지우거나 이름을 바꾸지 않는다.
 * **프로젝트 전체를 소개하는 회고 글**은 `<프로젝트명> 팀 프로젝트 회고` 형식의 제목과 아래 9개 섹션 순서를 따른다.

@@ -19,6 +19,7 @@
     "subs": [
       { "name": "Keepsy", "slug": "keepsy" },
       { "name": "IEUM", "slug": "ieum" },
+      { "name": "Pinder", "slug": "pinder" },
       { "name": "Personal Projects", "slug": "personal-projects" }
     ]
   },
