@@ -2437,3 +2437,10 @@ img.ui-icon.fav-empty-star {
 	height: 40px !important;
 	margin: 0 auto 10px !important;
 }
+
+// The skin pins every player button to a white background, so an "on"
+// button (repeat, heart, playing) needs its black back for the white icon.
+.cy-mp-btn.cy-mp-btn-toggle-on {
+	background: $ink !important;
+	border-color: $ink !important;
+}
