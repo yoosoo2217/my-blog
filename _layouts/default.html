@@ -144,7 +144,7 @@
 	<div class="top-row{% if page.show_profile %} has-sidebar{% endif %}{% unless page.url == '/' %} win95-explorer-collapsed{% endunless %}">
 	<div class="wrapper">
 			<div class="default_title" id="win95-explorer-toggle">
-				<img src="{{ site.baseurl }}/assets/img/mycomputer.png" />
+				<img class="win95-title-line-icon" src="{{ site.baseurl }}/assets/img/icons/monitor.png" alt="" />
 				{% if page.tag %}
 					<h1>TAG: {{ page.tag }}</h1>
 				{% elsif page.cat %}
@@ -159,29 +159,29 @@
 		{% include topbar.html %}
 		<div class="tag_list">
 			<ul id="tag-list">
-				<li class="win95-folder{% unless page.tag or page.cat %} win95-folder-selected{% endunless %}"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/img/disk.png" />(C:)</a>
+				<li class="win95-folder{% unless page.tag or page.cat %} win95-folder-selected{% endunless %}"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/img/icons/hard-drive.png" alt="" />(C:)</a>
 			<ul>
 				{% for c in site.data.categories %}
-				<li class="win95-folder{% if page.cat == c.name and page.subcat == nil %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/" title="{{ c.name }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ c.name }}</a>
+				<li class="win95-folder{% if page.cat == c.name and page.subcat == nil %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/" title="{{ c.name }}"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />{{ c.name }}</a>
 					<ul>
 						{% for s in c.subs %}
-						<li class="win95-folder{% if page.cat == c.name and page.subcat == s.name %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/{{ s.slug }}/" title="{{ s.name }}"><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ s.name }}</a></li>
+						<li class="win95-folder{% if page.cat == c.name and page.subcat == s.name %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/category/{{ c.slug }}/{{ s.slug }}/" title="{{ s.name }}"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />{{ s.name }}</a></li>
 						{% endfor %}
 					</ul>
 				</li>
 				{% endfor %}
-				<li class="win95-folder"><a href="{{ site.baseurl }}/me/" title="About"><img src="{{ site.baseurl }}/assets/img/folder.ico" />About</a>
+				<li class="win95-folder"><a href="{{ site.baseurl }}/me/" title="About"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />About</a>
 					<ul>
-						<li class="win95-folder"><a href="{{ site.url }}/#about" title="Profile"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Profile</a></li>
-						<li class="win95-folder"><a href="{{ site.url }}/#skills" title="Tech Stack"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Tech Stack</a></li>
-						<li class="win95-folder"><a href="{{ site.url }}/#experience" title="Career &amp; Activities"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Career &amp; Activities</a></li>
+						<li class="win95-folder"><a href="{{ site.url }}/#about" title="Profile"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />Profile</a></li>
+						<li class="win95-folder"><a href="{{ site.url }}/#skills" title="Tech Stack"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />Tech Stack</a></li>
+						<li class="win95-folder"><a href="{{ site.url }}/#experience" title="Career &amp; Activities"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />Career &amp; Activities</a></li>
 					</ul>
 				</li>
-				<li class="win95-folder"><span class="win95-folder-name"><img src="{{ site.baseurl }}/assets/img/folder.ico" />Tags</span>
+				<li class="win95-folder"><span class="win95-folder-name"><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />Tags</span>
 					<ul>
 						{% assign tags = site.tags | sort %}
 						{% for tag in tags %}
-						<li class="win95-folder{% if page.tag == tag[0] %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/tag/{% if tag[0] == 'Next.js' %}nextjs{% else %}{{ tag[0] | slugify }}{% endif %}/" title="{{ tag[0] | replace:'-', ' ' }}"{% if page.tag == tag[0] %} aria-current="page"{% endif %}><img src="{{ site.baseurl }}/assets/img/folder.ico" />{{ tag[0] | replace:'-', ' ' }}</a></li>
+						<li class="win95-folder{% if page.tag == tag[0] %} win95-folder-selected{% endif %}"><a href="{{ site.baseurl }}/tag/{% if tag[0] == 'Next.js' %}nextjs{% else %}{{ tag[0] | slugify }}{% endif %}/" title="{{ tag[0] | replace:'-', ' ' }}"{% if page.tag == tag[0] %} aria-current="page"{% endif %}><img src="{{ site.baseurl }}/assets/img/icons/folder-closed.png" />{{ tag[0] | replace:'-', ' ' }}</a></li>
 						{% endfor %}
 					</ul>
 				</li>
@@ -201,7 +201,7 @@
 				<div class="tag-results-cols"><span>Name</span><span>Created</span></div>
 				<ul class="tag-results-list">
 					{% for post in list_posts %}
-					<li><a href="{{ site.baseurl }}{{ post.url }}" title="{{ post.title }}"><span class="tag-results-name"><img src="{{ site.baseurl }}/assets/img/file.ico" alt="" /><span class="tag-results-title">{{ post.title }}</span></span><span class="tag-results-date">{{ post.date | date: "%Y-%m-%d" }}</span></a></li>
+					<li><a href="{{ site.baseurl }}{{ post.url }}" title="{{ post.title }}"><span class="tag-results-name"><img src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="" /><span class="tag-results-title">{{ post.title }}</span></span><span class="tag-results-date">{{ post.date | date: "%Y-%m-%d" }}</span></a></li>
 					{% endfor %}
 				</ul>
 		</div>

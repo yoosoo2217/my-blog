@@ -765,8 +765,8 @@ ul.win95-postbar > li {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 10px;
-	padding: 16px 18px;
-	border: 2px solid $ink;
+	padding: 0;
+	border: 0;
 	text-decoration: none;
 	color: $ink;
 }
@@ -2443,4 +2443,53 @@ img.ui-icon.fav-empty-star {
 .cy-mp-btn.cy-mp-btn-toggle-on {
 	background: $ink !important;
 	border-color: $ink !important;
+}
+
+// --- Cruise FM: borderless buttons, centred transport, bigger disc ----------
+.cy-music-window .cy-mp-btn,
+.cy-music-window .cy-mp-btn:hover {
+	border: 0 !important;
+}
+
+.cy-mp-transport {
+	justify-content: center !important;
+	gap: 10px;
+}
+
+.cy-music-window .cy-mp-art {
+	width: 40px;
+	height: 40px;
+	background: transparent;
+	border: 0;
+}
+
+.cy-mp-art img.ui-icon {
+	width: 34px !important;
+	height: 34px !important;
+}
+
+// Roomier guestbook link
+.cy-window .cy-mg-write {
+	height: 36px;
+	gap: 8px;
+	margin: 12px 0 14px;
+	padding: 0 14px !important;
+}
+
+// --- Explorer window: line icons for folders and notes ---------------------
+#tag-list img,
+.tag-results-name img {
+	width: 16px !important;
+	height: 16px !important;
+	image-rendering: auto !important;
+}
+
+#tag-list li.win95-folder-selected > a img {
+	filter: invert(1) !important;
+}
+
+// Explorer title bar is black, so the black line icon is inverted to white.
+.default_title img.win95-title-line-icon {
+	image-rendering: auto;
+	filter: invert(1);
 }
