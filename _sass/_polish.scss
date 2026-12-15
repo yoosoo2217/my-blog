@@ -2636,3 +2636,118 @@ img.ui-icon.fav-empty-star {
 .cy-window .cy-mg-portfolio:hover img.ui-icon {
 	filter: invert(1);
 }
+
+// --- Explorer cleanup: fewer lines -------------------------------------------
+// Light pane borders, no inset shadow, no dotted tree connectors, a plain
+// list header and a status bar without boxes.
+.wrapper .tag_list,
+.wrapper .post_list {
+	border: 1px solid #e3e3e3 !important;
+	box-shadow: none !important;
+	// Chrome ignores ::-webkit-scrollbar while these are set, and its native
+	// thin bar draws arrow buttons; reset them so the slim bar below applies.
+	scrollbar-width: auto !important;
+	scrollbar-color: auto !important;
+}
+
+.wrapper .tag_list::-webkit-scrollbar,
+.wrapper .post_list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.wrapper .tag_list::-webkit-scrollbar-track,
+.wrapper .post_list::-webkit-scrollbar-track {
+	background: transparent;
+	border: 0;
+}
+
+.wrapper .tag_list::-webkit-scrollbar-thumb,
+.wrapper .post_list::-webkit-scrollbar-thumb {
+	background: #c4c4c4;
+	border: 0;
+}
+
+.wrapper .tag_list::-webkit-scrollbar-button,
+.wrapper .post_list::-webkit-scrollbar-button {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+#tag-list,
+#tag-list li ul li {
+	background-image: none !important;
+}
+
+.post_list .tag-results-cols span {
+	background: $paper !important;
+	color: #8a8a8a !important;
+	border: 0 !important;
+	border-bottom: 1px solid #e3e3e3 !important;
+}
+
+.post_total .left,
+.post_total .right {
+	border: 0 !important;
+	background: transparent !important;
+	color: #8a8a8a;
+}
+
+// --- Sidebar link buttons: the same thin outline as Favorite / Contents -----
+.cy-window .cy-mg .cy-mg-write {
+	display: flex !important;
+	justify-content: flex-start;
+	width: 100%;
+	height: 30px;
+	box-sizing: border-box;
+	margin: 0 0 6px !important;
+	padding: 0 10px !important;
+	gap: 8px;
+	background: $paper !important;
+	color: $ink !important;
+	border: 1px solid $line !important;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.cy-window .cy-mg .cy-mg-write img.ui-icon {
+	width: 14px !important;
+	height: 14px !important;
+	filter: none;
+}
+
+.cy-window .cy-mg .cy-mg-write:hover {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $ink !important;
+}
+
+.cy-window .cy-mg .cy-mg-write:hover img.ui-icon {
+	filter: invert(1);
+}
+
+.cy-window .cy-mg .cy-mg-portfolio {
+	margin-bottom: 14px !important;
+}
+
+// List header row: 28px, the same height as the (C:) row beside it.
+.post_list .tag-results-cols span {
+	display: flex !important;
+	align-items: center;
+	height: 28px;
+	box-sizing: border-box;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+// Faint guide line down each folder's children.
+#tag-list li > ul {
+	margin-left: 14px !important;
+	border-left: 1px solid #e3e3e3;
+}
+
+#tag-list li ul li {
+	margin-left: 0 !important;
+	padding-left: 14px !important;
+}
