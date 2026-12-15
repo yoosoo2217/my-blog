@@ -6,6 +6,8 @@ subcategory: "Backend"
 tags:
   - Spring
   - Java
+  - REST
+  - Swagger
 ---
 
 ## 학습 배경
