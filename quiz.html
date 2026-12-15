@@ -12,6 +12,16 @@ browser; results are kept in this browser's localStorage only.
 end the inline <script> early.
 {% endcomment %}
 
+{% assign quiz_total = 0 %}
+{% for quiz_file in site.data.quiz %}
+  {% assign quiz_total = quiz_total | plus: quiz_file[1].size %}
+{% endfor %}
+<header class="quiz-head">
+  <p class="quiz-eyebrow">Study Quiz · {{ quiz_total }}문제</p>
+  <h1 class="quiz-head-title">배운 걸 문제로 확인하기</h1>
+  <p class="quiz-head-lead">블로그 글에서 만든 문제를 Java · Spring · Git · SQL 등 주제별로 풀어 보세요. 결과는 이 브라우저에만 저장됩니다.</p>
+</header>
+
 <div class="quiz" id="quiz">
   <noscript><p>퀴즈는 JavaScript가 켜져 있어야 풀 수 있어요.</p></noscript>
 </div>
@@ -28,6 +38,7 @@ end the inline <script> early.
   var TOPIC_ORDER = ['Java', 'Spring', 'Git', 'SQL', 'HTML', 'CSS', 'Markdown'];
 
   var root = document.getElementById('quiz');
+  var quizHead = document.querySelector('.quiz-head');
 
   // ---- data ---------------------------------------------------------------
   var ALL = [];
@@ -73,7 +84,7 @@ end the inline <script> early.
   function postLink(slug, label) {
     var info = POSTS[slug];
     if (!info) { return null; }
-    var a = el('a', null, label || ('📄 ' + info.t));
+    var a = el('a', null, label || (info.t));
     a.href = info.u;
     return a;
   }
@@ -92,6 +103,7 @@ end the inline <script> early.
   function showSetup() {
     setKeyHandler(null);
     clear(root);
+    if (quizHead) { quizHead.hidden = false; }
 
     if (ALL.length === 0) {
       root.appendChild(el('p', null, '아직 등록된 퀴즈가 없어요.'));
@@ -100,8 +112,7 @@ end the inline <script> early.
 
     var stats = loadStats();
 
-    root.appendChild(el('p', 'quiz-lead',
-      '블로그 글을 바탕으로 만든 문제예요. 풀고 싶은 주제를 고르세요. (총 ' + ALL.length + '문제)'));
+    root.appendChild(el('p', 'quiz-lead', '풀고 싶은 주제를 고르세요.'));
 
     // topics
     var g1 = el('fieldset', 'quiz-group');
@@ -112,7 +123,7 @@ end the inline <script> early.
       var box = document.createElement('input');
       box.type = 'checkbox';
       box.value = topic;
-      box.checked = (topics.length === 1);
+      box.checked = (topics.length === 1) || (topic === topics[0]);
       label.appendChild(box);
       label.appendChild(el('span', 'quiz-topic-name', topic));
       label.appendChild(el('span', 'quiz-topic-count', countOf(topic) + '문제'));
@@ -202,6 +213,7 @@ end the inline <script> early.
   }
 
   function startRun(pool, doShuffle) {
+    if (quizHead) { quizHead.hidden = true; }
     state = {
       shuffle: doShuffle,
       items: pool.map(function (item) { return prepare(item, doShuffle); }),
@@ -382,14 +394,14 @@ end the inline <script> early.
         var li = el('li');
         li.appendChild(el('div', 'quiz-wrong-q', r.src.q));
         li.appendChild(el('div', 'quiz-wrong-a', '정답: ' + r.src.choices[r.src.answer]));
-        var link = postLink(r.src.post, '📄 다시 읽기: ' + (POSTS[r.src.post] ? POSTS[r.src.post].t : ''));
+        var link = postLink(r.src.post, '다시 읽기: ' + (POSTS[r.src.post] ? POSTS[r.src.post].t : ''));
         if (link) { li.appendChild(link); }
         ol.appendChild(li);
       });
       wg.appendChild(ol);
       root.appendChild(wg);
     } else {
-      root.appendChild(el('p', 'quiz-lead', '전부 맞혔어요! 🎉'));
+      root.appendChild(el('p', 'quiz-lead', '전부 맞혔어요! ヽ(・∀・)ﾉ'));
     }
 
     var actions = el('div', 'quiz-actions');

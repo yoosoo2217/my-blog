@@ -22,13 +22,26 @@ function toggleMaximize () {
 
 var maxBtn = document.querySelector(".post_title .btn_max");
 if (maxBtn) {
-	var postBtns = document.querySelectorAll(".post_title .btn");
-	var minBtn = postBtns[postBtns.length - 1];
+	var minBtn = document.querySelector(".post_title .btn_min");
+
+	// The title bar buttons are focusable divs, so Enter/Space has to be
+	// wired up by hand to match the click behaviour.
+	function onKeyActivate (node, fn) {
+		if (!node) { return; }
+		node.addEventListener("keydown", function (e) {
+			if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+				e.preventDefault();
+				fn();
+			}
+		}, false);
+	}
 
 	maxBtn.title = "크게 보기";
 	maxBtn.addEventListener("click", toggleMaximize, false);
+	onKeyActivate(maxBtn, toggleMaximize);
 	if (minBtn && minBtn !== maxBtn) {
 		minBtn.addEventListener("click", function () { setMaximized(false); }, false);
+		onKeyActivate(minBtn, function () { setMaximized(false); });
 	}
 	document.addEventListener("keydown", function (e) {
 		if (e.key === "Escape") { setMaximized(false); }

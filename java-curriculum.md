@@ -5,16 +5,24 @@ permalink: /java-curriculum/
 show_profile: true
 ---
 
-<p style="color:#555; font-size:0.85rem; margin-bottom:1rem;">지금까지 쓴 Java 글을 배운 순서대로 쭉 모아뒀어요. 위에서부터 차례로 읽으면 하나로 이어집니다.</p>
-
-<ol style="padding-left:1.4rem; margin:0;">
 {% assign java_posts = site.tags['Java'] | sort: "date" %}
+{% assign java_first = java_posts | first %}
+{% assign java_last = java_posts | last %}
+<header class="page-hero">
+  <p class="page-hero-eyebrow">Java Curriculum</p>
+  <h1 class="page-hero-title">자바, 차곡차곡</h1>
+  <p class="page-hero-lead">지금까지 쓴 Java 글을 배운 순서대로 모았어요. 위에서부터 차례로 읽으면 하나로 이어집니다.</p>
+  <p class="page-hero-meta">총 {{ java_posts | size }}편 · {{ java_first.date | date: "%Y.%m" }} — {{ java_last.date | date: "%Y.%m" }}</p>
+</header>
+
+<ol class="curriculum-list">
 {% for post in java_posts %}
-  <li style="margin-bottom:0.9rem; line-height:1.4;">
-    <a href="{{ site.baseurl }}{{ post.url }}" style="color:#000000; font-weight:700; text-decoration:none;">{{ post.title }}</a>
-    <div style="font-size:0.75rem; color:#888;">{{ post.date | date: "%Y.%m.%d" }}</div>
+  <li class="curriculum-item">
+    <span class="curriculum-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+    <a class="curriculum-title" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+    <span class="curriculum-date">{{ post.date | date: "%Y.%m.%d" }}</span>
   </li>
 {% endfor %}
 </ol>
 
-<p style="color:#888; font-size:0.75rem; margin-top:1rem;">총 {{ java_posts | size }}편 · 새 글이 올라오면 이 목록에도 자동으로 추가됩니다.</p>
+<p class="page-foot">총 {{ java_posts | size }}편 · 새 글이 올라오면 이 목록에도 자동으로 추가됩니다.</p>

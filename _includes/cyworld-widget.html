@@ -27,9 +27,9 @@
 			</div>
 
 			<div class="cy-subrow">
-				<span class="cy-sublink">HISTORY</span>
+				<a class="cy-sublink" href="{{ site.baseurl }}/java-curriculum/">HISTORY</a>
 				<span class="cy-sep">|</span>
-				<span class="cy-sublink">EDIT</span>
+				<a class="cy-sublink" href="https://github.com/yoosoo2217/my-blog/edit/main/_data/tmi.yml" target="_blank" rel="noopener">EDIT</a>
 			</div>
 
 			{% assign gb = site.data.guestbook %}
@@ -113,7 +113,10 @@
 			<img
 				src="https://api.visitorbadge.io/api/visitors?path=yoosoo2217%2Fmy-blog&label=VISITORS&labelColor=%23555555&countColor=%23000000"
 				alt="방문자 수"
+				loading="lazy"
+				onerror="this.parentNode.classList.add('is-offline'); this.remove();"
 			>
+			<span class="cy-hit-fallback" aria-hidden="true">VISITORS <b>—</b></span>
 		</div>
 	</div>
 

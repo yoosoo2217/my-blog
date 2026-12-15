@@ -1,11 +1,14 @@
 
-
+{% assign quiz_total = 0 %}
+{% for quiz_file in site.data.quiz %}
+	{% assign quiz_total = quiz_total | plus: quiz_file[1].size %}
+{% endfor %}
 
 <div class="home-row">
 <section class="home-block">
 <!-- ==================== 전체 진행률 ==================== -->
 
-<h2 class="home-section">Study <b>Progress</b></h2>
+<h2 class="home-section"><span class="home-section-title">Study <b>Progress</b></span><span class="home-section-meta">175 Days</span></h2>
 
 <div class="home-progress">
 
@@ -15,6 +18,11 @@
 
   <div class="home-progress-bar">
     <div id="progress-bar-fill" class="home-progress-fill"></div>
+  </div>
+
+  <div class="home-progress-caption">
+    <span>2026.08.26 — 2027.02.16</span>
+    <span id="progress-remain">D-64</span>
   </div>
 
 </div>
@@ -48,9 +56,16 @@
   var pct =
     Math.round((day / totalDays) * 100);
 
+  var remain = totalDays - day;
+
   document.getElementById('progress-text').innerHTML =
     'DAY <strong>' + day + '</strong> / ' + totalDays +
     ' <span class="home-progress-pct">' + pct + '%</span>';
+
+  var remainEl = document.getElementById('progress-remain');
+  if (remainEl) {
+    remainEl.textContent = remain > 0 ? 'D-' + remain : 'D-DAY';
+  }
 
   var fill = document.getElementById('progress-bar-fill');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,11 +97,12 @@
 <section class="home-block">
 <!-- ==================== 퀴즈 ==================== -->
 
-<h2 class="home-section">Study <b>Quiz</b></h2>
+<h2 class="home-section"><span class="home-section-title">Study <b>Quiz</b></span><span class="home-section-meta">{{ quiz_total }}문제</span></h2>
 
 <div class="quiz-home">
+  <div class="quiz-home-icon" aria-hidden="true">?</div>
   <p class="quiz-home-text">블로그 글로 만든 문제를 Java · Spring · Git · SQL 등 주제별로 풀어 보세요.</p>
-  <a class="quiz-btn quiz-btn-primary" href="{{ site.baseurl }}/quiz/">📝 퀴즈 풀기</a>
+  <a class="quiz-btn quiz-btn-primary" href="{{ site.baseurl }}/quiz/">퀴즈 풀기 <span aria-hidden="true">→</span></a>
 </div>
 
 </section>
@@ -96,7 +112,7 @@
 <section class="home-block">
 <!-- ==================== 최근 학습 기록 ==================== -->
  
-<h2 class="home-section">Recent <b>Study Log</b></h2>
+<h2 class="home-section"><span class="home-section-title">Recent <b>Study Log</b></span><span class="home-section-meta">{{ site.posts | size }} Notes</span></h2>
 
 <div class="win95-explorer-list">
   <table>
@@ -110,7 +126,7 @@
     <tbody>
       {% for post in site.posts limit:6 %}
       <tr onclick="location.href='{{ site.baseurl }}{{ post.url }}'">
-        <td><a href="{{ site.baseurl }}{{ post.url }}">📄 {{ post.title }}</a></td>
+        <td><a href="{{ site.baseurl }}{{ post.url }}"><img class="home-log-file" src="{{ site.baseurl }}/assets/img/file.ico" alt="" />{{ post.title }}</a></td>
         <td>Document</td>
         <td>{{ post.date | date: "%m/%d" }}</td>
       </tr>
@@ -124,7 +140,7 @@
 <section class="home-block">
 <!-- ==================== 학습 캘린더 ==================== -->
 
-<h2 class="home-section">Study <b>Calendar</b></h2>
+<h2 class="home-section"><span class="home-section-title">Study <b>Calendar</b></span><span class="home-section-meta">Monthly</span></h2>
 
 <div id="study-calendar" class="win95-cal">
 
@@ -148,7 +164,7 @@
 
 <!-- ==================== 주간 학습 흐름 ==================== -->
 
-<h2 class="home-section">Weekly <b>Study Flow</b></h2>
+<h2 class="home-section"><span class="home-section-title">Weekly <b>Study Flow</b></span><span class="home-section-meta">최근 2주</span></h2>
 
 <div class="win95-weekflow">
   <div class="win95-weekflow-weeks">
@@ -189,12 +205,12 @@
 
 <!-- ==================== GitHub 연동 ==================== -->
 
-<h2 class="home-section">GitHub <b>Works</b></h2>
-<div style="margin:0;">
-
-  <img src="https://streak-stats.demolab.com/?user=yoosoo2217&ring=000000&fire=000000&currStreakLabel=000000">
-
-</div>
+<h2 class="home-section"><span class="home-section-title">GitHub <b>Works</b></span><span class="home-section-meta"><a href="https://github.com/yoosoo2217" target="_blank" rel="noopener">@yoosoo2217 ↗</a></span></h2>
+<a class="home-github" href="https://github.com/yoosoo2217" target="_blank" rel="noopener">
+  <img src="https://streak-stats.demolab.com/?user=yoosoo2217&hide_border=true&background=FFFFFF&ring=000000&fire=000000&currStreakNum=000000&sideNums=000000&currStreakLabel=000000&sideLabels=000000&dates=5F5F5F&stroke=000000" alt="yoosoo2217의 GitHub 커밋 스트릭" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+  <span class="home-github-fallback" hidden>GitHub 프로필에서 커밋 기록 보기 ↗</span>
+  <span class="home-github-cap">github.com/yoosoo2217 · commits &amp; streaks</span>
+</a>
 
 <!-- 방문자 수(HIT COUNT)는 왼쪽 사이드바(cyworld-widget.html)로 옮겼다. -->
 

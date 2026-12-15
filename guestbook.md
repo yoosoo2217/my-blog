@@ -1,11 +1,15 @@
 ---
 layout: default
-title: "💬 Guestbook.exe"
+title: "Guestbook.exe"
 permalink: /guestbook/
 show_profile: true
 ---
 
-얘도라 만나서 방가방가~~ 방명록 남겨줘! *^▽^*
+<header class="page-hero">
+  <p class="page-hero-eyebrow">Guestbook</p>
+  <h1 class="page-hero-title">한 줄 남기고 가요</h1>
+  <p class="page-hero-lead">얘도라 만나서 방가방가~~ 방명록 남겨줘! *^▽^*</p>
+</header>
 
 <div class="gb-comments">
   <script src="https://giscus.app/client.js"

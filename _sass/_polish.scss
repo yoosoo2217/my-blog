@@ -1,0 +1,2378 @@
+// ==========================================================================
+// Final design pass — "refined monochrome desktop"
+// --------------------------------------------------------------------------
+// Loaded last (after _main.scss and _portfolio-skin.scss), so everything here
+// is an intentional override. The goal is not a new theme: it keeps the
+// Windows 95 shell and the black-and-white portfolio surface, then tightens
+// the proportions, type scale, spacing and interaction states so every page
+// reads as one system.
+//
+// Sections
+//   1. Base & tokens
+//   2. Window chrome
+//   3. Menu / toolbar
+//   4. Explorer
+//   5. Home dashboard
+//   6. Post reading view
+//   7. Tag archive
+//   8. Inner pages (About, Search, Favorites, Curriculum)
+//   9. Quiz
+//  10. Responsive & print
+// ==========================================================================
+
+$ink: #000000;
+$paper: #ffffff;
+$mute: #5f5f5f;
+$line: #d9d9d9;
+$soft: #f4f4f4;
+$display: "Sora", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+
+// --- 1. Base & tokens ------------------------------------------------------
+body {
+	background-color: $soft;
+	background-image: radial-gradient(#dcdcdc 1px, transparent 1px);
+	background-size: 22px 22px;
+	color: $ink;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: $ink;
+	color: $paper;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}
+
+// One focus language for the whole desktop: a hard 2px black ring outside
+// the control (white on black surfaces), never the browser's blue halo.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+	outline: 2px solid $ink;
+	outline-offset: 2px;
+}
+.win95-taskbar a:focus-visible,
+.win95-taskbar button:focus-visible,
+.win95-start-menu a:focus-visible,
+.post_title a:focus-visible,
+.default_title a:focus-visible {
+	outline-color: $paper;
+}
+
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 12px;
+	z-index: 3000;
+	padding: 10px 18px;
+	background: $ink;
+	color: $paper;
+	font: 700 13px $display;
+	text-decoration: none;
+	border: 2px solid $paper;
+}
+.skip-link:focus {
+	top: 12px;
+}
+
+// A quiet, monochrome scrollbar so the panes read as part of the OS.
+* {
+	scrollbar-width: thin;
+	scrollbar-color: $ink #ededed;
+}
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+::-webkit-scrollbar-track {
+	background: #ededed;
+	border-left: 1px solid $line;
+}
+::-webkit-scrollbar-thumb {
+	background: $ink;
+	border: 3px solid #ededed;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #333333;
+}
+
+// --- 2. Window chrome ------------------------------------------------------
+.default_title,
+.post_title {
+	display: flex !important;
+	align-items: center;
+	min-height: 28px;
+	padding: 3px 6px !important;
+	box-sizing: border-box;
+}
+
+.default_title h1,
+.post_title h1 {
+	float: none !important;
+	margin: 0;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	line-height: 18px !important;
+	letter-spacing: 0.005em;
+}
+
+.default_title img,
+.post_title img {
+	float: none !important;
+	width: 14px;
+	height: 14px;
+	margin: 0 8px 0 0;
+	image-rendering: pixelated;
+}
+
+.default_title h1 {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Window buttons: 16 × 14 white squares, grouped at the right edge in the
+// classic min / max / close order.
+.post_title .win95-title-btns {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: 0 0 auto;
+}
+
+.post_title .win95-close-btn {
+	display: flex;
+	margin: 0 !important;
+	text-decoration: none;
+}
+
+.post_title .btn {
+	float: none !important;
+	width: 16px !important;
+	height: 14px !important;
+	margin: 0 !important;
+	background: $paper !important;
+	color: $ink !important;
+	border: 1px solid $paper !important;
+	box-shadow: none !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.post_title .btn span {
+	position: static !important;
+	font-size: 9px !important;
+	line-height: 1 !important;
+	left: auto !important;
+	top: auto !important;
+}
+
+.post_title .btn:hover,
+.post_title .win95-close-btn:hover .btn {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $paper !important;
+}
+
+.post_title .btn:active {
+	transform: translateY(1px);
+}
+
+.post_title .btn[aria-pressed="true"] {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+// The explorer's collapse caret on post pages.
+.win95-explorer-toggle-label {
+	margin-left: auto;
+	padding: 0 4px;
+	font-size: 11px;
+	color: $paper;
+}
+
+// --- 3. Menu / toolbar -----------------------------------------------------
+.wrapper ul.topbar {
+	gap: 0 !important;
+	padding: 3px 6px !important;
+	background: $paper;
+	border-bottom: 1px solid $line;
+	box-sizing: border-box;
+}
+
+.wrapper ul.topbar li {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	font-size: 12px !important;
+}
+
+.wrapper ul.topbar li + li {
+	border-left: 1px solid $line !important;
+}
+
+.wrapper ul.topbar li a {
+	display: flex;
+	align-items: center;
+	height: 24px;
+	padding: 0 12px;
+	color: $ink;
+	text-decoration: none;
+	border: 0;
+	font-size: 12px;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.wrapper ul.topbar li a:hover,
+.wrapper ul.topbar li a:focus-visible,
+.wrapper ul.topbar li a[aria-current="page"] {
+	background: $ink !important;
+	color: $paper !important;
+	outline: 0;
+}
+
+.wrapper ul.topbar li a u {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+// Post / page toolbar: same height and rhythm as the menu bar.
+ul.win95-postbar {
+	min-height: 30px;
+	padding: 3px 12px !important;
+	box-sizing: border-box;
+	background: $paper;
+	border-bottom: 1px solid $line;
+}
+
+ul.win95-postbar > li {
+	font-size: 11px;
+}
+
+.win95-postbar-path {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-family: $mono;
+	font-size: 11px !important;
+	color: $mute;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.win95-postbar-path a {
+	color: $ink;
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+}
+
+.win95-postbar-path a:hover {
+	border-bottom-color: $ink;
+}
+
+.win95-postbar-sep {
+	color: #a3a3a3;
+}
+
+.win95-postbar-file {
+	color: $mute;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.win95-fav-toggle,
+.win95-toc-toggle {
+	height: 22px;
+	padding: 0 8px !important;
+	font-size: 11px !important;
+	border: 1px solid $line !important;
+	background: $paper !important;
+	color: $ink !important;
+	box-shadow: none !important;
+}
+
+.win95-fav-toggle:hover,
+.win95-toc-toggle:hover,
+.win95-toc-toggle[aria-expanded="true"] {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $ink !important;
+}
+
+.win95-toc-list {
+	border: 2px solid $ink !important;
+	background: $paper !important;
+	box-shadow: 6px 6px 0 #dcdcdc;
+	padding: 4px !important;
+}
+
+.win95-toc-list li a {
+	padding: 6px 10px !important;
+	font-size: 12px !important;
+	color: $ink;
+}
+
+.win95-toc-list li a:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+// Reading progress: a 4px rule that belongs to the window, not the page.
+.win95-progress {
+	height: 4px !important;
+	background: #ededed !important;
+	border: 0 !important;
+}
+
+.win95-progress-fill {
+	background: $ink !important;
+}
+
+// --- 4. Explorer -----------------------------------------------------------
+.top-row:not(.win95-explorer-collapsed) .tag_list,
+.top-row:not(.win95-explorer-collapsed) .post_list {
+	min-height: 208px;
+	max-height: 208px;
+}
+
+#tag-list li a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 6px;
+	box-sizing: border-box;
+}
+
+#tag-list li a:hover {
+	background: #ececec !important;
+}
+
+#tag-list li.win95-folder-selected > a,
+#tag-list li.win95-folder-selected > a:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+#tag-list li.win95-folder-selected > a img {
+	filter: grayscale(1) brightness(2);
+}
+
+.post_list.post_list-details .tag-results-list li a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	font-size: 12px;
+	color: $ink;
+	text-decoration: none;
+}
+
+.post_list.post_list-details .tag-results-list li a:hover {
+	background: $ink;
+	color: $paper;
+}
+
+.post_list.post_list-details .tag-results-name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.post_list.post_list-details .tag-results-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.post_list.post_list-details .tag-results-date {
+	margin-left: auto;
+	font-family: $mono;
+	font-size: 11px;
+	color: $mute;
+}
+
+.post_list.post_list-details .tag-results-list li a:hover .tag-results-date {
+	color: $paper;
+}
+
+.post_total {
+	display: flex;
+	gap: 4px;
+	padding: 4px 2px 2px;
+}
+
+.post_total .left,
+.post_total .right {
+	box-sizing: border-box;
+	border: 1px solid $line;
+	background: $paper;
+	padding: 3px 8px;
+	font-size: 11px;
+	color: $mute;
+}
+
+.post_total .left {
+	flex: 0 0 auto;
+	min-width: 120px;
+}
+
+.post_total .right {
+	flex: 1 1 auto;
+}
+
+// --- 5. Home dashboard -----------------------------------------------------
+.content .post_content.is-home {
+	padding: 20px 32px 28px;
+}
+
+.content .post_content .home-section {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 32px 0 12px;
+	padding: 0 0 6px;
+	border-bottom: 1px solid $ink;
+	font-family: $display;
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+
+.content .post_content .home-section-title {
+	flex: 0 1 auto;
+}
+
+.content .post_content .home-section b {
+	font-weight: 800;
+}
+
+.home-section-meta {
+	margin-left: auto;
+	font: 500 10px $display;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: $mute;
+	white-space: nowrap;
+}
+
+.home-section-meta a {
+	color: $ink;
+	text-decoration: none;
+	border-bottom: 1px solid $ink;
+}
+
+.content .post_content .home-block .home-section {
+	margin-top: 0;
+}
+
+.home-row {
+	gap: 20px 32px;
+}
+
+.home-row + .home-row {
+	margin-top: 32px;
+}
+
+// Progress
+.post_content .home-progress-text {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	margin: 0 0 10px;
+	font: 500 13px $display;
+	color: $mute;
+}
+
+.post_content .home-progress-text strong {
+	font-size: 28px;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	color: $ink;
+	font-variant-numeric: tabular-nums;
+}
+
+.home-progress-pct {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 7px;
+	background: $ink;
+	color: $paper;
+	font: 700 11px $display;
+	vertical-align: 4px;
+}
+
+.home-progress-bar {
+	height: 12px;
+	border: 2px solid $ink !important;
+	box-shadow: none !important;
+	background: $paper;
+}
+
+.home-progress-caption {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 10px;
+	font: 500 10px $display;
+	letter-spacing: 0.06em;
+	color: $mute;
+}
+
+.home-progress-caption b {
+	color: $ink;
+	font-weight: 700;
+}
+
+// Quiz call-to-action
+.home-row .quiz-home {
+	display: grid;
+	grid-template-columns: 36px minmax(0, 1fr);
+	align-items: center;
+	gap: 6px 14px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 2px solid $ink;
+}
+
+.quiz-home-icon {
+	grid-row: 1 / span 2;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: $ink;
+	color: $paper;
+	font: 800 20px $display;
+	line-height: 1;
+}
+
+.post_content .quiz-home-text {
+	margin: 0;
+	font-size: 12.5px;
+	line-height: 1.65;
+	color: $mute;
+}
+
+.quiz-home .quiz-btn,
+.quiz-home .quiz-btn-primary {
+	justify-self: start;
+	padding: 5px 11px !important;
+	font-size: 11px !important;
+	letter-spacing: 0.04em;
+}
+
+// Recent log table
+.win95-explorer-list {
+	border: 2px solid $ink !important;
+	box-shadow: none !important;
+}
+
+.win95-explorer-list thead th {
+	padding: 7px 12px !important;
+	font: 600 10px $display !important;
+	letter-spacing: 0.1em !important;
+	text-transform: uppercase;
+}
+
+.win95-explorer-list tbody td {
+	padding: 5px 10px !important;
+	font-size: 12px !important;
+}
+
+.win95-explorer-list tbody td a {
+	font-weight: 600;
+	text-decoration: none !important;
+	border-bottom: 0 !important;
+}
+
+.win95-explorer-list tbody td:nth-child(2),
+.win95-explorer-list tbody td:nth-child(3) {
+	font-family: $mono;
+	font-size: 11px !important;
+	color: $mute !important;
+}
+
+// Calendar
+.win95-cal {
+	padding: 10px !important;
+	border: 2px solid $ink !important;
+	box-shadow: none !important;
+}
+
+.win95-cal-head {
+	padding: 0 0 10px !important;
+}
+
+.win95-cal-title {
+	font-family: $display !important;
+	font-size: 13px !important;
+	font-weight: 800;
+	letter-spacing: 0.06em !important;
+}
+
+.win95-cal-nav {
+	width: 28px !important;
+	height: 24px !important;
+	background: $paper !important;
+	color: $ink !important;
+	border: 1.5px solid $ink !important;
+	font-size: 9px !important;
+}
+
+.win95-cal-nav:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+.win95-cal-grid {
+	border: 0 !important;
+	border-top: 1px solid $ink !important;
+	padding: 0 !important;
+}
+
+.win95-cal-dow {
+	padding: 8px 0 6px !important;
+	margin: 0 !important;
+	border-bottom: 1px solid $ink !important;
+	font: 600 9px $display !important;
+	letter-spacing: 0.1em !important;
+	text-transform: uppercase;
+	color: $mute !important;
+}
+
+.win95-cal-cell {
+	margin: 0 !important;
+	padding: 2px 0 8px !important;
+	border: 0 !important;
+	border-right: 1px solid #ececec !important;
+	border-bottom: 1px solid #ececec !important;
+	font-size: 12px !important;
+}
+
+.win95-cal-cell:nth-child(7n) {
+	border-right: 0 !important;
+}
+
+.win95-cal-cell.has-post {
+	font-weight: 800 !important;
+}
+
+.win95-cal-cell.has-post::after {
+	width: 4px;
+	height: 4px;
+	margin-left: -2px;
+	bottom: 3px;
+}
+
+.win95-cal-cell.is-today {
+	outline: 2px solid $ink !important;
+	outline-offset: -2px !important;
+}
+
+.win95-cal-cell.is-selected,
+.win95-cal-cell.is-selected:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+.win95-cal-selected {
+	border: 0 !important;
+	border-top: 1px solid $ink !important;
+	margin-top: 10px !important;
+	padding-top: 6px;
+	font-size: 11px;
+}
+
+.win95-cal-hint,
+.win95-cal-empty {
+	padding: 2px 0 !important;
+	font-size: 10.5px;
+	color: $mute !important;
+	line-height: 1.5;
+}
+
+.win95-cal-selhead {
+	background: transparent !important;
+	border-bottom: 1px solid $line !important;
+	padding: 0 0 4px !important;
+	font-family: $mono !important;
+	font-size: 10px !important;
+}
+
+// Weekly flow: two vertical timelines instead of a stretched horizontal one.
+.post_content .win95-weekflow {
+	padding: 12px 16px 10px !important;
+}
+
+.win95-weekflow .win95-weekflow-weeks {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 0;
+}
+
+.win95-weekflow .win95-weekflow-col {
+	min-width: 0;
+	padding-right: 26px;
+}
+
+.win95-weekflow .win95-weekflow-col + .win95-weekflow-col {
+	padding-right: 0;
+	padding-left: 26px;
+	border-left: 1px solid #333333;
+}
+
+.win95-weekflow .win95-weekflow-weeklabel {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin-bottom: 14px !important;
+	font: 700 12px $display;
+	letter-spacing: 0.04em;
+}
+
+.win95-weekflow .win95-weekflow-range {
+	margin-left: 0;
+	font: 400 10px $mono;
+	color: #9a9a9a !important;
+}
+
+.win95-weekflow .win95-weekflow-line {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-top: 0;
+}
+
+.win95-weekflow .win95-weekflow-line::before {
+	top: 5px;
+	bottom: 5px;
+	left: 4px;
+	right: auto;
+	width: 1px;
+	height: auto;
+	background: #444444 !important;
+}
+
+.win95-weekflow .win95-weekflow-item {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: 10px;
+	padding-left: 18px;
+	flex: 0 1 auto;
+}
+
+.win95-weekflow .win95-weekflow-node {
+	position: absolute;
+	left: 0;
+	top: 5px;
+	width: 9px;
+	height: 9px;
+	margin: 0;
+}
+
+.win95-weekflow .win95-weekflow-date {
+	flex: 0 0 36px;
+	font: 700 10px $mono;
+}
+
+.win95-weekflow .win95-weekflow-post-title {
+	margin-top: 0;
+	font-size: 12px !important;
+	line-height: 1.55;
+}
+
+.win95-weekflow .win95-weekflow-more {
+	margin-top: 12px !important;
+	padding-left: 18px;
+	font: 400 10px $mono;
+}
+
+// GitHub works
+.home-github {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 16px 18px;
+	border: 2px solid $ink;
+	text-decoration: none;
+	color: $ink;
+}
+
+.home-github img {
+	display: block;
+	width: 100%;
+	max-width: 520px;
+	height: auto;
+}
+
+.home-github-cap {
+	font: 500 10px $display;
+	letter-spacing: 0.06em;
+	color: $mute;
+}
+
+.home-github:hover .home-github-cap {
+	color: $ink;
+	text-decoration: underline;
+}
+
+// --- 6. Post reading view --------------------------------------------------
+.content .post_content.is-post {
+	padding: 24px 26px 34px;
+}
+
+.content .post_head {
+	padding-bottom: 18px;
+	border-bottom: 1px solid $ink;
+}
+
+.post_content .post_head-title {
+	margin: 0 0 16px;
+	font-size: clamp(28px, 3vw, 40px);
+	line-height: 1.22;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.post_head-meta {
+	font: 500 11px $display;
+	letter-spacing: 0.02em;
+	color: $mute;
+}
+
+.post_head-meta time {
+	font-weight: 700;
+	color: $ink;
+}
+
+.post_head-tag {
+	padding: 2px 8px;
+	border: 1px solid $ink;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.post_head-reading {
+	color: $mute;
+}
+
+.win95-explorer-collapsed .post_content {
+	font-size: 16px;
+	line-height: 1.85;
+	letter-spacing: -0.003em;
+}
+
+.win95-explorer-collapsed .post_content > p {
+	margin-bottom: 22px;
+}
+
+.win95-explorer-collapsed .post_content > table {
+	margin-top: 10px;
+	margin-bottom: 28px;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.win95-explorer-collapsed .post_content > table th {
+	padding: 10px 14px;
+	background: $soft;
+	border-bottom: 2px solid $ink;
+	font-weight: 700;
+}
+
+.win95-explorer-collapsed .post_content > table td {
+	padding: 10px 14px;
+	border-bottom: 1px solid $line;
+}
+
+.win95-explorer-collapsed .post_content > table tbody tr:nth-child(even) {
+	background: #fafafa;
+}
+
+.win95-explorer-collapsed .post_content > table tbody tr:hover {
+	background: #f1f1f1;
+}
+
+.win95-explorer-collapsed .post_content h2 {
+	margin-top: 52px;
+	margin-bottom: 18px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid $ink;
+	font-size: 27px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+
+.win95-explorer-collapsed .post_content h2::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 10px;
+	background: $ink;
+	vertical-align: 3px;
+}
+
+.win95-explorer-collapsed .post_content h3 {
+	margin-top: 34px;
+	margin-bottom: 12px;
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+.win95-explorer-collapsed .post_content h4 {
+	margin-top: 26px;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.win95-explorer-collapsed .post_content blockquote {
+	margin-top: 24px;
+	margin-bottom: 24px;
+	padding: 14px 18px;
+	background: #fafafa;
+	border-left: 4px solid $ink;
+	font-size: 15px;
+	line-height: 1.8;
+	color: #222222;
+}
+
+.win95-explorer-collapsed .post_content blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+.win95-explorer-collapsed .post_content ul,
+.win95-explorer-collapsed .post_content ol {
+	margin-bottom: 22px;
+}
+
+.win95-explorer-collapsed .post_content li {
+	margin-bottom: 6px;
+}
+
+.win95-explorer-collapsed .post_content li::marker {
+	color: $ink;
+	font-weight: 700;
+}
+
+.win95-explorer-collapsed .post_content > .win95-codewin {
+	margin-top: 12px;
+	margin-bottom: 30px;
+}
+
+.win95-codewin-bar {
+	min-height: 26px;
+	padding: 0 4px 0 10px;
+}
+
+.win95-codewin-title {
+	font-family: $mono;
+	font-size: 10px;
+	letter-spacing: 0.02em;
+}
+
+.win95-copy-btn {
+	height: 18px;
+	padding: 0 8px !important;
+	background: $paper !important;
+	color: $ink !important;
+	border: 1px solid $paper !important;
+	box-shadow: none !important;
+	font: 600 9px $display !important;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.win95-copy-btn:hover {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+.win95-copy-btn.win95-copy-btn-done {
+	background: $paper !important;
+	color: $ink !important;
+}
+
+.post_content pre code table th,
+.post_content pre code table td {
+	font-family: $mono !important;
+	font-size: 12px !important;
+}
+
+.post_content p code,
+.post_content li code,
+.post_content td code {
+	padding: 2px 5px;
+	background: $soft;
+	border: 1px solid #e3e3e3;
+	font-size: 0.86em;
+}
+
+// Prev / next + related: width and left edge come from _portfolio-skin.scss.
+.post_nav {
+	margin-top: 52px !important;
+	gap: 18px;
+}
+
+.post_nav-btn {
+	min-height: 84px;
+	padding: 16px 20px !important;
+}
+
+.post_nav-label {
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: $mute;
+}
+
+.post_nav-title {
+	margin-top: 6px;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.post_related {
+	margin-top: 32px !important;
+	margin-bottom: 48px !important;
+}
+
+.post_related-head {
+	padding: 0 0 10px !important;
+	border-bottom: 2px solid $ink !important;
+	font-size: 14px !important;
+	letter-spacing: 0.04em;
+}
+
+.post_related-list a {
+	padding: 14px 0 !important;
+	font-size: 14px !important;
+}
+
+.post_related-list a:hover {
+	background: $ink;
+	color: $paper;
+}
+
+.post_related-list a:hover .post_related-date {
+	color: $paper;
+}
+
+.post_related-date {
+	font-family: $mono;
+	font-size: 11px !important;
+}
+
+.footer {
+	margin: 34px 0 14px;
+	font-size: 11px;
+	color: $mute;
+}
+
+.footer p {
+	text-align: center;
+	letter-spacing: 0.02em;
+}
+
+.footer a {
+	color: $mute;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.footer a:hover {
+	color: $ink;
+}
+
+// --- 7. Tag archive --------------------------------------------------------
+.content .post_content.is-tag {
+	padding: 40px 40px 56px;
+}
+
+.tag-hero {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	max-width: 860px;
+	margin: 0 auto 26px;
+	padding-bottom: 24px;
+	border-bottom: 2px solid $ink;
+}
+
+.tag-hero-icon {
+	width: 56px;
+	height: 56px;
+	image-rendering: pixelated;
+	flex-shrink: 0;
+}
+
+.tag-hero-eyebrow {
+	margin: 0 0 4px;
+	font: 700 9px $display;
+	letter-spacing: 0.2em;
+	color: $mute;
+}
+
+.tag-hero-title {
+	margin: 0 0 6px;
+	font: 800 clamp(30px, 4vw, 44px)/1.05 $display;
+	letter-spacing: -0.03em;
+	word-break: break-word;
+}
+
+.tag-hero-meta {
+	margin: 0;
+	font: 500 11px $display;
+	letter-spacing: 0.04em;
+	color: $mute;
+}
+
+.tag-hero-range {
+	white-space: nowrap;
+}
+
+.tag-archive {
+	max-width: 860px;
+	margin: 0 auto;
+	border-top: 1px solid $line;
+}
+
+.tag-row {
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	padding: 13px 10px;
+	border-bottom: 1px solid #ececec;
+	text-decoration: none;
+	color: $ink;
+}
+
+.tag-row:hover {
+	background: $ink;
+	color: $paper;
+}
+
+.tag-row-num {
+	flex: 0 0 30px;
+	font: 600 10px $mono;
+	color: $mute;
+}
+
+.tag-row-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.tag-row-date {
+	flex: 0 0 auto;
+	font: 500 10px $mono;
+	color: $mute;
+}
+
+.tag-row:hover .tag-row-num,
+.tag-row:hover .tag-row-date {
+	color: #bdbdbd;
+}
+
+.tag-subfolders {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-width: 860px;
+	margin: 0 auto 22px;
+}
+
+.tag-subfolder {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border: 1px solid $ink;
+	font: 600 12px $display;
+	color: $ink !important;
+	text-decoration: none !important;
+	background: $paper;
+}
+
+.tag-subfolder img {
+	width: 14px;
+	height: 14px;
+	margin: 0 !important;
+	image-rendering: pixelated;
+}
+
+.tag-subfolder span {
+	font: 500 10px $mono;
+	color: $mute;
+}
+
+.tag-subfolder:hover {
+	background: $ink;
+	color: $paper !important;
+}
+
+.tag-subfolder:hover span {
+	color: #bdbdbd;
+}
+
+.tag-subfolder:hover img {
+	filter: grayscale(1) brightness(2);
+}
+
+.tag-archive-empty {
+	padding: 28px 10px;
+	font-size: 13px;
+	color: $mute;
+}
+
+// --- 8. Inner pages --------------------------------------------------------
+.content .post_content.is-page {
+	padding: 38px 34px 54px;
+}
+
+.content .post_content.is-page > *:not(script):not(style) {
+	max-width: 780px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.content .post_content.is-page > p {
+	font-size: 15px;
+	line-height: 1.8;
+	color: #222222;
+}
+
+.page-lead {
+	font-size: 14px !important;
+	color: $mute !important;
+}
+
+.page-foot {
+	font-size: 11px !important;
+	color: $mute !important;
+	letter-spacing: 0.02em;
+}
+
+// About
+.about-hero {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding-bottom: 22px;
+	border-bottom: 2px solid $ink;
+}
+
+.about-avatar {
+	width: 64px;
+	height: 64px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: $ink;
+	color: $paper;
+	font: 800 26px $display;
+	letter-spacing: -0.02em;
+}
+
+.about-name {
+	margin: 0 0 4px;
+	font: 800 30px/1.1 $display;
+	letter-spacing: -0.03em;
+}
+
+.about-role {
+	margin: 0 0 6px;
+	font: 500 12px $display;
+	color: $mute;
+}
+
+.about-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	font: 600 10px $display;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.about-links a {
+	color: $ink;
+	text-decoration: none;
+	border-bottom: 1px solid $ink;
+}
+
+.about-links span {
+	color: #bdbdbd;
+}
+
+.about-body h2 {
+	margin: 26px 0 0;
+	padding-left: 16px;
+	border-left: 3px solid $ink;
+	font: 700 21px/1.55 $display;
+	letter-spacing: -0.01em;
+}
+
+.about-body h2:first-child {
+	margin-top: 30px;
+}
+
+// Search & favorites
+.search-box {
+	position: relative;
+	margin: 6px 0 14px !important;
+}
+
+.search-box input {
+	width: 100%;
+	height: 46px;
+	box-sizing: border-box;
+	padding: 0 46px 0 14px;
+	background: $paper;
+	border: 2px solid $ink;
+	font: 500 14px $display;
+	color: $ink;
+}
+
+.search-box input::placeholder {
+	color: #9a9a9a;
+}
+
+.search-box-icon {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	color: $ink;
+	pointer-events: none;
+}
+
+.search-hint,
+.search-count,
+.search-empty,
+.fav-hint,
+.fav-empty {
+	font-size: 12px !important;
+	color: $mute !important;
+	line-height: 1.7;
+}
+
+.search-empty,
+.fav-empty {
+	padding: 40px 0 !important;
+	text-align: center;
+	font-size: 14px !important;
+}
+
+.result-list {
+	list-style: none;
+	padding: 0;
+	margin: 18px 0 0;
+	border-top: 1px solid $line;
+}
+
+.result-row {
+	padding: 14px 2px !important;
+	border-bottom: 1px solid $line !important;
+}
+
+.result-row-top {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.result-date {
+	font: 500 10px $mono !important;
+	color: $mute !important;
+	letter-spacing: 0.04em;
+}
+
+.result-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: $ink !important;
+	text-decoration: none;
+	line-height: 1.5;
+}
+
+.result-title:hover {
+	background: $ink;
+	color: $paper !important;
+}
+
+.result-tags {
+	margin-top: 3px;
+	font: 500 10px $display !important;
+	letter-spacing: 0.06em;
+	color: $mute !important;
+	text-transform: uppercase;
+}
+
+.search-snippet {
+	margin-top: 6px;
+	font-size: 12px !important;
+	color: #444444 !important;
+	line-height: 1.65;
+	word-break: break-word;
+}
+
+#search-results mark {
+	background: $ink;
+	color: $paper;
+	padding: 0 2px;
+}
+
+// Curriculum
+.curriculum-list {
+	list-style: none;
+	padding: 0 !important;
+	margin: 8px 0 0 !important;
+	border-left: 2px solid $ink;
+}
+
+.curriculum-item {
+	position: relative;
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	padding: 10px 0 10px 18px;
+	margin: 0 0 4px !important;
+	line-height: 1.5 !important;
+}
+
+.curriculum-item::before {
+	content: "";
+	position: absolute;
+	left: -5px;
+	top: 18px;
+	width: 8px;
+	height: 8px;
+	background: $paper;
+	border: 2px solid $ink;
+	box-sizing: border-box;
+}
+
+.curriculum-num {
+	flex: 0 0 26px;
+	font: 600 10px $mono;
+	color: $mute;
+}
+
+.curriculum-title {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: $ink !important;
+	text-decoration: none;
+}
+
+.curriculum-title:hover {
+	background: $ink;
+	color: $paper !important;
+}
+
+.curriculum-date {
+	margin-left: auto;
+	font: 500 10px $mono;
+	color: $mute;
+}
+
+// Guestbook
+.gb-comments {
+	margin-top: 26px;
+	padding-top: 18px;
+	border-top: 1px solid $line;
+}
+
+// --- 9. Quiz ---------------------------------------------------------------
+.content .post_content.is-quiz {
+	padding: 34px 34px 48px;
+}
+
+.quiz-head {
+	max-width: 820px;
+	margin: 0 auto 26px;
+	padding-bottom: 18px;
+	border-bottom: 2px solid $ink;
+}
+
+.quiz-eyebrow {
+	margin: 0 0 6px;
+	font: 700 9px $display;
+	letter-spacing: 0.2em;
+	color: $mute;
+}
+
+.quiz-head-title {
+	margin: 0 0 8px;
+	font: 800 clamp(30px, 3.6vw, 42px)/1.05 $display;
+	letter-spacing: -0.03em;
+}
+
+.quiz-head-lead {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.7;
+	color: $mute;
+}
+
+.quiz {
+	max-width: 820px;
+	margin: 0 auto 8px !important;
+}
+
+.quiz .quiz-lead {
+	font-size: 13px;
+	color: $mute;
+}
+
+.quiz .quiz-group {
+	margin: 0 0 18px;
+	padding: 14px 18px 18px;
+	border: 1px solid $ink;
+}
+
+.quiz .quiz-group legend {
+	padding: 3px 9px;
+	background: $ink;
+	color: $paper;
+	font: 700 10px $display;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.quiz-topic {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 8px 8px 0;
+	padding: 8px 12px;
+	border: 1px solid $line;
+	cursor: pointer;
+	background: $paper;
+}
+
+.quiz-topic:hover {
+	border-color: $ink;
+}
+
+.quiz-topic input {
+	accent-color: $ink;
+	margin: 0;
+}
+
+.quiz-topic-name {
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.quiz-topic-count,
+.quiz-topic-stat {
+	font: 500 10px $mono;
+	color: $mute;
+}
+
+.quiz-topic-actions {
+	margin-top: 6px;
+}
+
+.quiz .quiz-btn {
+	padding: 8px 16px;
+	border: 2px solid $ink;
+	font-size: 12px;
+}
+
+.quiz .quiz-btn-primary {
+	background: $ink !important;
+	color: $paper !important;
+}
+
+.quiz .quiz-btn-primary:hover {
+	background: $paper !important;
+	color: $ink !important;
+}
+
+.quiz .quiz-option {
+	gap: 12px;
+	margin: 6px 0;
+	font-size: 13px;
+}
+
+.quiz .quiz-option select {
+	height: 32px;
+	padding: 0 8px;
+	border: 1.5px solid $ink;
+	font-size: 12px;
+}
+
+.quiz-progress {
+	height: 10px;
+	border: 2px solid $ink;
+	box-shadow: none;
+}
+
+.quiz-q {
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+.quiz-choice {
+	padding: 12px 16px;
+	border: 1.5px solid $ink;
+	font-size: 14px;
+}
+
+.quiz-choice:hover:not(:disabled) {
+	background: $ink;
+	color: $paper;
+}
+
+.quiz-choice.is-correct {
+	background: $ink;
+	color: $paper;
+}
+
+.quiz-feedback {
+	border: 1px solid $ink;
+	border-left: 4px solid $ink;
+}
+
+.quiz-feedback.is-wrong {
+	border-left-color: $ink;
+}
+
+.quiz-score {
+	font-size: 34px;
+}
+
+.quiz-score-pct {
+	font: 500 12px $display;
+}
+
+// --- 9.5 Cross-page fixes & page heroes -----------------------------------
+// The global post-image rule gives every <img> auto side margins, which in a
+// flex row pushes the tag icon into the middle of the window. The icon is a
+// flex item, not a figure, so it must not carry those margins.
+.tag-hero-icon {
+	margin: 0 !important;
+	max-width: none !important;
+}
+
+.post_content .tag-row {
+	text-decoration: none !important;
+}
+
+.post_total .left,
+.post_total .right {
+	font-family: $mono;
+}
+
+// A collapsed explorer should be title bar + menu only. Zero-height
+// inline-block panes still create a line box, so take them out of layout
+// entirely while the window is closed.
+.win95-explorer-collapsed:not(.win95-explorer-expanded) .tag_list,
+.win95-explorer-collapsed:not(.win95-explorer-expanded) .post_list {
+	display: none !important;
+}
+
+.win95-explorer-collapsed:not(.win95-explorer-expanded) .post_total {
+	display: none !important;
+}
+
+.post_related-mark {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	margin-right: 8px;
+	background: $ink;
+	vertical-align: 1px;
+}
+
+.home-log-file {
+	display: inline-block !important;
+	width: 12px;
+	height: 12px;
+	margin: 0 6px 0 0 !important;
+	vertical-align: -2px;
+	image-rendering: pixelated;
+}
+
+// The streak badge is a 495 × 195 SVG; let it fill the black frame instead of
+// floating as a small card in the middle of it.
+.home-github img {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto;
+}
+
+.home-github-fallback {
+	display: block;
+	padding: 54px 0;
+	text-align: center;
+	font: 600 14px $display;
+	color: $mute;
+}
+
+.home-github-fallback[hidden] {
+	display: none !important;
+}
+
+// Shared editorial header for the inner pages (search, favorites, curriculum,
+// guestbook). It gives those utility pages the same opening rhythm as a post
+// or a tag archive instead of dropping the reader straight into a form.
+.page-hero {
+	max-width: 840px;
+	margin: 0 auto 26px;
+	padding-bottom: 20px;
+	border-bottom: 2px solid $ink;
+}
+
+.content .post_content .page-hero-eyebrow {
+	margin: 0 0 6px !important;
+	font: 700 9px $display !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: $mute;
+}
+
+.content .post_content .page-hero-title {
+	margin: 0 0 8px !important;
+	font: 800 clamp(28px, 4vw, 38px)/1.1 $display !important;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+.content .post_content .page-hero-lead {
+	max-width: 640px;
+	margin: 0 !important;
+	font-size: 14px !important;
+	line-height: 1.75 !important;
+	color: #444444 !important;
+}
+
+.content .post_content .page-hero-meta {
+	margin: 10px 0 0 !important;
+	font: 500 10px $mono !important;
+	letter-spacing: 0.04em;
+	color: $mute;
+}
+
+.content .post_content .quiz-eyebrow {
+	margin: 0 0 6px !important;
+	font: 700 9px $display !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: $mute;
+}
+
+.content .post_content .quiz-head-title {
+	margin: 0 0 8px !important;
+	font: 800 clamp(30px, 3.6vw, 42px)/1.05 $display !important;
+	letter-spacing: -0.03em;
+}
+
+.content .post_content .quiz-head-lead {
+	margin: 0 !important;
+	font-size: 13px !important;
+	line-height: 1.7 !important;
+	color: $mute !important;
+}
+
+.quiz-head[hidden] {
+	display: none !important;
+}
+
+.quiz .quiz-group {
+	border-width: 2px;
+}
+
+.quiz-topic {
+	border: 1.5px solid $ink;
+}
+
+.quiz-topic:has(input:checked) {
+	background: #f1f1f1;
+	box-shadow: inset 3px 0 0 $ink;
+}
+
+.quiz .quiz-option select {
+	border: 1.5px solid $ink;
+}
+
+.quiz-code {
+	max-width: 100%;
+	overflow-x: auto;
+	box-sizing: border-box;
+	-webkit-overflow-scrolling: touch;
+}
+
+// The correct answer is the one that gets the solid black fill; the wrong
+// pick keeps a black ✘ on white so it is visible without shouting louder
+// than the answer.
+.quiz .quiz-choice.is-correct,
+.quiz .quiz-choice.is-correct:hover,
+.quiz .quiz-choice.is-correct:disabled {
+	background: $ink !important;
+	color: $paper !important;
+	border-color: $ink !important;
+}
+
+.quiz .quiz-choice.is-wrong,
+.quiz .quiz-choice.is-wrong:hover,
+.quiz .quiz-choice.is-wrong:disabled {
+	background: $paper !important;
+	color: $ink !important;
+	border-color: $ink !important;
+}
+
+.quiz .quiz-choice.is-dim,
+.quiz .quiz-choice.is-dim:disabled {
+	background: $paper !important;
+	color: #8a8a8a !important;
+	border-color: $line !important;
+}
+
+.result-list:empty {
+	display: none !important;
+}
+
+// Search: tag shortcuts under the box, shown only while the query is empty.
+.search-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	max-width: 780px;
+	margin: 26px auto 0;
+	padding-top: 18px;
+	border-top: 1px solid $line;
+}
+
+.search-tags-label {
+	margin-right: 6px;
+	font: 700 9px $display;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: $mute;
+}
+
+.search-tags a {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 5px 10px;
+	border: 1px solid $ink;
+	font: 600 11px $display;
+	color: $ink;
+	text-decoration: none;
+	background: $paper;
+}
+
+.search-tags a span {
+	font: 500 9px $mono;
+	color: $mute;
+}
+
+.search-tags a:hover {
+	background: $ink;
+	color: $paper;
+}
+
+.search-tags a:hover span {
+	color: #bdbdbd;
+}
+
+.content .post_content .search-box,
+.content .post_content .search-hint,
+.content .post_content .search-count,
+.content .post_content .search-empty,
+.content .post_content .result-list,
+.content .post_content .search-tags {
+	max-width: 780px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+// Favorites: a proper empty state instead of two lines of gray text.
+.fav-empty {
+	padding: 44px 0 48px !important;
+	text-align: center;
+}
+
+.fav-empty-star {
+	display: block;
+	margin-bottom: 10px;
+	font-size: 44px;
+	line-height: 1;
+	font-weight: 400;
+}
+
+.fav-empty-title {
+	margin: 0 0 6px !important;
+	font: 800 20px $display !important;
+	letter-spacing: -0.02em;
+	color: $ink !important;
+}
+
+.fav-empty-text {
+	margin: 0 auto 20px !important;
+	max-width: 380px;
+	font-size: 13px !important;
+	line-height: 1.7;
+	color: $mute !important;
+}
+
+.fav-empty-btn {
+	display: inline-block;
+	padding: 9px 16px;
+	background: $ink;
+	color: $paper !important;
+	font: 700 12px $display;
+	text-decoration: none;
+}
+
+.fav-empty-btn:hover {
+	background: #333333;
+}
+
+.about-eyebrow {
+	margin: 0 0 5px;
+	font: 700 9px $display;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: $mute;
+}
+
+// --- 10. Responsive & print ------------------------------------------------
+@media (max-width: 900px) {
+	.top-row.has-sidebar {
+		width: min(96%, 720px);
+	}
+
+	.content .post_content.is-home {
+		padding: 22px 20px 30px;
+	}
+
+	.home-row {
+		gap: 26px;
+	}
+}
+
+@media (max-width: 700px) {
+	body {
+		padding-bottom: 42px;
+	}
+
+	.wrapper,
+	.content {
+		width: 96%;
+	}
+
+	.wrapper ul.topbar {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 2px 4px !important;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.wrapper ul.topbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.wrapper ul.topbar li a {
+		height: 32px;
+		padding: 0 10px;
+		font-size: 12px;
+	}
+
+	.top-row:not(.win95-explorer-collapsed) .tag_list,
+	.top-row:not(.win95-explorer-collapsed) .post_list {
+		min-height: 158px;
+		max-height: 158px;
+	}
+
+	.tag_list {
+		width: 36%;
+	}
+
+	.post_list {
+		width: 62%;
+	}
+
+	.content .post_content.is-post {
+		padding: 18px 16px 28px;
+	}
+
+	.content .post_head {
+		margin-top: 20px;
+		padding-bottom: 14px;
+	}
+
+	.post_content .post_head-title {
+		font-size: 28px;
+	}
+
+	.win95-explorer-collapsed .post_content p,
+	.win95-explorer-collapsed .post_content li {
+		font-size: 15.5px;
+		line-height: 1.8;
+	}
+
+	.win95-explorer-collapsed .post_content h2 {
+		margin-top: 40px;
+		font-size: 23px;
+	}
+
+	.win95-explorer-collapsed .post_content h3 {
+		font-size: 18px;
+	}
+
+	.content .post_content.is-page,
+	.content .post_content.is-tag,
+	.content .post_content.is-quiz {
+		padding: 24px 18px 36px;
+	}
+
+	.home-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.content .post_content .home-section {
+		font-size: 16px;
+	}
+
+	.post_content .home-progress-text strong {
+		font-size: 26px;
+	}
+
+	.win95-weekflow .win95-weekflow-weeks {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.win95-weekflow .win95-weekflow-col {
+		padding-right: 0;
+	}
+
+	.win95-weekflow .win95-weekflow-col + .win95-weekflow-col {
+		margin-top: 18px;
+		padding-top: 18px;
+		padding-left: 0;
+		border-left: 0;
+		border-top: 1px solid #333333;
+	}
+
+	.post_nav {
+		grid-template-columns: minmax(0, 1fr);
+		margin-top: 36px !important;
+	}
+
+	.post_related {
+		margin-bottom: 32px !important;
+	}
+
+	.tag-hero {
+		gap: 14px;
+	}
+
+	.tag-hero-icon {
+		width: 44px;
+		height: 44px;
+	}
+
+	.tag-row {
+		gap: 10px;
+		padding: 12px 6px;
+	}
+
+	.tag-row-num {
+		flex-basis: 24px;
+	}
+
+	.tag-row-title {
+		font-size: 13.5px;
+	}
+
+	.about-avatar {
+		width: 54px;
+		height: 54px;
+		font-size: 22px;
+	}
+
+	.about-name {
+		font-size: 25px;
+	}
+
+	.about-body h2 {
+		font-size: 18px;
+	}
+
+	.quiz .quiz-group {
+		padding: 12px 14px 14px;
+	}
+
+	.quiz-topic {
+		padding: 7px 10px;
+	}
+
+	.quiz-choice {
+		padding: 11px 13px;
+		font-size: 13.5px;
+	}
+}
+
+@media (max-width: 420px) {
+	.content .post_content.is-home {
+		padding: 18px 14px 24px;
+	}
+
+	.wrapper ul.topbar li a {
+		padding: 0 8px;
+		font-size: 11px;
+	}
+
+	.home-row .quiz-home {
+		grid-template-columns: 38px minmax(0, 1fr);
+		padding: 14px;
+	}
+
+	.quiz-home-icon {
+		width: 38px;
+		height: 38px;
+		font-size: 20px;
+	}
+
+	.post_content .home-progress-text strong {
+		font-size: 24px;
+	}
+}
+
+@media (max-width: 640px) {
+	// On a phone the two-column file explorer squeezes both panes into
+	// unreadable slivers. Keep the tag tree (a useful shortcut) and drop the
+	// duplicate post list; the Recent Study Log on the home page already
+	// lists the same posts.
+	.post_list {
+		display: none !important;
+	}
+
+	.tag_list {
+		width: 100% !important;
+		min-height: 0 !important;
+		max-height: 200px !important;
+		overflow-y: auto !important;
+	}
+
+	// The menu bar stays one row and scrolls sideways instead of wrapping
+	// "☆ Favorite" onto a second line.
+	.wrapper ul.topbar {
+		overflow-x: auto;
+		white-space: nowrap;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.wrapper ul.topbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.wrapper ul.topbar li {
+		flex: 0 0 auto;
+	}
+
+	.wrapper ul.topbar li a {
+		padding: 0 9px;
+	}
+
+	// Sidebar widgets are fixed at 280px for the desktop rail; let them use
+	// the full phone width when they move under the content.
+	.cy-sidebar {
+		width: 100% !important;
+		flex-basis: auto !important;
+		margin: 18px 0 0 !important;
+	}
+
+	.cy-sidebar-sticky {
+		position: static !important;
+	}
+
+	.cy-window,
+	.cy-music-window,
+	.cy-visitors-window {
+		width: 100% !important;
+	}
+
+	// Markdown tables: tighten type and padding so the usual 2–3 column
+	// table fits the phone instead of hiding its last column off-screen.
+	.post_content > table {
+		display: table;
+		width: 100% !important;
+		max-width: 100% !important;
+		overflow: visible !important;
+		font-size: 12px !important;
+		box-shadow: none !important;
+	}
+
+	.post_content > table th,
+	.post_content > table td {
+		padding: 6px 7px !important;
+		white-space: normal !important;
+	}
+
+	.post_content > table code {
+		font-size: 11px !important;
+	}
+
+	// The home "Recent Study Log" is a three-column details table. On a
+	// phone the Type column is redundant; give the title the extra room.
+	.win95-explorer-list th:nth-child(2),
+	.win95-explorer-list td:nth-child(2) {
+		display: none !important;
+	}
+
+	.win95-explorer-list img.home-log-file {
+		display: inline-block !important;
+		margin: 0 6px 0 0 !important;
+		vertical-align: -2px;
+	}
+
+	.about-links {
+		gap: 4px 8px;
+	}
+
+	.about-links span {
+		display: none !important;
+	}
+
+	.page-hero {
+		margin-bottom: 22px;
+		padding-bottom: 16px;
+	}
+
+	.page-hero-title {
+		font-size: 26px !important;
+	}
+
+	.page-hero-lead {
+		font-size: 13px;
+	}
+}
+
+// --- 9.6 Not found ---------------------------------------------------------
+.not-found-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px 18px;
+	margin-top: 22px;
+}
+
+.not-found-link {
+	font: 700 12px $display;
+	letter-spacing: 0.02em;
+	color: $ink;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.not-found-link:hover {
+	background: $ink;
+	color: $paper;
+	text-decoration: none;
+}
+
+@media print {
+	body {
+		background: $paper !important;
+		padding: 0;
+	}
+
+	.win95-taskbar,
+	.cy-sidebar,
+	.top-row > .wrapper,
+	.footer,
+	.post_nav,
+	.post_related,
+	.win95-boot,
+	.skip-link {
+		display: none !important;
+	}
+
+	.top-row,
+	.top-row.has-sidebar {
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	.content,
+	.post_content {
+		width: 100% !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		padding: 0 !important;
+		overflow: visible !important;
+	}
+
+	.post_title {
+		background: $paper !important;
+		color: $ink !important;
+		border-bottom: 2px solid $ink !important;
+	}
+
+	.post_title h1 {
+		color: $ink !important;
+	}
+
+	.post_title .btn,
+	.win95-close-btn,
+	.win95-progress {
+		display: none !important;
+	}
+
+	a {
+		color: $ink !important;
+		text-decoration: underline !important;
+	}
+}

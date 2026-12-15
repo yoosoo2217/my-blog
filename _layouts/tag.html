@@ -2,10 +2,53 @@
 layout: default
 ---
 {% comment %}
-Tag pages show the same lower window as the home page; only the file pane in
-the explorer window above changes to the selected tag's posts. The home body
-is kept in _includes/home.html so index.md and this layout share it, and is
-run through markdownify to be processed the way index.md's body is.
+Tag and category archive. The explorer window above already lists every post
+as a compact Details view; this window is the reading view: one row per note
+with a running number, title and date, plus the range at the top.
+Category pages (page.cat / page.subcat, see category/*.md) reuse this layout.
 {% endcomment %}
-{% capture home_body %}{% include home.html %}{% endcapture %}
-{{ home_body | markdownify }}
+{% if page.cat %}
+	{% assign archive_posts = site.posts | where: "category", page.cat %}
+	{% if page.subcat %}{% assign archive_posts = archive_posts | where: "subcategory", page.subcat %}{% endif %}
+	{% assign archive_label = "CATEGORY" %}
+	{% assign archive_title = page.subcat | default: page.cat %}
+	{% assign archive_cat = site.data.categories | where: "name", page.cat | first %}
+{% else %}
+	{% assign archive_posts = site.tags[page.tag] | sort: "date" | reverse %}
+	{% assign archive_label = "TAG" %}
+	{% assign archive_title = page.tag %}
+{% endif %}
+{% assign archive_asc = archive_posts | sort: "date" %}
+{% assign archive_newest = archive_asc | last %}
+{% assign archive_oldest = archive_asc | first %}
+
+<div class="tag-hero">
+	<img class="tag-hero-icon" src="{{ site.baseurl }}/assets/img/folder.ico" alt="" />
+	<div class="tag-hero-text">
+		<p class="tag-hero-eyebrow">{{ archive_label }}{% if page.subcat %} · {{ page.cat | upcase }}{% endif %}</p>
+		<h1 class="tag-hero-title">{{ archive_title }}</h1>
+		<p class="tag-hero-meta">{{ archive_posts | size }} notes{% if archive_posts.size > 0 %} · <span class="tag-hero-range">{{ archive_oldest.date | date: "%Y.%m.%d" }} — {{ archive_newest.date | date: "%Y.%m.%d" }}</span>{% endif %}</p>
+	</div>
+</div>
+
+{% comment %}The explorer tree is collapsed on archive pages, so a top-level category lists its subfolders here.{% endcomment %}
+{% if archive_cat and page.subcat == nil %}
+<div class="tag-subfolders">
+	{% for s in archive_cat.subs %}
+	{% assign sub_count = archive_posts | where: "subcategory", s.name | size %}
+	<a class="tag-subfolder" href="{{ site.baseurl }}/category/{{ archive_cat.slug }}/{{ s.slug }}/"><img src="{{ site.baseurl }}/assets/img/folder.ico" alt="" />{{ s.name }} <span>{{ sub_count }}</span></a>
+	{% endfor %}
+</div>
+{% endif %}
+
+<div class="tag-archive">
+	{% for post in archive_posts %}
+	<a class="tag-row" href="{{ site.baseurl }}{{ post.url }}">
+		<span class="tag-row-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+		<span class="tag-row-title">{{ post.title }}</span>
+		<span class="tag-row-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+	</a>
+	{% else %}
+	<p class="tag-archive-empty">아직 이 폴더에 글이 없어요.</p>
+	{% endfor %}
+</div>

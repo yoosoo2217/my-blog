@@ -5,46 +5,31 @@ permalink: /search/
 show_profile: true
 ---
 
-<div style="margin:0.5rem 0 1rem;">
-  <input
-    type="text"
-    id="search-input"
-    placeholder="search.."
-    style="
-      width:100%;
-      max-width:400px;
-      padding:6px 8px;
-      box-sizing:border-box;
-      background:#ffffff;
-      border-width:2px;
-      border-style:ridge groove groove ridge;
-      border-color:#7f7d7f #ffffff #ffffff #7f7d7f;
-      font-family:Tahoma, 'MS Sans Serif', Geneva, Verdana, sans-serif;
-      font-size:13px;
-    "
-  >
+<header class="page-hero">
+  <p class="page-hero-eyebrow">Search</p>
+  <h1 class="page-hero-title">무엇을 찾고 있나요?</h1>
+  <p class="page-hero-lead">제목, 태그, 본문에서 한 번에 찾아요. 단어를 띄어 쓰면 모두 포함된 글만 골라 줍니다.</p>
+</header>
+
+<div class="search-box">
+  <label class="cy-sr" for="search-input">검색어</label>
+  <input type="text" id="search-input" placeholder="제목, 태그, 본문에서 검색..." autocomplete="off">
+  <span class="search-box-icon" aria-hidden="true">⌕</span>
 </div>
 
-<p id="search-hint" style="color:#555; font-size:0.85rem;">제목, 태그, 본문 내용을 검색해주세용! 단어를 띄어쓰면 모두 포함된 글만 찾아요.</p>
-<p id="search-count" style="color:#555; font-size:0.85rem; display:none;"></p>
-<p id="search-empty" style="color:#555; display:none;">검색 결과가 없습니당..</p>
+<p id="search-hint" class="search-hint">제목, 태그, 본문 내용을 검색해요. 단어를 띄어 쓰면 모두 포함된 글만 찾아요.</p>
+<p id="search-count" class="search-count" style="display:none;"></p>
+<p id="search-empty" class="search-empty" style="display:none;">검색 결과가 없어요. 다른 단어로 다시 찾아보세요.</p>
 
-<ul id="search-results" style="list-style:none; padding:0; margin:0;"></ul>
+<div class="search-tags" id="search-tags">
+  <span class="search-tags-label">태그로 찾기</span>
+  {% assign search_tags = site.tags | sort %}
+  {% for tag in search_tags %}
+  <a href="{{ site.baseurl }}/tag/{% if tag[0] == 'Next.js' %}nextjs{% else %}{{ tag[0] | slugify }}{% endif %}/">{{ tag[0] }} <span>{{ tag[1] | size }}</span></a>
+  {% endfor %}
+</div>
 
-<style>
-  #search-results mark {
-    background: #000000;
-    color: #ffffff;
-    padding: 0 1px;
-  }
-  .search-snippet {
-    margin-top: 3px;
-    font-size: 0.8rem;
-    color: #444;
-    line-height: 1.5;
-    word-break: break-word;
-  }
-</style>
+<ul id="search-results" class="result-list"></ul>
 
 <script>
 (function () {
@@ -53,6 +38,7 @@ show_profile: true
   var empty = document.getElementById('search-empty');
   var hint = document.getElementById('search-hint');
   var count = document.getElementById('search-count');
+  var tagShortcuts = document.getElementById('search-tags');
   var data = [];
 
   fetch('{{ site.baseurl }}/search.json')
@@ -95,27 +81,28 @@ show_profile: true
     list.forEach(function (item) {
       var post = item.post;
       var li = document.createElement('li');
-      li.style.padding = '8px 0';
-      li.style.borderBottom = '1px solid #ccc';
+      li.className = 'result-row';
 
-      var dateSpan = document.createElement('span');
-      dateSpan.textContent = post.date;
-      dateSpan.style.fontSize = '0.8rem';
-      dateSpan.style.color = '#777';
-      li.appendChild(dateSpan);
-      li.appendChild(document.createElement('br'));
+      var top = document.createElement('div');
+      top.className = 'result-row-top';
 
       var a = document.createElement('a');
+      a.className = 'result-title';
       a.href = post.url;
-      a.style.color = '#000000';
-      a.innerHTML = '<strong>' + highlight(post.title, terms) + '</strong>';
-      li.appendChild(a);
+      a.innerHTML = highlight(post.title, terms);
+      top.appendChild(a);
+
+      var dateSpan = document.createElement('span');
+      dateSpan.className = 'result-date';
+      dateSpan.textContent = post.date;
+      top.appendChild(dateSpan);
+
+      li.appendChild(top);
 
       if (post.tags && post.tags.length) {
         var tagSpan = document.createElement('div');
-        tagSpan.style.fontSize = '0.75rem';
-        tagSpan.style.color = '#888';
-        tagSpan.innerHTML = highlight(post.tags.join(', '), terms);
+        tagSpan.className = 'result-tags';
+        tagSpan.innerHTML = highlight(post.tags.join(' · '), terms);
         li.appendChild(tagSpan);
       }
 
@@ -139,10 +126,12 @@ show_profile: true
       empty.style.display = 'none';
       count.style.display = 'none';
       hint.style.display = 'block';
+      if (tagShortcuts) { tagShortcuts.style.display = 'flex'; }
       return;
     }
 
     hint.style.display = 'none';
+    if (tagShortcuts) { tagShortcuts.style.display = 'none'; }
     var terms = q.split(/\s+/);
 
     var matches = [];
