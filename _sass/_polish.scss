@@ -1041,6 +1041,7 @@ ul.win95-postbar > li {
 // Prev / next + related: width and left edge come from _portfolio-skin.scss.
 .post_nav {
 	margin-top: 52px !important;
+	padding: 0 0 0 36px !important; // .is-post padding (26px) + its 10px inset, so the cards meet the text column
 	gap: 18px;
 }
 
@@ -1065,6 +1066,7 @@ ul.win95-postbar > li {
 .post_related {
 	margin-top: 32px !important;
 	margin-bottom: 48px !important;
+	padding: 0 0 0 36px !important;
 }
 
 .post_related-head {
@@ -2106,6 +2108,11 @@ ul.win95-postbar > li {
 	.post_nav {
 		grid-template-columns: minmax(0, 1fr);
 		margin-top: 36px !important;
+		padding-left: 26px !important;
+	}
+
+	.post_related {
+		padding-left: 26px !important;
 	}
 
 	.post_related {
