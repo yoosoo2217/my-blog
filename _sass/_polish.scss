@@ -1725,7 +1725,7 @@ ul.win95-postbar > li {
 
 .content .post_content .page-hero-title {
 	margin: 0 0 8px !important;
-	font: 800 clamp(28px, 4vw, 38px)/1.1 $display !important;
+	font: 800 clamp(24px, 3vw, 32px)/1.1 $display !important;
 	letter-spacing: -0.03em;
 	text-wrap: balance;
 }
@@ -1850,7 +1850,7 @@ ul.win95-postbar > li {
 	align-items: baseline;
 	gap: 6px;
 	padding: 5px 10px;
-	border: 1px solid $ink;
+	border: 1px solid $line;
 	font: 600 11px $display;
 	color: $ink;
 	text-decoration: none;
@@ -2795,4 +2795,47 @@ img.ui-icon.fav-empty-star {
 .post_content .tag-pager button:disabled {
 	color: #c4c4c4 !important;
 	cursor: default;
+}
+
+// --- About page ---------------------------------------------------------------
+// The hero sits on the post column; the TMI lines are a light list, not
+// post section headings (no box, no square bullet).
+.content .post_content .about-hero {
+	align-items: flex-start;
+	margin-top: 20px;
+}
+
+.content .post_content .about-name {
+	font-size: 26px;
+}
+
+.content .post_content .about-body {
+	margin-top: 8px;
+}
+
+.content .post_content .about-body h2 {
+	margin: 0 !important;
+	padding: 14px 4px !important;
+	border: 0 !important;
+	border-bottom: 1px solid $line !important;
+	background: none !important;
+	box-shadow: none !important;
+	font: 500 15px/1.6 $display !important;
+	letter-spacing: 0;
+}
+
+.content .post_content .about-body h2::before,
+.content .post_content .about-body h2::after {
+	content: none !important;
+	display: none !important;
+}
+
+// Search tag chips: no body-link underline inside the chip.
+.content .post_content .search-tags a {
+	border: 1px solid $line !important;
+	text-decoration: none !important;
+}
+
+.content .post_content .search-tags a:hover {
+	border-color: $ink !important;
 }
