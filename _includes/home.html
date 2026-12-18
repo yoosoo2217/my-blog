@@ -152,6 +152,8 @@
 
   <div id="calendar-grid" class="win95-cal-grid"></div>
 
+  <div class="win95-cal-legend" aria-hidden="true">적음 <i class="lv-1"></i><i class="lv-2"></i><i class="lv-3"></i><i class="lv-4"></i> 많음</div>
+
   <div id="calendar-selected" class="win95-cal-selected">
     <span class="win95-cal-hint">날짜를 선택하면 그날 공부한 내용을 볼 수 있어요 ↑(￣︶￣)↑</span>
   </div>
@@ -278,7 +280,10 @@ function renderCalendar() {
     cell.textContent = date;
 
     if (new Date(year, month, date).getDay() === 0) { cell.classList.add("is-sun"); }
-    if (postsByDate.hasOwnProperty(fullDate)) { cell.classList.add("has-post"); }
+    if (postsByDate.hasOwnProperty(fullDate)) {
+      cell.classList.add("has-post", "lv-" + Math.min(postsByDate[fullDate].length, 4));
+      cell.title = postsByDate[fullDate].length + "개의 글";
+    }
     if (fullDate === todayString) { cell.classList.add("is-today"); }
     if (fullDate === selectedDate) { cell.classList.add("is-selected"); }
 

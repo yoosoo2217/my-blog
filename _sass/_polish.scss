@@ -2825,3 +2825,70 @@ img.ui-icon.fav-empty-star {
 	max-width: 840px;
 	margin: 0 auto !important;
 }
+
+// --- Study calendar: GitHub-style grass, darker = more posts that day -------
+.win95-cal-cell.has-post::after {
+	display: none !important;
+}
+.win95-cal .lv-1 { background: #e6e6e6 !important; }
+.win95-cal .lv-2 { background: #c4c4c4 !important; }
+.win95-cal .lv-3 { background: #8f8f8f !important; color: $paper !important; }
+.win95-cal .lv-4 { background: #4a4a4a !important; color: $paper !important; }
+.win95-cal-cell.has-post.is-selected {
+	background: $ink !important;
+	color: $paper !important;
+}
+.win95-cal-legend {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 3px;
+	padding: 6px 2px 0;
+	font-size: 10px;
+	color: $mute;
+}
+.win95-cal-legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border: 1px solid #ececec;
+}
+
+// --- Right-click menu --------------------------------------------------------
+.win95-ctx {
+	position: fixed;
+	z-index: 100000;
+	min-width: 150px;
+	margin: 0;
+	padding: 4px;
+	list-style: none;
+	background: $paper;
+	border: 1px solid $ink;
+	box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+}
+.win95-ctx[hidden],
+.win95-ctx li[hidden] {
+	display: none;
+}
+.win95-ctx button {
+	display: block;
+	width: 100%;
+	padding: 6px 12px;
+	border: 0;
+	background: none;
+	text-align: left;
+	font: 500 12px $display;
+	color: $ink;
+	cursor: pointer;
+}
+.win95-ctx button:hover,
+.win95-ctx button:focus-visible {
+	background: $ink;
+	color: $paper;
+	outline: none;
+}
+.win95-ctx-sep {
+	height: 1px;
+	margin: 4px 2px;
+	background: $line;
+}
