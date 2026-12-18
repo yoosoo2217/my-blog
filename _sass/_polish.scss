@@ -1865,30 +1865,33 @@ ul.win95-postbar > li {
 
 .fav-empty-title {
 	margin: 0 0 6px !important;
-	font: 800 20px $display !important;
-	letter-spacing: -0.02em;
+	font: 700 15px $display !important;
+	letter-spacing: -0.01em;
 	color: $ink !important;
 }
 
 .fav-empty-text {
 	margin: 0 auto 20px !important;
 	max-width: 380px;
-	font-size: 13px !important;
+	font-size: 12px !important;
 	line-height: 1.7;
 	color: $mute !important;
 }
 
 .fav-empty-btn {
 	display: inline-block;
-	padding: 9px 16px;
-	background: $ink;
-	color: $paper !important;
-	font: 700 12px $display;
-	text-decoration: none;
+	padding: 7px 14px;
+	background: $paper;
+	color: $ink !important;
+	border: 1px solid $line;
+	font: 500 12px $display;
+	text-decoration: none !important;
 }
 
 .fav-empty-btn:hover {
-	background: #333333;
+	background: $ink;
+	color: $paper !important;
+	border-color: $ink;
 }
 
 // --- 10. Responsive & print ------------------------------------------------
@@ -2381,8 +2384,8 @@ img.ui-icon {
 
 img.ui-icon.fav-empty-star {
 	display: block;
-	width: 40px !important;
-	height: 40px !important;
+	width: 28px !important;
+	height: 28px !important;
 	margin: 0 auto 10px !important;
 }
 
