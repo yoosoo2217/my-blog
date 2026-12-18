@@ -333,7 +333,7 @@
 				<div class="post_related-head"><span class="post_related-mark" aria-hidden="true"></span>관련 글</div>
 				<ul class="post_related-list">
 					{% for p in related %}
-					<li><a href="{{ site.baseurl }}{{ p.url }}"><img src="{{ site.baseurl }}/assets/img/file.ico" alt="" />{{ p.title }}<span class="post_related-date">{{ p.date | date: '%Y.%m.%d' }}</span></a></li>
+					<li><a href="{{ site.baseurl }}{{ p.url }}"><img class="home-log-file" src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="" />{{ p.title }}<span class="post_related-date">{{ p.date | date: '%Y.%m.%d' }}</span></a></li>
 					{% endfor %}
 				</ul>
 			</div>

@@ -2897,3 +2897,17 @@ img.ui-icon.fav-empty-star {
 .win95-cal-selected .win95-cal-files a:hover img.home-log-file {
 	filter: invert(1);
 }
+
+// Related posts: same notepad icon as the study log.
+.post_related-list img.home-log-file {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	border: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+}
+
+.post_related-list a:hover img.home-log-file {
+	filter: invert(1);
+}
