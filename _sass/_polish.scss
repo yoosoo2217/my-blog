@@ -2892,3 +2892,8 @@ img.ui-icon.fav-empty-star {
 	margin: 4px 2px;
 	background: $line;
 }
+
+// Calendar day list: keep the note icon visible on the black hover row.
+.win95-cal-selected .win95-cal-files a:hover img.home-log-file {
+	filter: invert(1);
+}

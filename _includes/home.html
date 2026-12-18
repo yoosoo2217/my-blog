@@ -322,7 +322,7 @@ function showPostsForDate(dateStr) {
     posts.forEach(function (post) {
       html +=
         '<li><a href="' + post.url + '">' +
-        '<img src="{{ site.baseurl }}/assets/img/file.ico" alt="" />' +
+        '<img class="home-log-file" src="{{ site.baseurl }}/assets/img/icons/notepad.png" alt="" />' +
         '<span>' + post.title + '</span></a></li>';
     });
     html += '</ul>';
