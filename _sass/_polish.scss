@@ -2839,3 +2839,50 @@ img.ui-icon.fav-empty-star {
 .content .post_content .search-tags a:hover {
 	border-color: $ink !important;
 }
+
+// --- Inner pages (About, search, guestbook): smaller, lower headers ----------
+.content .post_content .page-hero {
+	margin-top: 36px !important;
+	padding-bottom: 16px;
+}
+
+.content .post_content .page-hero-title {
+	font-size: clamp(20px, 2.4vw, 26px) !important;
+	margin-bottom: 6px !important;
+}
+
+.content .post_content .page-hero-lead {
+	font-size: 12.5px !important;
+	line-height: 1.7 !important;
+}
+
+.content .post_content .search-box input {
+	height: 38px;
+	font-size: 13px;
+}
+
+.content .post_content .search-tags a {
+	padding: 4px 9px;
+	font-size: 10.5px;
+}
+
+.content .post_content .about-hero {
+	margin-top: 36px;
+	gap: 16px;
+	padding-bottom: 18px;
+}
+
+.content .post_content .about-avatar {
+	width: 52px;
+	height: 52px;
+	font-size: 21px;
+}
+
+.content .post_content .about-name {
+	font-size: 22px;
+}
+
+.content .post_content .about-body h2 {
+	padding: 11px 4px !important;
+	font-size: 13.5px !important;
+}
