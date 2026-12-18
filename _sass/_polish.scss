@@ -1235,39 +1235,6 @@ ul.win95-postbar > li {
 }
 
 // About
-.about-hero {
-	display: flex;
-	align-items: center;
-	gap: 18px;
-	padding-bottom: 22px;
-	border-bottom: 2px solid $ink;
-}
-
-.about-avatar {
-	width: 64px;
-	height: 64px;
-	flex-shrink: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: $ink;
-	color: $paper;
-	font: 800 26px $display;
-	letter-spacing: -0.02em;
-}
-
-.about-name {
-	margin: 0 0 4px;
-	font: 800 30px/1.1 $display;
-	letter-spacing: -0.03em;
-}
-
-.about-role {
-	margin: 0 0 6px;
-	font: 500 12px $display;
-	color: $mute;
-}
-
 .about-links {
 	display: flex;
 	flex-wrap: wrap;
@@ -1924,14 +1891,6 @@ ul.win95-postbar > li {
 	background: #333333;
 }
 
-.about-eyebrow {
-	margin: 0 0 5px;
-	font: 700 9px $display;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: $mute;
-}
-
 // --- 10. Responsive & print ------------------------------------------------
 @media (max-width: 900px) {
 	.top-row.has-sidebar {
@@ -2068,16 +2027,6 @@ ul.win95-postbar > li {
 
 	.tag-row-title {
 		font-size: 12.5px;
-	}
-
-	.about-avatar {
-		width: 54px;
-		height: 54px;
-		font-size: 22px;
-	}
-
-	.about-name {
-		font-size: 25px;
 	}
 
 	.about-body h2 {
@@ -2800,15 +2749,6 @@ img.ui-icon.fav-empty-star {
 // --- About page ---------------------------------------------------------------
 // The hero sits on the post column; the TMI lines are a light list, not
 // post section headings (no box, no square bullet).
-.content .post_content .about-hero {
-	align-items: flex-start;
-	margin-top: 20px;
-}
-
-.content .post_content .about-name {
-	font-size: 26px;
-}
-
 .content .post_content .about-body {
 	margin-top: 8px;
 }
@@ -2866,23 +2806,19 @@ img.ui-icon.fav-empty-star {
 	font-size: 10.5px;
 }
 
-.content .post_content .about-hero {
-	margin-top: 36px;
-	gap: 16px;
-	padding-bottom: 18px;
-}
-
-.content .post_content .about-avatar {
-	width: 52px;
-	height: 52px;
-	font-size: 21px;
-}
-
-.content .post_content .about-name {
-	font-size: 22px;
-}
-
 .content .post_content .about-body h2 {
 	padding: 11px 4px !important;
 	font-size: 13.5px !important;
+}
+
+// About now uses the shared page header; its list sits in the same column.
+.content .post_content .page-hero .about-links {
+	margin: 10px 0 0 !important;
+	font: 600 10px/1.4 $display !important;
+	letter-spacing: 0.08em;
+}
+
+.content .post_content .about-body {
+	max-width: 840px;
+	margin: 0 auto !important;
 }

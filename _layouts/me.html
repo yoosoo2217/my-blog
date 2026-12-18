@@ -2,21 +2,18 @@
 layout: default
 ---
 
-<div class="about-hero">
-	<div class="about-avatar" aria-hidden="true">박</div>
-	<div>
-		<p class="about-eyebrow">About</p>
-		<h1 class="about-name">박유수</h1>
-		<p class="about-role">{{ site.data.tmi.status }}</p>
-		<p class="about-links">
-			<a href="https://github.com/{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
-			<span>·</span>
-			<a href="{{ site.baseurl }}/guestbook/">Guestbook</a>
-			<span>·</span>
-			<a href="{{ site.baseurl }}/java-curriculum/">Curriculum</a>
-		</p>
-	</div>
-</div>
+<header class="page-hero">
+	<p class="page-hero-eyebrow">About</p>
+	<h1 class="page-hero-title">박유수</h1>
+	<p class="page-hero-lead">{{ site.data.tmi.status }}</p>
+	<p class="about-links">
+		<a href="https://github.com/{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
+		<span>·</span>
+		<a href="{{ site.baseurl }}/guestbook/">Guestbook</a>
+		<span>·</span>
+		<a href="{{ site.baseurl }}/java-curriculum/">Curriculum</a>
+	</p>
+</header>
 
 <div class="about-body">
 	{{ content }}
