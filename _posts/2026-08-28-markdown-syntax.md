@@ -44,7 +44,7 @@ tags:
 링크는 `[표시 텍스트](주소)`, 이미지는 앞에 `!`를 붙여 `![대체 텍스트](경로)`로 쓴다.
 
 * [나의 깃허브](https://github.com/yoosoo2217/GitGui-Test.git)
-* ![인력사무소 8월 28일 점심](image.png)
+* ![GitHub 댓글에서 인용(>)을 겹쳐 쓴 예시]({{ site.baseurl }}/assets/img/markdown-github-quote-comments.png)
 
 ## 인용 구문
 
