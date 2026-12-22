@@ -2221,98 +2221,186 @@ ul.win95-postbar > li {
 }
 
 // --- 9.6 Not found ---------------------------------------------------------
-.bsod {
-	margin: 24px 0 8px;
-	padding: 36px 40px 32px;
-	background: #0000aa;
-	color: #ffffff;
-	font: 14px/1.8 $mono;
+// Win95-style dialog with a small pixel character. .post_content prefix
+// beats the generic post text and list rules.
+.post_content .nf {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 36px 0 12px;
 }
 
-// Beats the generic .post_content text, list and link rules.
-.post_content .bsod p,
-.post_content .bsod li {
-	margin: 0 0 14px;
-	padding: 0;
-	color: #ffffff !important;
-	font: inherit !important;
-	list-style: none !important;
+.post_content .nf-dialog {
+	width: min(100%, 420px);
+	background: $paper;
+	border: 1px solid $ink;
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
 }
 
-.bsod-title {
-	width: max-content;
-	margin: 0 auto 24px !important;
-	padding: 0 10px;
-	background: #aaaaaa;
-	color: #0000aa !important;
-	font-weight: 700;
+.post_content .nf-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 6px 10px;
+	background: $ink;
+	color: $paper;
+	font: 700 12px $display;
 }
 
-.post_content .bsod .bsod-title {
-	color: #0000aa !important;
-	font-weight: 700 !important;
+.post_content .nf-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	background: $paper;
+	color: $ink;
+	font-size: 12px;
+	line-height: 1;
 }
 
-.post_content .bsod-list {
-	margin: 0 0 20px !important;
-	padding: 0 !important;
-}
-
-.bsod-path {
-	word-break: break-all;
-}
-
-.bsod-list {
-	margin: 0 0 20px;
-	padding: 0;
-	list-style: none;
-}
-
-.post_content .bsod-list li::before {
-	content: "* ";
-	position: static;
-	display: inline;
-	background: none;
-	color: inherit;
-}
-
-.bsod-actions a {
-	display: inline-block;
-	margin-right: 10px;
-	padding: 2px 10px;
-	border: 1px solid #ffffff;
-	color: #ffffff !important;
-	text-decoration: none !important;
-}
-
-.bsod-actions a:hover,
-.bsod-actions a:focus-visible {
-	background: #ffffff;
-	color: #0000aa !important;
-	outline: none;
-}
-
-.bsod-press {
-	margin: 24px 0 0 !important;
+.post_content .nf-body {
+	padding: 26px 24px 24px;
 	text-align: center;
 }
 
-.bsod-cursor {
-	animation: bsod-blink 1s steps(1) infinite;
+.post_content .nf-art {
+	position: relative;
+	display: inline-block;
+	margin-bottom: 14px;
 }
 
-@keyframes bsod-blink {
+.post_content img.nf-char {
+	display: block;
+	width: 60px;
+	height: 75px;
+	margin: 0;
+	border: 0 !important;
+	box-shadow: none !important;
+	image-rendering: pixelated;
+	animation: nf-bob 1.6s ease-in-out infinite;
+}
+
+.post_content .nf-bubble {
+	position: absolute;
+	top: -6px;
+	left: 64px;
+	padding: 3px 8px;
+	background: $paper;
+	border: 1px solid $ink;
+	border-radius: 10px;
+	font: 500 11px $display;
+	white-space: nowrap;
+}
+
+.post_content .nf-bubble::before {
+	content: "";
+	position: absolute;
+	left: -5px;
+	bottom: 4px;
+	width: 8px;
+	height: 8px;
+	background: $paper;
+	border-left: 1px solid $ink;
+	border-bottom: 1px solid $ink;
+	transform: rotate(45deg);
+}
+
+.post_content .nf p {
+	margin: 0;
+	padding: 0;
+}
+
+.post_content .nf-code {
+	font: 800 44px/1 $display !important;
+	letter-spacing: -0.03em;
+	color: $ink !important;
+}
+
+.post_content .nf-title {
+	margin-top: 10px !important;
+	font: 700 15px $display !important;
+	color: $ink !important;
+}
+
+.post_content .nf-text {
+	margin-top: 6px !important;
+	font: 400 12.5px $display !important;
+	color: $mute !important;
+}
+
+.post_content .nf-path {
+	margin-top: 10px !important;
+}
+
+.post_content .nf-path code {
+	display: inline-block;
+	max-width: 100%;
+	padding: 3px 8px;
+	background: $soft;
+	border: 1px solid $line;
+	font: 11.5px $mono;
+	word-break: break-all;
+}
+
+.post_content .nf-actions {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.post_content .nf-btn {
+	padding: 7px 16px;
+	background: $paper;
+	border: 1px solid $line;
+	color: $ink !important;
+	font: 500 12px $display;
+	text-decoration: none !important;
+}
+
+.post_content .nf-btn-primary {
+	background: $ink;
+	border-color: $ink;
+	color: $paper !important;
+}
+
+.post_content .nf-btn:hover,
+.post_content .nf-btn:focus-visible {
+	background: $ink;
+	border-color: $ink;
+	color: $paper !important;
+	outline: none;
+}
+
+.post_content .nf-btn-primary:hover,
+.post_content .nf-btn-primary:focus-visible {
+	background: $paper;
+	color: $ink !important;
+}
+
+.post_content .nf-hint {
+	margin-top: 16px !important;
+	font: 400 11.5px $mono !important;
+	color: $mute !important;
+}
+
+.post_content .nf-cursor {
+	animation: nf-blink 1s steps(1) infinite;
+}
+
+@keyframes nf-bob {
+	50% { transform: translateY(-4px); }
+}
+
+@keyframes nf-blink {
 	50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.bsod-cursor { animation: none; }
-}
-
-@media (max-width: 700px) {
-	.bsod {
-		padding: 24px 18px;
-		font-size: 12.5px;
+	.post_content img.nf-char,
+	.post_content .nf-cursor {
+		animation: none;
 	}
 }
 

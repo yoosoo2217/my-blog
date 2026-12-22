@@ -4,25 +4,33 @@ title: 404
 permalink: /404.html
 ---
 
-<div class="bsod" role="alert">
-  <p class="bsod-title">YOOSOO</p>
-  <p>치명적 예외 404가 발생했습니다. 요청한 페이지를 찾을 수 없습니다.</p>
-  <p class="bsod-path">주소: <span id="bsod-url"></span></p>
-  <ul class="bsod-list">
-    <li>주소가 바뀌었거나 삭제된 페이지일 수 있습니다.</li>
-    <li>아무 키나 누르면 홈으로 돌아갑니다.</li>
-    <li>찾던 글이 있다면 검색을 이용해 주세요.</li>
-  </ul>
-  <p class="bsod-actions">
-    <a href="{{ site.baseurl }}/">홈으로</a>
-    <a href="{{ site.baseurl }}/search/">검색하기</a>
-  </p>
-  <p class="bsod-press">계속하려면 아무 키나 누르십시오<span class="bsod-cursor">_</span></p>
+<div class="nf" role="alert">
+  <div class="nf-dialog">
+    <div class="nf-bar">
+      <span>파일을 찾을 수 없음</span>
+      <span class="nf-x" aria-hidden="true">×</span>
+    </div>
+    <div class="nf-body">
+      <div class="nf-art" aria-hidden="true">
+        <img class="nf-char" src="{{ site.baseurl }}/assets/img/lost-file.png" alt="" />
+        <span class="nf-bubble">어디 갔지…?</span>
+      </div>
+      <p class="nf-code">404</p>
+      <p class="nf-title">앗, 그런 페이지는 없어요 (｡•́︿•̀｡)</p>
+      <p class="nf-text">주소가 바뀌었거나 지워진 페이지예요.</p>
+      <p class="nf-path"><code id="nf-url"></code></p>
+      <div class="nf-actions">
+        <a class="nf-btn nf-btn-primary" href="{{ site.baseurl }}/">홈으로</a>
+        <a class="nf-btn" href="{{ site.baseurl }}/search/">검색하기</a>
+      </div>
+    </div>
+  </div>
+  <p class="nf-hint">아무 키나 누르면 홈으로 가요<span class="nf-cursor">_</span></p>
 </div>
 
 <script>
   (function () {
-    document.getElementById('bsod-url').textContent = decodeURI(location.pathname);
+    document.getElementById('nf-url').textContent = decodeURI(location.pathname);
     document.addEventListener('keydown', function (e) {
       // Leave shortcuts (Ctrl+F5 etc.) and keyboard navigation alone.
       if (e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Shift', 'Enter', ' ', 'Control', 'Alt', 'Meta'].indexOf(e.key) !== -1) { return; }
