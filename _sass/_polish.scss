@@ -3101,6 +3101,6 @@ textarea,
 // Boot screen: hourglass until "SYSTEM READY".
 .win95-boot.is-loading,
 .win95-boot.is-loading * {
-	cursor: url(../img/cursors/hourglass.png) 6 8, wait;
-	cursor: -webkit-image-set(url(../img/cursors/hourglass.png) 1x, url(../img/cursors/hourglass@2x.png) 2x) 6 8, wait;
+	cursor: url(../img/cursors/hourglass.png) 6 7, wait;
+	cursor: -webkit-image-set(url(../img/cursors/hourglass.png) 1x, url(../img/cursors/hourglass@2x.png) 2x) 6 7, wait;
 }
