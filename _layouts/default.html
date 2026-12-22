@@ -119,6 +119,8 @@
 					return;
 				}
 
+				// Hourglass cursor while the lines load.
+				boot.classList.add('is-loading');
 				// Each line appears, then flips to OK; the bar advances one step per line.
 				var STEP = 480;
 				for (var i = 0; i < lines.length; i++) {
@@ -136,6 +138,7 @@
 				});
 				setTimeout(function () {
 					welcome.style.visibility = 'visible';
+					boot.classList.remove('is-loading');
 					enterBtn.hidden = false;
 					enterBtn.focus();
 				}, lines.length * STEP + 150);
