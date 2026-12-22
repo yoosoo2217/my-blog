@@ -63,6 +63,7 @@
 			}
 		})();
 	</script>
+		{% unless page.url == '/404.html' %}{% comment %} A broken link should show the error right away, not the boot screen. {% endcomment %}
 		<div id="win95-boot" class="win95-boot">
 			<div class="win95-boot-text">
 				<div class="win95-boot-title">YOOSOO COMPUTER SYSTEM</div>
@@ -78,6 +79,7 @@
 				<button type="button" class="win95-boot-enter" id="win95-boot-enter" data-boot-enter hidden>유수의 블로그 들어가기 ▶</button>
 			</div>
 		</div>
+		{% endunless %}
 	<script>
 		// This is a real landing screen now, not just a decorative intro —
 		// it waits for the "들어가기" button before showing the site, and

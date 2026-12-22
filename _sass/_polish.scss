@@ -2221,26 +2221,81 @@ ul.win95-postbar > li {
 }
 
 // --- 9.6 Not found ---------------------------------------------------------
-.not-found-actions {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 12px 18px;
-	margin-top: 22px;
+.bsod {
+	margin: 24px 0 8px;
+	padding: 36px 40px 32px;
+	background: #0000aa;
+	color: #ffffff;
+	font: 14px/1.8 $mono;
 }
 
-.not-found-link {
-	font: 700 12px $display;
-	letter-spacing: 0.02em;
-	color: $ink;
-	text-decoration: underline;
-	text-underline-offset: 3px;
+.bsod p,
+.bsod li {
+	margin: 0 0 14px;
+	color: #ffffff;
 }
 
-.not-found-link:hover {
-	background: $ink;
-	color: $paper;
-	text-decoration: none;
+.bsod-title {
+	width: max-content;
+	margin: 0 auto 24px !important;
+	padding: 0 10px;
+	background: #aaaaaa;
+	color: #0000aa !important;
+	font-weight: 700;
+}
+
+.bsod-path {
+	word-break: break-all;
+}
+
+.bsod-list {
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.bsod-list li::before {
+	content: "* ";
+}
+
+.bsod-actions a {
+	display: inline-block;
+	margin-right: 10px;
+	padding: 2px 10px;
+	border: 1px solid #ffffff;
+	color: #ffffff !important;
+	text-decoration: none !important;
+}
+
+.bsod-actions a:hover,
+.bsod-actions a:focus-visible {
+	background: #ffffff;
+	color: #0000aa !important;
+	outline: none;
+}
+
+.bsod-press {
+	margin: 24px 0 0 !important;
+	text-align: center;
+}
+
+.bsod-cursor {
+	animation: bsod-blink 1s steps(1) infinite;
+}
+
+@keyframes bsod-blink {
+	50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bsod-cursor { animation: none; }
+}
+
+@media (max-width: 700px) {
+	.bsod {
+		padding: 24px 18px;
+		font-size: 12.5px;
+	}
 }
 
 @media print {
