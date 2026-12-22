@@ -2229,10 +2229,14 @@ ul.win95-postbar > li {
 	font: 14px/1.8 $mono;
 }
 
-.bsod p,
-.bsod li {
+// Beats the generic .post_content text, list and link rules.
+.post_content .bsod p,
+.post_content .bsod li {
 	margin: 0 0 14px;
-	color: #ffffff;
+	padding: 0;
+	color: #ffffff !important;
+	font: inherit !important;
+	list-style: none !important;
 }
 
 .bsod-title {
@@ -2242,6 +2246,16 @@ ul.win95-postbar > li {
 	background: #aaaaaa;
 	color: #0000aa !important;
 	font-weight: 700;
+}
+
+.post_content .bsod .bsod-title {
+	color: #0000aa !important;
+	font-weight: 700 !important;
+}
+
+.post_content .bsod-list {
+	margin: 0 0 20px !important;
+	padding: 0 !important;
 }
 
 .bsod-path {
@@ -2254,8 +2268,12 @@ ul.win95-postbar > li {
 	list-style: none;
 }
 
-.bsod-list li::before {
+.post_content .bsod-list li::before {
 	content: "* ";
+	position: static;
+	display: inline;
+	background: none;
+	color: inherit;
 }
 
 .bsod-actions a {
