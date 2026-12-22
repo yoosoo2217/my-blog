@@ -172,7 +172,7 @@ textarea:focus-visible,
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	cursor: pointer;
+	@include cur-hand;
 	box-sizing: border-box;
 }
 
@@ -1503,7 +1503,7 @@ ul.win95-postbar > li {
 	margin: 0 8px 8px 0;
 	padding: 8px 12px;
 	border: 1px solid $line;
-	cursor: pointer;
+	@include cur-hand;
 	background: $paper;
 }
 
@@ -2734,7 +2734,7 @@ img.ui-icon.fav-empty-star {
 	color: $ink !important;
 	border: 1px solid $line !important;
 	font: 600 11px $display;
-	cursor: pointer;
+	@include cur-hand;
 }
 
 .post_content .tag-pager button:hover:not(:disabled),
@@ -2746,7 +2746,7 @@ img.ui-icon.fav-empty-star {
 
 .post_content .tag-pager button:disabled {
 	color: #c4c4c4 !important;
-	cursor: default;
+	@include cur-arrow;
 }
 
 // --- About page ---------------------------------------------------------------
@@ -2879,7 +2879,7 @@ img.ui-icon.fav-empty-star {
 	text-align: left;
 	font: 500 12px $display;
 	color: $ink;
-	cursor: pointer;
+	@include cur-hand;
 }
 .win95-ctx button:hover,
 .win95-ctx button:focus-visible {
@@ -2910,4 +2910,29 @@ img.ui-icon.fav-empty-star {
 
 .post_related-list a:hover img.home-log-file {
 	filter: invert(1);
+}
+
+// Pixel cursors everywhere: arrow by default, hand on things you can click,
+// the normal text bar where you type.
+html {
+	@include cur-arrow;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="checkbox"],
+input[type="radio"] {
+	@include cur-hand;
+}
+
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+[contenteditable="true"] {
+	cursor: text;
 }

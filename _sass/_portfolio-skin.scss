@@ -263,7 +263,7 @@ body {
 		padding: 5px 10px;
 	}
 	tbody tr {
-		cursor: pointer;
+		@include cur-hand;
 	}
 	tbody tr:hover td,
 	tbody tr:hover td a {
@@ -533,7 +533,7 @@ body {
 #tag-list .win95-folder-name {
 	display: block;
 	background: #ffffff;
-	cursor: default;
+	@include cur-arrow;
 }
 
 .win95-explorer-collapsed .post_content {

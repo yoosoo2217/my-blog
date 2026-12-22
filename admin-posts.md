@@ -225,7 +225,7 @@ sitemap: false
 	font-family: inherit;
 	font-size: 13px;
 	padding: 4px 10px;
-	cursor: pointer;
+	cursor: url({{ site.baseurl }}/assets/img/cursors/hand.png) 5 0, pointer; cursor: -webkit-image-set(url({{ site.baseurl }}/assets/img/cursors/hand.png) 1x, url({{ site.baseurl }}/assets/img/cursors/hand@2x.png) 2x) 5 0, pointer;
 }
 .post-admin button:active {
 	border-color: #000000 #fbfaf7 #fbfaf7 #000000;
