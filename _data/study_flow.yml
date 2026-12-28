@@ -1,0 +1,171 @@
+# 학습 흐름(/study-flow/)의 단계와 글 순서. 쓴 날짜가 아니라 이해하기 쉬운 순서로 적는다.
+# posts: 파일 이름에서 날짜와 .md를 뺀 부분. 여기 없는 Study 글은 페이지 맨 아래 "아직 순서를 정하지 않은 글"에 나온다.
+
+- name: Git과 작업 도구
+  q: 작업한 내용을 잃지 않고 팀과 나누려면?
+  posts:
+    - git-linux-shell-basics
+    - markdown-syntax
+    - git-add-commit-push
+    - git-명령어-정리
+    - commit-push-pr
+    - git-branch-strategy
+    - git-merge-conflict-checking-before-push
+
+- name: HTML과 CSS
+  q: 브라우저에 보이는 화면은 무엇으로 이루어질까?
+  posts:
+    - html-tags-정리
+    - html-실습파일-정리
+    - css-선택자-실습-정리
+    - css-flex-grid-transform-실습-정리
+
+- name: Java 기초 문법
+  q: 자바 코드는 어떻게 실행되고, 값과 흐름은 어떻게 다룰까?
+  posts:
+    - java-program-execution
+    - java-jdk-jre-jvm
+    - java-variables-and-types
+    - java-type-casting
+    - java-operators
+    - java-conditional-statements
+    - java-loops
+    - java-methods
+    - java-method-parameters-and-instances
+    - java-string-and-arrays
+
+- name: 객체지향
+  q: 코드가 커질 때 데이터와 기능을 어떻게 묶어야 할까?
+  posts:
+    - java-oop-vs-procedural
+    - java-user-defined-types-and-constructors
+    - java-fields-constructors-static
+    - java-jvm-memory-stack-heap
+    - java-static-keyword
+    - java-final-keyword
+    - java-method-overloading
+    - java-encapsulation-immutable-objects
+    - java-encapsulation-monster-example
+    - java-inheritance-composition
+    - java-inheritance-override
+    - java-polymorphism
+    - java-polymorphism-animal-example
+    - java-abstraction-interfaces
+    - java-interface-basics
+    - java-why-interface
+    - java-abstraction-carracer-example
+    - java-singleton-pattern
+
+- name: 컬렉션과 예외 처리
+  q: 여러 데이터를 담고, 실패에 대비하려면?
+  posts:
+    - java-generic-basics
+    - java-generic-bounded-wildcard
+    - java-list-arraylist-dto
+    - java-set-hashset-treeset
+    - java-map-hashmap-properties
+    - java-exception-handling-basics
+    - java-file-io-try-with-resources
+
+- name: 데이터베이스
+  q: 프로그램이 꺼져도 남는 데이터는 어떻게 설계하고 꺼낼까?
+  posts:
+    - database-why-needed
+    - database-intro-quiz
+    - mysql-select-basics
+    - mysql-subqueries
+    - mysql-union
+    - mysql-dml-insert-update-delete
+    - mysql-ddl-create-alter-drop
+    - mysql-transaction
+    - mysql-view
+    - mysql-index
+    - db-design-requirements-constraints
+    - db-design-conceptual-modeling-erd
+    - db-design-attributes-identifiers
+    - db-design-normalization-why
+    - db-design-physical-modeling-table-types
+    - db-design-physical-modeling-keys-referential-integrity
+
+- name: JDBC와 MVC
+  q: 자바에서 DB를 쓰면서 역할은 어떻게 나눌까?
+  posts:
+    - jdbc-connection-jdbctemplate
+    - jdbc-statement-resultset-dto
+    - jdbc-preparedstatement-executeupdate
+    - java-mvc-package-responsibility
+    - java-mvc-review-feature-enum-result
+
+- name: 서블릿
+  q: 브라우저가 보낸 요청은 서버에서 어떻게 처리될까?
+  posts:
+    - servlet-1-web-server-was
+    - servlet-2-lifecycle
+    - servlet-3-request-parameter
+    - servlet-4-response
+    - servlet-5-exception
+    - servlet-6-forward-redirect
+    - servlet-7-cookie-session
+    - servlet-8-filter
+
+- name: Spring 기본
+  q: 객체 생성과 요청 처리를 프레임워크에 맡기면 무엇이 달라질까?
+  posts:
+    - spring-ioc-container
+    - spring-di-injection-types
+    - spring-aop-practice
+    - spring-mvc-request-mapping
+    - spring-handler-method-parameter
+    - spring-view-resolver
+    - spring-thymeleaf-basics
+    - spring-mvc-exception-handler
+    - spring-interceptor
+    - spring-file-upload
+
+- name: JPA
+  q: SQL 대신 객체로 데이터를 다루면 무엇이 달라질까?
+  posts:
+    - jpa-intro
+    - jpa-persistence-context
+    - jpa-entity-lifecycle
+    - jpa-entity-manager-crud
+    - jpa-entity-mapping
+    - menu-category-null-dto
+    - policy-rule-separation
+
+- name: JavaScript와 React
+  q: 데이터가 바뀔 때 화면도 함께 바뀌게 하려면?
+  posts:
+    - javascript-higher-order-method
+    - javascript-async-event-loop
+    - javascript-promise-async-await-fetch
+    - react-csr-ssr-spa
+    - react-jsx-component
+    - react-props-children
+    - react-usestate-rerender
+    - react-event-controlled-input
+    - react-list-rendering-key
+    - react-useeffect-dependency-cleanup
+    - react-fetch-useeffect-pokemon
+    - typescript-basic-types-generic
+    - nextjs-app-router-routing
+
+- name: API와 서비스 설계
+  q: 한 기능이 느리거나 실패해도 서비스 전체가 버티려면?
+  posts:
+    - spring-rest-api-responseentity-validation-swagger
+    - spring-domain-coupling-rollback
+    - spring-port-adapter-context
+    - spring-async-thread-pool
+    - spring-retryable-scheduled
+    - spring-cache-design-criteria
+    - spring-cache-local-distributed
+
+- name: 운영과 모니터링
+  q: 배포한 서버에 생긴 문제를 먼저 알아차리려면?
+  posts:
+    - spring-actuator-health-metrics
+    - spring-custom-metrics-interceptor-aop
+    - spring-prometheus-k6-load-test
+    - spring-loki-structured-logging
+    - grafana-slack-alert
