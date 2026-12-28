@@ -3,11 +3,11 @@
 {% assign stage_no = forloop.index %}
 {% for slug in stage.posts %}{% if slug == page.slug %}{% assign post_no = forloop.index %}{% endif %}{% endfor %}
 <aside class="flow-here" aria-label="현재 학습 단계">
-	<span class="flow-swatch flow-p{{ stage_no }}" aria-hidden="true"></span>
+	<a class="flow-folder" href="{{ site.baseurl }}/study-flow/#stage-{{ stage_no }}" aria-label="학습 흐름 {{ stage_no }}단계 {{ stage.name }} 폴더 열기"><span class="flow-icon"><i></i><b>{% if stage_no < 10 %}0{% endif %}{{ stage_no }}</b></span></a>
 	<div class="flow-here-text">
-		<a class="flow-here-link" href="{{ site.baseurl }}/study-flow/#stage-{{ stage_no }}">학습 흐름 {{ stage_no }}/{{ site.data.study_flow | size }}단계 · {{ stage.name }} <span aria-hidden="true">→</span></a>
+		<span class="flow-here-stage"><b>{{ stage.name }}</b><span>{{ stage.posts | size }}편 중 {{ post_no }}번째</span></span>
+		<span class="flow-here-bar" aria-hidden="true"><i style="width:{{ post_no | times: 100 | divided_by: stage.posts.size }}%"></i></span>
 		<span class="flow-here-q">{{ stage.q }}</span>
-		<span class="flow-here-row"><span class="flow-cells flow-p{{ stage_no }}" aria-hidden="true">{% for slug in stage.posts %}{% assign p = site.posts | where: "slug", slug | first %}{% if p %}<a class="flow-cell{% if slug == page.slug %} is-here{% endif %}" tabindex="-1" href="{{ site.baseurl }}{{ p.url }}" title="{{ p.title | escape }}"></a>{% endif %}{% endfor %}</span><span class="flow-here-no">{{ stage.posts | size }}편 중 {{ post_no }}번째</span></span>
 	</div>
 </aside>
 {% break %}{% endif %}{% endfor %}

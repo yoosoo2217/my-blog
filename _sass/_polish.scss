@@ -1432,295 +1432,255 @@ ul.win95-postbar > li {
 	color: $mute;
 }
 
-// Study flow: a Win95 defrag screen, one block per post. study-flow.js scatters and sorts it.
-.flow-map,
-.flow-stages {
+// Study flow: a Win95 desktop of folders; a folder opens its stage's window (study-flow.js)
+.flow-desk {
 	max-width: 840px;
 	margin: 0 auto 32px;
 }
 
-.flow-map {
-	box-sizing: border-box;
-	padding: 24px 26px 18px;
-	background: $ink;
-	color: $paper;
-	box-shadow: 8px 8px 0 #dcdcdc;
+.flow-folders {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+	gap: 26px 6px;
+	margin: 34px 0 40px;
 }
 
-.flow-top {
+.content .post_content .flow-folder {
 	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 16px;
-}
-
-.flow-status { min-width: 0; }
-
-.flow-path {
-	display: block;
-	margin-bottom: 6px;
-	font: 500 11px/1.4 $mono;
-	color: #a8a8a8;
-}
-
-.flow-say {
-	display: block;
-	font: 800 22px/1.25 $display;
-	letter-spacing: -0.03em;
-}
-
-.flow-pct {
-	font: 800 52px/0.9 $display;
-	letter-spacing: -0.05em;
-	font-variant-numeric: tabular-nums;
-}
-
-.flow-bar {
-	height: 12px;
-	margin: 16px 0 22px;
-	padding: 2px;
-	border: 1.5px solid $paper;
-	box-sizing: border-box;
-
-	i {
-		display: block;
-		width: 100%;
-		height: 100%;
-		background: repeating-linear-gradient(90deg, $paper 0, $paper 7px, $ink 7px, $ink 9px);
-	}
-}
-
-.flow-field { position: relative; }
-
-.flow-row {
-	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 12px;
-	padding: 4px 0;
-	transition: opacity 0.15s;
-}
-
-.content .post_content .flow-row-name {
-	flex: 0 0 142px;
 	margin: 0 !important;
-	font-size: 12.5px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: $paper !important;
-	text-decoration: none !important;
-	border: 0 !important;
+	color: $ink !important;
 	background: none !important;
-	transition: opacity 0.4s;
-
-	&:hover { text-decoration: underline !important; }
+	border: 0 !important;
+	text-align: center;
+	text-decoration: none !important;
 }
 
-.flow-cells {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 5px;
-}
-
-// Read state is the browser's own link history: a visited block's black turns white, which
-// swallows its white pattern and leaves a solid lit block. No script or storage needed.
-.content .post_content .flow-cell {
+// Folder drawn from three boxes: tab + back (.flow-icon), sheet (i), front with the number (b)
+.flow-icon {
+	position: relative;
 	display: block;
-	box-sizing: border-box;
-	width: 24px;
-	height: 24px;
-	margin: 0 !important;
-	border: 1.5px solid $paper !important;
-	background-color: $ink;
-	transform-origin: 0 0;
-	transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
-
-	&:visited { background-color: $paper; }
-	&:hover { outline: 2px solid $paper; outline-offset: 2px; }
-}
-
-.flow-map.is-scattered .flow-row-name { opacity: 0; pointer-events: none; }
-.flow-map.is-instant .flow-cell { transition: none !important; }
-.flow-map.is-focus .flow-row:not(.is-on) { opacity: 0.35; }
-
-.flow-swatch {
-	flex: 0 0 44px;
-	height: 44px;
+	width: 76px;
+	height: 56px;
 	box-sizing: border-box;
 	border: 2px solid $ink;
-	background-color: $ink;
-}
+	background: $paper;
 
-// One 1-bit pattern per stage, shared by its blocks and its swatch in the list.
-@mixin flow-pattern($n, $image, $size: auto) {
-	.content .post_content .flow-p#{$n} .flow-cell,
-	.content .post_content .flow-swatch.flow-p#{$n} {
-		background-image: $image;
-		background-size: $size;
-		background-position: center;
-	}
-}
-
-@include flow-pattern(1, radial-gradient(circle, $paper 34%, transparent 36%));
-@include flow-pattern(2, repeating-linear-gradient(0deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
-@include flow-pattern(3, repeating-linear-gradient(45deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
-@include flow-pattern(4, linear-gradient(45deg, $paper 25%, transparent 25%, transparent 75%, $paper 75%), 10px 10px);
-@include flow-pattern(5, radial-gradient(circle, $paper 1.4px, transparent 1.8px), 6px 6px);
-@include flow-pattern(6, repeating-linear-gradient(90deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
-@include flow-pattern(7, linear-gradient(135deg, $paper 50%, transparent 50%));
-@include flow-pattern(8, repeating-linear-gradient(-45deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
-@include flow-pattern(9, radial-gradient(circle, transparent 24%, $paper 26%, $paper 48%, transparent 50%));
-@include flow-pattern(10, linear-gradient(0deg, $paper 50%, transparent 50%));
-@include flow-pattern(11, (linear-gradient(90deg, $paper 1.5px, transparent 1.5px), linear-gradient(0deg, $paper 1.5px, transparent 1.5px)), 7px 7px);
-@include flow-pattern(12, linear-gradient(45deg, transparent 42%, $paper 42%, $paper 58%, transparent 58%));
-@include flow-pattern(13, linear-gradient(90deg, transparent 33%, $paper 33%, $paper 67%, transparent 67%));
-
-.flow-bottom {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px 16px;
-	margin-top: 18px;
-	padding-top: 14px;
-	border-top: 1px solid #4a4a4a;
-}
-
-.flow-info {
-	min-width: 0;
-	font-size: 12.5px;
-	line-height: 1.5;
-}
-
-.flow-buttons {
-	display: flex;
-	flex: none;
-}
-
-.content .post_content .flow-buttons button {
-	padding: 7px 12px;
-	font: 700 12px $display;
-	background: $ink !important;
-	color: $paper !important;
-	border: 1.5px solid $paper !important;
-
-	& + button { margin-left: -1.5px; }
-	&:hover { text-decoration: underline; }
-	&[aria-pressed="true"] { background: $paper !important; color: $ink !important; }
-	&:focus-visible { outline: 2px solid $paper; outline-offset: 2px; }
-}
-
-.flow-stage {
-	border-bottom: 1px solid $line;
-	scroll-margin-top: 16px;
-
-	summary {
-		display: flex;
-		align-items: center;
-		gap: 18px;
-		padding: 16px 10px;
-		list-style: none;
+	&::before {
+		content: "";
+		position: absolute;
+		left: -2px;
+		top: -9px;
+		width: 32px;
+		height: 9px;
+		box-sizing: border-box;
+		border: 2px solid $ink;
+		border-bottom: 0;
+		background: $paper;
 	}
 
-	summary::-webkit-details-marker { display: none; }
-	summary:hover { background: $soft; }
-	.curriculum-list { margin: 4px 0 20px 31px !important; }
-	.curriculum-title { margin: 0 !important; }
-}
-
-.flow-stage-text {
-	flex: 1;
-	min-width: 0;
+	i {
+		position: absolute;
+		left: 8px;
+		right: 8px;
+		top: 4px;
+		height: 36px;
+		box-sizing: border-box;
+		border: 2px solid $ink;
+		background: $paper;
+		transition: transform 0.18s ease-out;
+	}
 
 	b {
-		display: block;
-		font-size: 17px;
-		font-weight: 700;
-		line-height: 1.4;
+		position: absolute;
+		left: -2px;
+		right: -2px;
+		bottom: -2px;
+		height: 42px;
+		box-sizing: border-box;
+		border: 2px solid $ink;
+		background: $paper;
+		font: 800 17px/38px $display;
 		letter-spacing: -0.02em;
-		text-wrap: balance;
+		transition: background-color 0.12s, color 0.12s;
 	}
 }
 
-.flow-stage-name {
-	display: block;
-	margin-bottom: 3px;
-	font-size: 12px;
+.flow-folder:hover .flow-icon i,
+.flow-folder:focus-visible .flow-icon i,
+.flow-folder[aria-current] .flow-icon i { transform: translateY(-14px); }
+
+.flow-folder[aria-current] .flow-icon b { background: $ink; color: $paper; }
+
+.flow-folder-name {
+	margin-top: 10px;
+	padding: 1px 5px;
+	font-size: 13px;
 	font-weight: 600;
+	line-height: 1.4;
+	word-break: keep-all;
+}
+
+.flow-folder[aria-current] .flow-folder-name { background: $ink; color: $paper; }
+
+.flow-folder-count {
+	margin-top: 2px;
+	font-size: 11.5px;
 	line-height: 1.4;
 	color: $mute;
 }
 
-.flow-stage-count {
-	font: 500 11px $mono;
-	color: $mute;
+.flow-win {
+	box-sizing: border-box;
+	margin-bottom: 24px;
+	border: 2px solid $ink;
+	background: $paper;
+	box-shadow: 8px 8px 0 #dcdcdc;
+	scroll-margin: 20px 0 64px;
 }
 
-// Current stage strip under a post's title
+.flow-desk.is-ready .flow-win:not(.is-open) { display: none; }
+
+.content .post_content .flow-win-title {
+	margin: 0 !important;
+	padding: 9px 14px !important;
+	border: 0 !important;
+	background: $ink !important;
+	color: $paper !important;
+	font: 700 13px/1.4 $display !important;
+	letter-spacing: 0;
+	outline: 0;
+
+	&::before, &::after { content: none !important; }
+}
+
+.flow-win-body { padding: 26px 28px 22px; }
+
+.content .post_content .flow-win-q {
+	margin: 0 0 20px !important;
+	font-size: 21px !important;
+	font-weight: 700;
+	line-height: 1.4 !important;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+.content .post_content .flow-posts {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none;
+	columns: 2;
+	column-gap: 36px;
+
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		margin: 0 !important;
+		padding: 7px 0 !important;
+		break-inside: avoid;
+		font-size: 14.5px !important;
+		line-height: 1.5 !important;
+
+		&::before { content: none !important; }
+	}
+
+	li span {
+		flex: 0 0 18px;
+		font-size: 12px;
+		color: $mute;
+		text-align: right;
+	}
+
+	a {
+		margin: 0 !important;
+		border: 0 !important;
+		color: $ink;
+		font-weight: 600;
+		text-decoration: none !important;
+
+		&:visited { color: #767676; }
+		&:hover { background: $ink; color: $paper; }
+	}
+}
+
+.flow-win-foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 6px 16px;
+	padding: 12px 28px;
+	border-top: 1px solid $line;
+}
+
+.content .post_content .flow-win-foot a {
+	margin: 0 !important;
+	border: 0 !important;
+	font-size: 13px;
+	line-height: 1.5;
+	color: $mute;
+	text-decoration: none !important;
+
+	&:hover { color: $ink; text-decoration: underline !important; }
+	&.flow-next { margin-left: auto !important; font-weight: 700; color: $ink; }
+}
+
+.flow-zoom {
+	position: fixed;
+	z-index: 50;
+	box-sizing: border-box;
+	border: 2px solid $ink;
+	pointer-events: none;
+}
+
+// Current stage under a post's title
 .content .post_content .flow-here {
 	display: flex;
-	align-items: flex-start;
-	gap: 18px;
+	align-items: center;
+	gap: 22px;
 	box-sizing: border-box;
-	margin-top: 22px;
-	margin-bottom: 30px;
-	padding: 18px 20px;
-	background: $ink;
-	color: $paper;
-
-	.flow-swatch { border-color: $paper; }
-	.flow-cell { width: 18px; height: 18px; }
-	.flow-cell.is-here { outline: 2px solid $paper; outline-offset: 2px; }
-	.flow-cells { gap: 7px; }
+	margin-top: 30px;
+	margin-bottom: 34px;
 }
 
 .flow-here-text { flex: 1; min-width: 0; }
 
-.content .post_content .flow-here-link {
-	margin: 0 !important;
-	font-size: 12px;
-	font-weight: 600;
+.flow-here-stage {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 2px 12px;
 	line-height: 1.4;
-	color: #c4c4c4 !important;
-	background: none !important;
-	border: 0 !important;
-	text-decoration: none !important;
 
-	&:hover { color: $paper !important; text-decoration: underline !important; }
-	&:focus-visible { outline: 2px solid $paper; outline-offset: 3px; }
+	b { font-size: 15px; font-weight: 700; }
+	span { font-size: 12.5px; color: $mute; }
+}
+
+.flow-here-bar {
+	display: block;
+	height: 3px;
+	margin: 8px 0 9px;
+	background: $line;
+
+	i { display: block; height: 100%; background: $ink; }
 }
 
 .flow-here-q {
 	display: block;
-	margin: 3px 0 14px;
-	font-size: 16px;
-	font-weight: 700;
-	line-height: 1.45;
-	letter-spacing: -0.02em;
-}
-
-.flow-here-row {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px 16px;
-}
-
-.flow-here-no {
-	font-size: 12px;
-	line-height: 1.4;
-	color: #c4c4c4;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: #444444;
 }
 
 @media (max-width: 640px) {
-	.content .post_content .flow-here { gap: 12px; padding: 16px 14px; }
-	.flow-map { padding: 18px 16px 14px; }
-	.flow-say { font-size: 17px; }
-	.flow-pct { font-size: 34px; }
-	.flow-row { flex-direction: column; align-items: flex-start; gap: 5px; padding: 6px 0; }
-	.content .post_content .flow-row-name { flex-basis: auto; }
-	.flow-bottom { flex-direction: column; align-items: flex-start; }
-	.flow-stage summary { gap: 12px; padding: 14px 0; }
-	.flow-stage-text b { font-size: 15px; }
+	.flow-folders { grid-template-columns: repeat(3, 1fr); gap: 24px 4px; }
+	.flow-win-body { padding: 20px 18px 16px; }
+	.flow-win-foot { padding: 12px 18px; }
+	.content .post_content .flow-win-q { font-size: 18px !important; }
+	.content .post_content .flow-posts { columns: 1; }
+	.content .post_content .flow-here { gap: 16px; }
 }
 
 // Guestbook
