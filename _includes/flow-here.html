@@ -1,0 +1,13 @@
+{% comment %} Where this post sits in the study flow (_data/study_flow.yml). Posts that are not in it show nothing. {% endcomment %}
+{% for stage in site.data.study_flow %}{% if stage.posts contains page.slug %}
+{% assign stage_no = forloop.index %}
+{% for slug in stage.posts %}{% if slug == page.slug %}{% assign post_no = forloop.index %}{% endif %}{% endfor %}
+<aside class="flow-here" aria-label="현재 학습 단계">
+	<span class="flow-swatch flow-p{{ stage_no }}" aria-hidden="true"></span>
+	<div class="flow-here-text">
+		<a class="flow-here-link" href="{{ site.baseurl }}/study-flow/#stage-{{ stage_no }}">학습 흐름 {{ stage_no }}/{{ site.data.study_flow | size }}단계 · {{ stage.name }} <span aria-hidden="true">→</span></a>
+		<span class="flow-here-q">{{ stage.q }}</span>
+		<span class="flow-here-row"><span class="flow-cells flow-p{{ stage_no }}" aria-hidden="true">{% for slug in stage.posts %}{% assign p = site.posts | where: "slug", slug | first %}{% if p %}<a class="flow-cell{% if slug == page.slug %} is-here{% endif %}" tabindex="-1" href="{{ site.baseurl }}{{ p.url }}" title="{{ p.title | escape }}"></a>{% endif %}{% endfor %}</span><span class="flow-here-no">{{ stage.posts | size }}편 중 {{ post_no }}번째</span></span>
+	</div>
+</aside>
+{% break %}{% endif %}{% endfor %}

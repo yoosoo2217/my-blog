@@ -1654,7 +1654,65 @@ ul.win95-postbar > li {
 	color: $mute;
 }
 
+// Current stage strip under a post's title
+.content .post_content .flow-here {
+	display: flex;
+	align-items: flex-start;
+	gap: 18px;
+	box-sizing: border-box;
+	margin-top: 22px;
+	margin-bottom: 30px;
+	padding: 18px 20px;
+	background: $ink;
+	color: $paper;
+
+	.flow-swatch { border-color: $paper; }
+	.flow-cell { width: 18px; height: 18px; }
+	.flow-cell.is-here { outline: 2px solid $paper; outline-offset: 2px; }
+	.flow-cells { gap: 7px; }
+}
+
+.flow-here-text { flex: 1; min-width: 0; }
+
+.content .post_content .flow-here-link {
+	margin: 0 !important;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #c4c4c4 !important;
+	background: none !important;
+	border: 0 !important;
+	text-decoration: none !important;
+
+	&:hover { color: $paper !important; text-decoration: underline !important; }
+	&:focus-visible { outline: 2px solid $paper; outline-offset: 3px; }
+}
+
+.flow-here-q {
+	display: block;
+	margin: 3px 0 14px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.45;
+	letter-spacing: -0.02em;
+}
+
+.flow-here-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+}
+
+.flow-here-no {
+	font-size: 12px;
+	line-height: 1.4;
+	color: #c4c4c4;
+}
+
 @media (max-width: 640px) {
+	.content .post_content .flow-here { gap: 12px; padding: 16px 14px; }
 	.flow-map { padding: 18px 16px 14px; }
 	.flow-say { font-size: 17px; }
 	.flow-pct { font-size: 34px; }
@@ -2649,6 +2707,7 @@ ul.win95-postbar > li {
 	.footer,
 	.post_nav,
 	.post_related,
+	.flow-here,
 	.win95-boot,
 	.skip-link {
 		display: none !important;

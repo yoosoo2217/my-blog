@@ -268,6 +268,7 @@
 					<h1 class="post_head-title">{{ page.title }}</h1>
 					<p class="post_head-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.last_modified_at %}<span class="win95-postbar-modified"> · 수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</span>{% endif %}<span class="post_head-read">약 {{ read_min }}분</span>{% for tag in page.tags %}<span class="post_head-tag">{{ tag }}</span>{% endfor %}</p>
 				</header>
+				{% include flow-here.html %}
 				{% endif %}
         		{{ content }}
 			</div>

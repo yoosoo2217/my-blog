@@ -91,6 +91,12 @@
 		if (name) { document.querySelector(name.getAttribute('href')).open = true; }
 	});
 
+	// Links from a post (/study-flow/#stage-9) open that stage; the list is parsed after this script.
+	document.addEventListener('DOMContentLoaded', function () {
+		var stage = /^#stage-\d+$/.test(location.hash) && document.querySelector(location.hash);
+		if (stage) { stage.open = true; }
+	});
+
 	window.addEventListener('resize', function () {
 		if (sorted) { return; }
 		map.classList.add('is-instant');
