@@ -1432,115 +1432,221 @@ ul.win95-postbar > li {
 	color: $mute;
 }
 
-// Study flow: a Win95 defrag map, one block per post
+// Study flow: a Win95 defrag screen, one block per post. study-flow.js scatters and sorts it.
 .flow-map,
 .flow-stages {
 	max-width: 840px;
-	margin: 0 auto 26px;
+	margin: 0 auto 32px;
 }
 
 .flow-map {
-	border: 2px solid $ink;
 	box-sizing: border-box;
-	padding-bottom: 12px;
+	padding: 24px 26px 18px;
+	background: $ink;
+	color: $paper;
+	box-shadow: 8px 8px 0 #dcdcdc;
 }
 
-.flow-map-head {
+.flow-top {
 	display: flex;
-	flex-wrap: wrap;
+	align-items: flex-end;
 	justify-content: space-between;
-	gap: 4px 12px;
-	margin-bottom: 12px;
-	padding: 8px 14px;
-	border-bottom: 2px solid $ink;
-	font: 700 11px $mono;
+	gap: 16px;
 }
 
-.flow-legend {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	font-weight: 500;
+.flow-status { min-width: 0; }
+
+.flow-path {
+	display: block;
+	margin-bottom: 6px;
+	font: 500 11px/1.4 $mono;
+	color: #a8a8a8;
 }
 
-.flow-legend i,
-.flow-cell {
-	display: inline-block;
+.flow-say {
+	display: block;
+	font: 800 22px/1.25 $display;
+	letter-spacing: -0.03em;
+}
+
+.flow-pct {
+	font: 800 52px/0.9 $display;
+	letter-spacing: -0.05em;
+	font-variant-numeric: tabular-nums;
+}
+
+.flow-bar {
+	height: 12px;
+	margin: 16px 0 22px;
+	padding: 2px;
+	border: 1.5px solid $paper;
 	box-sizing: border-box;
-	width: 10px;
-	height: 10px;
-	border: 1.5px solid $ink;
-	background-color: $paper;
+
+	i {
+		display: block;
+		width: 100%;
+		height: 100%;
+		background: repeating-linear-gradient(90deg, $paper 0, $paper 7px, $ink 7px, $ink 9px);
+	}
 }
 
-.flow-legend .is-read {
-	margin-left: 6px;
-	background-color: $ink;
-}
+.flow-field { position: relative; }
 
 .flow-row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 4px 14px;
+	padding: 4px 0;
+	transition: opacity 0.15s;
 }
 
-.flow-row-name {
-	flex: 0 0 136px;
-	font-size: 12px;
+.content .post_content .flow-row-name {
+	flex: 0 0 142px;
+	margin: 0 !important;
+	font-size: 12.5px;
 	font-weight: 600;
 	line-height: 1.4;
+	color: $paper !important;
+	text-decoration: none !important;
+	border: 0 !important;
+	background: none !important;
+	transition: opacity 0.4s;
+
+	&:hover { text-decoration: underline !important; }
 }
 
 .flow-cells {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 4px;
+	gap: 5px;
 }
 
-// Read state is the browser's own link history, so it needs no script or storage.
+// Read state is the browser's own link history: a visited block's black turns white, which
+// swallows its white pattern and leaves a solid lit block. No script or storage needed.
 .content .post_content .flow-cell {
-	width: 20px;
-	height: 20px;
+	display: block;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
 	margin: 0 !important;
-	background-color: $paper;
+	border: 1.5px solid $paper !important;
+	background-color: $ink;
+	transform-origin: 0 0;
+	transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
 
-	&:visited { background-color: $ink; }
-	&:hover { outline: 2px solid $ink; outline-offset: 1px; }
+	&:visited { background-color: $paper; }
+	&:hover { outline: 2px solid $paper; outline-offset: 2px; }
+}
+
+.flow-map.is-scattered .flow-row-name { opacity: 0; pointer-events: none; }
+.flow-map.is-instant .flow-cell { transition: none !important; }
+.flow-map.is-focus .flow-row:not(.is-on) { opacity: 0.35; }
+
+.flow-swatch {
+	flex: 0 0 44px;
+	height: 44px;
+	box-sizing: border-box;
+	border: 2px solid $ink;
+	background-color: $ink;
+}
+
+// One 1-bit pattern per stage, shared by its blocks and its swatch in the list.
+@mixin flow-pattern($n, $image, $size: auto) {
+	.content .post_content .flow-p#{$n} .flow-cell,
+	.content .post_content .flow-swatch.flow-p#{$n} {
+		background-image: $image;
+		background-size: $size;
+		background-position: center;
+	}
+}
+
+@include flow-pattern(1, radial-gradient(circle, $paper 34%, transparent 36%));
+@include flow-pattern(2, repeating-linear-gradient(0deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
+@include flow-pattern(3, repeating-linear-gradient(45deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
+@include flow-pattern(4, linear-gradient(45deg, $paper 25%, transparent 25%, transparent 75%, $paper 75%), 10px 10px);
+@include flow-pattern(5, radial-gradient(circle, $paper 1.4px, transparent 1.8px), 6px 6px);
+@include flow-pattern(6, repeating-linear-gradient(90deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
+@include flow-pattern(7, linear-gradient(135deg, $paper 50%, transparent 50%));
+@include flow-pattern(8, repeating-linear-gradient(-45deg, $paper 0, $paper 2px, transparent 2px, transparent 6px));
+@include flow-pattern(9, radial-gradient(circle, transparent 24%, $paper 26%, $paper 48%, transparent 50%));
+@include flow-pattern(10, linear-gradient(0deg, $paper 50%, transparent 50%));
+@include flow-pattern(11, (linear-gradient(90deg, $paper 1.5px, transparent 1.5px), linear-gradient(0deg, $paper 1.5px, transparent 1.5px)), 7px 7px);
+@include flow-pattern(12, linear-gradient(45deg, transparent 42%, $paper 42%, $paper 58%, transparent 58%));
+@include flow-pattern(13, linear-gradient(90deg, transparent 33%, $paper 33%, $paper 67%, transparent 67%));
+
+.flow-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid #4a4a4a;
+}
+
+.flow-info {
+	min-width: 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.flow-buttons {
+	display: flex;
+	flex: none;
+}
+
+.content .post_content .flow-buttons button {
+	padding: 7px 12px;
+	font: 700 12px $display;
+	background: $ink !important;
+	color: $paper !important;
+	border: 1.5px solid $paper !important;
+
+	& + button { margin-left: -1.5px; }
+	&:hover { text-decoration: underline; }
+	&[aria-pressed="true"] { background: $paper !important; color: $ink !important; }
+	&:focus-visible { outline: 2px solid $paper; outline-offset: 2px; }
 }
 
 .flow-stage {
 	border-bottom: 1px solid $line;
+	scroll-margin-top: 16px;
 
 	summary {
 		display: flex;
 		align-items: center;
-		gap: 14px;
-		padding: 14px 4px;
+		gap: 18px;
+		padding: 16px 10px;
 		list-style: none;
 	}
 
 	summary::-webkit-details-marker { display: none; }
-	&[open] .flow-stage-num { background: $ink; color: $paper; }
-	.curriculum-list { margin: 0 0 16px 20px !important; }
+	summary:hover { background: $soft; }
+	.curriculum-list { margin: 4px 0 20px 31px !important; }
 	.curriculum-title { margin: 0 !important; }
-}
-
-.flow-stage-num {
-	flex: 0 0 32px;
-	box-sizing: border-box;
-	border: 2px solid $ink;
-	font: 700 11px/26px $mono;
-	text-align: center;
 }
 
 .flow-stage-text {
 	flex: 1;
 	min-width: 0;
-	line-height: 1.5;
 
-	b { display: block; font-size: 15px; font-weight: 700; }
-	span { font-size: 12.5px; color: $mute; }
+	b {
+		display: block;
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+}
+
+.flow-stage-name {
+	display: block;
+	margin-bottom: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: $mute;
 }
 
 .flow-stage-count {
@@ -1549,8 +1655,14 @@ ul.win95-postbar > li {
 }
 
 @media (max-width: 640px) {
-	.flow-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 14px; }
-	.flow-row-name { flex-basis: auto; }
+	.flow-map { padding: 18px 16px 14px; }
+	.flow-say { font-size: 17px; }
+	.flow-pct { font-size: 34px; }
+	.flow-row { flex-direction: column; align-items: flex-start; gap: 5px; padding: 6px 0; }
+	.content .post_content .flow-row-name { flex-basis: auto; }
+	.flow-bottom { flex-direction: column; align-items: flex-start; }
+	.flow-stage summary { gap: 12px; padding: 14px 0; }
+	.flow-stage-text b { font-size: 15px; }
 }
 
 // Guestbook
