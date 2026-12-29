@@ -6,18 +6,9 @@
 
 <!-- ==================== 학습 흐름 폴더 ==================== -->
 
-<h2 class="home-section"><span class="home-section-title">Study <b>Flow</b></span><button type="button" class="home-section-meta flow-toggle" id="flow-toggle" aria-expanded="false" aria-controls="flow-home">펼치기 ▼</button></h2>
+<h2 class="home-section"><span class="home-section-title">Study <b>Flow</b></span><span class="home-section-meta">01번부터 차례로</span></h2>
 {% assign flow_base = site.baseurl | append: "/study-flow/" %}
-<div class="flow-home" id="flow-home">
 {% include flow-folders.html base=flow_base %}
-</div>
-<script>
-document.getElementById('flow-toggle').addEventListener('click', function () {
-  var open = document.getElementById('flow-home').classList.toggle('is-open');
-  this.setAttribute('aria-expanded', String(open));
-  this.textContent = open ? '접기 ▲' : '펼치기 ▼';
-});
-</script>
 
 <div class="home-row">
 <section class="home-block">

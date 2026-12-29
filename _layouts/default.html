@@ -146,7 +146,7 @@
 				}, lines.length * STEP + 150);
 			})();
 	</script>
-	<div class="top-row{% if page.show_profile %} has-sidebar{% endif %}{% unless page.url == '/' %} win95-explorer-collapsed{% endunless %}">
+	<div class="top-row{% if page.show_profile %} has-sidebar{% endif %}{% if page.url == '/' %} win95-explorer-home win95-explorer-folded{% else %} win95-explorer-collapsed{% endif %}">
 	<div class="wrapper">
 			<div class="default_title" id="win95-explorer-toggle">
 				<img class="win95-title-line-icon" src="{{ site.baseurl }}/assets/img/icons/monitor.png" alt="" />
@@ -159,7 +159,7 @@
 				{% else %}
 				<h1>(C:)</h1>
 			{% endif %}
-			<span class="win95-explorer-toggle-label"></span>
+			<span class="win95-explorer-toggle-label" role="button" tabindex="0" aria-label="탐색기 목록" aria-expanded="false"></span>
 		</div>
 		{% include topbar.html %}
 		<div class="tag_list">
@@ -788,13 +788,20 @@
 				});
 			}
 
-			// --- Explorer window collapse toggle (post pages only — see
-			// the win95-explorer-collapsed class on .top-row).
+			// --- Explorer window collapse toggle. Home has its own class
+			// because win95-explorer-collapsed also carries the post text styles.
 			var toggle = document.getElementById('win95-explorer-toggle');
-			var topRow = document.querySelector('.top-row.win95-explorer-collapsed');
+			var topRow = document.querySelector('.top-row');
 			if (toggle && topRow) {
+				var label = toggle.querySelector('.win95-explorer-toggle-label');
 				toggle.addEventListener('click', function () {
-					topRow.classList.toggle('win95-explorer-expanded');
+					var open = topRow.classList.contains('win95-explorer-home')
+						? !topRow.classList.toggle('win95-explorer-folded')
+						: topRow.classList.toggle('win95-explorer-expanded');
+					label.setAttribute('aria-expanded', String(open));
+				});
+				label.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); label.click(); }
 				});
 			}
 		})();
