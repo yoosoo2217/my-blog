@@ -351,8 +351,8 @@ ul.win95-postbar > li {
 // --- 4. Explorer -----------------------------------------------------------
 .top-row:not(.win95-explorer-collapsed) .tag_list,
 .top-row:not(.win95-explorer-collapsed) .post_list {
-	min-height: 208px;
-	max-height: 208px;
+	min-height: 124px;
+	max-height: 124px;
 }
 
 #tag-list li a {
@@ -2189,8 +2189,8 @@ ul.win95-postbar > li {
 
 	.top-row:not(.win95-explorer-collapsed) .tag_list,
 	.top-row:not(.win95-explorer-collapsed) .post_list {
-		min-height: 158px;
-		max-height: 158px;
+		min-height: 124px;
+		max-height: 124px;
 	}
 
 	.tag_list {
@@ -2339,7 +2339,7 @@ ul.win95-postbar > li {
 	.tag_list {
 		width: 100% !important;
 		min-height: 0 !important;
-		max-height: 200px !important;
+		max-height: 124px !important;
 		overflow-y: auto !important;
 	}
 
