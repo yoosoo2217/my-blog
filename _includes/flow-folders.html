@@ -1,0 +1,6 @@
+{% comment %} Study flow folders. base: page the links open ("" = same page). {% endcomment %}
+<nav class="flow-folders" aria-label="학습 단계">
+{% for stage in site.data.study_flow %}
+  <a class="flow-folder" href="{{ include.base }}#stage-{{ forloop.index }}"><span class="flow-icon"><i></i><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b></span><span class="flow-folder-name">{{ stage.name }}</span><span class="flow-folder-count">{{ stage.posts | size }}편</span></a>
+{% endfor %}
+</nav>

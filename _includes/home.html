@@ -4,6 +4,12 @@
 	{% assign quiz_total = quiz_total | plus: quiz_file[1].size %}
 {% endfor %}
 
+<!-- ==================== 학습 흐름 폴더 ==================== -->
+
+<h2 class="home-section"><span class="home-section-title">Study <b>Flow</b></span><span class="home-section-meta">01번부터 차례로</span></h2>
+{% assign flow_base = site.baseurl | append: "/study-flow/" %}
+{% include flow-folders.html base=flow_base %}
+
 <div class="home-row">
 <section class="home-block">
 <!-- ==================== 전체 진행률 ==================== -->
@@ -166,7 +172,7 @@
 
 <!-- ==================== 주간 학습 흐름 ==================== -->
 
-<h2 class="home-section"><span class="home-section-title">Weekly <b>Study Flow</b></span><span class="home-section-meta">최근 2주 · <a href="{{ site.baseurl }}/study-flow/">전체 흐름 →</a></span></h2>
+<h2 class="home-section"><span class="home-section-title">Weekly <b>Study Flow</b></span><span class="home-section-meta">최근 2주</span></h2>
 
 <div class="win95-weekflow">
   <div class="win95-weekflow-weeks">

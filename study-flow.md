@@ -14,11 +14,7 @@ show_profile: true
 </header>
 
 <div class="flow-desk" id="flow-desk">
-<nav class="flow-folders" aria-label="학습 단계">
-{% for stage in site.data.study_flow %}
-  <a class="flow-folder" href="#stage-{{ forloop.index }}"><span class="flow-icon"><i></i><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b></span><span class="flow-folder-name">{{ stage.name }}</span><span class="flow-folder-count">{{ stage.posts | size }}편</span></a>
-{% endfor %}
-</nav>
+{% include flow-folders.html %}
 {% for stage in site.data.study_flow %}
 {% assign prev_no = forloop.index | minus: 1 %}{% assign next_no = forloop.index | plus: 1 %}{% assign prev_i = forloop.index | minus: 2 %}
 <section class="flow-win" id="stage-{{ forloop.index }}">
