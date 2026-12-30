@@ -13,13 +13,13 @@
 		return wins.findIndex(function (w) { return '#' + w.id === hash; });
 	}
 
-	// Puts the document over its folder, with room for the cat above it. It covers what is below instead of moving it.
+	// Puts the document right where the small one came out, so the cat stays in place. It covers what is below instead of moving it.
 	function place() {
 		if (current < 0) { return; }
 		var win = wins[current];
 		var d = desk.getBoundingClientRect(), f = folders[current].querySelector('.flow-icon').getBoundingClientRect();
 		var left = f.left + f.width / 2 - d.left - win.offsetWidth / 2;
-		var top = Math.max(116, f.top - d.top - 10);
+		var top = f.top - d.top - 10;
 		win.style.left = Math.max(0, Math.min(left, d.width - win.offsetWidth)) + 'px';
 		win.style.top = top + 'px';
 	}
