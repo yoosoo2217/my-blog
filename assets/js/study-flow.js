@@ -1,4 +1,5 @@
-// Study flow (home): a clicked folder's cat brings its document (flow-folders.js), which grows and stays open.
+// Study flow (home): a clicked folder hands over its document. The cat climbs up behind it, presses a paw on it,
+// and when the paw lifts the paper and its post titles drop out. The document then stays open.
 // The cat, the same folder or Esc sends it back; another folder sends it back first.
 (function () {
 	var desk = document.getElementById('flow-desk');
@@ -14,7 +15,7 @@
 		return wins.findIndex(function (w) { return '#' + w.id === hash; });
 	}
 
-	// Puts the document right where the small one came out, so the cat stays in place. It covers what is below instead of moving it.
+	// Puts the document right over its folder. It covers what is below instead of moving it.
 	function place() {
 		if (current < 0) { return; }
 		var win = wins[current];
@@ -52,45 +53,76 @@
 		wins[i].scrollIntoView({ block: fits ? 'nearest' : 'start', behavior: 'instant' });
 	}
 
-	// from: the small document the cat holds; it grows into the full one. Missing with reduced motion.
-	function open(i, from) {
+	function open(i) {
 		var y0 = window.scrollY;
 		show(i);
 		var win = wins[i];
 		history.replaceState(null, '', '#' + win.id);
 		win.querySelector('.flow-win-title').focus({ preventScroll: true });
-		if (!from) { moving = false; return; }
+		if (reduce) { return; }
 
-		var b = win.getBoundingClientRect(), d = desk.getBoundingClientRect(), y1 = window.scrollY;
-		var ms = 480, timing = { duration: ms, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
-		var box = document.createElement('div');
-		box.className = 'flow-zoom flow-zoom-doc';
-		desk.appendChild(box);
-		function rect(r, scrolled) { return { left: r.left - d.left + 'px', top: r.top - d.top + scrolled + 'px', width: r.width + 'px', height: r.height + 'px' }; }
-		var grow = box.animate([rect(from, y0 - y1), rect(b, 0)], timing);
-		var hide = win.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
-		grow.onfinish = function () { hide.cancel(); box.remove(); moving = false; };
+		moving = true;
+		win.classList.add('is-opening');
+		var y1 = window.scrollY;
+		var a = folders[i].querySelector('.flow-icon').getBoundingClientRect(), b = win.getBoundingClientRect();
+		var slot = win.querySelector('.flow-win-slot'), cat = win.querySelector('.flow-win-cat');
+		var out = 'cubic-bezier(0.22, 1, 0.36, 1)', fall = 'cubic-bezier(0.5, 0, 0.9, 0.6)';
+		var plays = [];
+		function play(node, frames, delay, ms, easing) {
+			var p = node.animate(frames, { delay: delay, duration: ms, easing: easing || 'linear', fill: 'both' });
+			plays.push(p);
+			return p;
+		}
+		// 1. the document, still folded up, slides out of the folder
+		play(win, [
+			{ opacity: 0, transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ')' },
+			{ opacity: 1, offset: 0.3 },
+			{ opacity: 1, transform: 'none' }
+		], 0, 280, out);
+		// 2. the cat climbs up behind it and leans in
+		var climb = play(cat, [{ height: 0 }, { height: cat.offsetHeight + 'px' }], 120, 480, 'cubic-bezier(0.3, 0, 0.2, 1)');
+		play(cat, [{ transform: 'none' }, { transform: 'rotate(-4deg)', offset: 0.45 }, { transform: 'none' }], 480, 800, 'ease-in-out');
+		// 3. one paw presses on the document, lifts at 760ms and goes back to the edge
+		play(win.querySelector('.flow-win-paw'), [
+			{ opacity: 0, transform: 'translate(2px, 0) scale(0.66)' },
+			{ opacity: 1, offset: 0.06, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+			{ opacity: 1, transform: 'translate(0, 16px) scale(1) rotate(-4deg)', offset: 0.24 },
+			{ opacity: 1, transform: 'translate(0, 16px) scale(1) rotate(-4deg)', offset: 0.3, easing: 'cubic-bezier(0.2, 0, 0.2, 1)' },
+			{ opacity: 1, transform: 'translate(-6px, -18px) scale(1) rotate(10deg)', offset: 0.5 },
+			{ opacity: 1, transform: 'translate(-6px, -18px) scale(1) rotate(10deg)', offset: 0.66, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+			{ opacity: 1, transform: 'translate(-6px, 0) scale(0.7)', offset: 0.94 },
+			{ opacity: 0, transform: 'translate(-6px, 0) scale(0.7)' }
+		], 520, 800);
+		// 4. nothing holds the paper any more: it falls out, then its lines, the lowest first
+		var full = slot.offsetHeight, top = slot.getBoundingClientRect().top;
+		var lines = Array.prototype.filter.call(win.querySelectorAll('.flow-win-q, .flow-posts li, .tag-pager, .flow-win-foot'), function (n) { return n.offsetHeight; });
+		var drops = lines.reverse().map(function (n) { return n.getBoundingClientRect().bottom - top + 12; });
+		play(slot, [
+			{ height: 0, easing: fall },
+			{ height: full + 'px', offset: 0.6, easing: 'cubic-bezier(0.1, 0.4, 0.5, 1)' },
+			{ height: full - 6 + 'px', offset: 0.78, easing: fall },
+			{ height: full + 'px' }
+		], 770, 340);
+		var last;
+		lines.forEach(function (n, k) {
+			var tilt = k % 2 ? 2 : -2;
+			last = play(n, [
+				{ visibility: 'hidden', transform: 'translateY(' + -drops[k] + 'px) rotate(' + tilt + 'deg)', easing: fall },
+				{ visibility: 'visible', transform: 'rotate(' + tilt / 2 + 'deg)', offset: 0.6, easing: 'cubic-bezier(0.1, 0.4, 0.5, 1)' },
+				{ visibility: 'visible', transform: 'translateY(-5px)', offset: 0.78, easing: fall },
+				{ visibility: 'visible', transform: 'none' }
+			], 900 + k * 45, 360);
+		});
+		last.onfinish = function () {
+			plays.forEach(function (p) { p.cancel(); });
+			win.classList.remove('is-opening');
+			moving = false;
+		};
 
-		// Both texts grow at the same rate while one fades into the other.
-		var text = document.createElement('div');
-		text.className = 'flow-zoom-text';
-		text.setAttribute('aria-hidden', 'true');
-		var copy = win.cloneNode(true);
-		copy.removeAttribute('id');
-		copy.inert = true;
-		copy.style.left = copy.style.top = 0;
-		copy.style.width = b.width + 'px';
-		text.appendChild(copy);
-		box.appendChild(text);
-		box.appendChild(from.doc);
-		copy.animate([{ transform: 'scale(' + from.width / b.width + ')' }, { transform: 'none' }], timing);
-		from.doc.animate([{ transform: 'none' }, { transform: 'scale(' + b.width / from.width + ')' }], timing);
-		text.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 90, duration: 160, fill: 'both' });
-		from.doc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: 'both' });
-
-		// The page scrolls along with the document instead of jumping.
+		// The page scrolls along with the climbing cat instead of jumping.
 		(function follow() {
-			var p = grow.effect.getComputedTiming().progress;
+			var p = climb.effect.getComputedTiming().progress;
+			if (p === null) { return; }
 			window.scrollTo({ top: y0 + (y1 - y0) * p, behavior: 'instant' });
 			if (p < 1) { requestAnimationFrame(follow); }
 		})();
@@ -123,11 +155,7 @@
 	function select(i) {
 		if (moving) { return; }
 		if (i === current) { close(); return; }
-		function next() {
-			moving = true;
-			window.openFlowFolder(folders[i], wins[i], function (from) { open(i, from); });
-		}
-		if (current < 0) { next(); } else { close(next); }
+		if (current < 0) { open(i); } else { close(function () { open(i); }); }
 	}
 
 	wins.forEach(function (win) {
@@ -151,6 +179,9 @@
 		cat.setAttribute('aria-label', '문서를 폴더에 다시 넣기');
 		cat.addEventListener('click', function () { if (!moving) { close(); } });
 		win.appendChild(cat);
+		var paw = document.createElement('span');
+		paw.className = 'flow-win-paw';
+		win.appendChild(paw);
 	});
 	desk.addEventListener('click', function (e) {
 		var link = e.target.closest('a[href^="#stage-"]');

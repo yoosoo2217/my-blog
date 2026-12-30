@@ -1627,14 +1627,6 @@ ul.win95-postbar > li {
 	&.flow-next { margin-left: auto !important; font-weight: 700; color: $ink; }
 }
 
-.flow-zoom {
-	position: fixed;
-	z-index: 50;
-	box-sizing: border-box;
-	border: 2px solid $ink;
-	pointer-events: none;
-}
-
 // Current stage under a post's title
 .content .post_content .flow-here {
 	display: flex;

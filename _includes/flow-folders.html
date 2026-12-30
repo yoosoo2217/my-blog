@@ -1,4 +1,4 @@
-{% comment %} Study flow (home): folders, and one document per stage that a folder's cat brings out (flow-folders.js, study-flow.js). {% endcomment %}
+{% comment %} Study flow (home): folders, and one document per stage that a folder's cat brings out (study-flow.js). {% endcomment %}
 <div class="flow-desk" id="flow-desk">
 <nav class="flow-folders" aria-label="학습 단계">
 {% for stage in site.data.study_flow %}
@@ -9,6 +9,7 @@
 {% assign prev_no = forloop.index | minus: 1 %}{% assign next_no = forloop.index | plus: 1 %}{% assign prev_i = forloop.index | minus: 2 %}
 <section class="flow-win" id="stage-{{ forloop.index }}">
   <h2 class="flow-win-title" tabindex="-1"><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b> <span>{{ stage.name }}</span></h2>
+  <div class="flow-win-slot">
   <div class="flow-win-body">
     <p class="flow-win-q">{{ stage.q }}</p>
     <ol class="flow-posts">
@@ -18,8 +19,8 @@
     </ol>
   </div>
   <div class="flow-win-foot">{% unless forloop.first %}<a href="#stage-{{ prev_no }}">← {{ site.data.study_flow[prev_i].name }}</a>{% endunless %}{% unless forloop.last %}<a class="flow-next" href="#stage-{{ next_no }}">다음 폴더: {{ site.data.study_flow[forloop.index].name }} →</a>{% endunless %}</div>
+  </div>
 </section>
 {% endfor %}
 </div>
-<script src="{{ site.baseurl }}/assets/js/flow-folders.js"></script>
 <script src="{{ site.baseurl }}/assets/js/study-flow.js"></script>
