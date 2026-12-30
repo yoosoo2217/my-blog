@@ -852,3 +852,35 @@ body {
 	}
 }
 
+// Cat peeking over the boot window and over the Study Quiz heading line
+.win95-boot-text,
+.content .post_content .home-section.has-cat {
+	position: relative;
+}
+.win95-boot-cat {
+	position: absolute;
+	right: 24px;
+	bottom: calc(100% + 2px);
+	width: 210px;
+	height: auto;
+}
+// shortcut: sits in the empty end of the last folder row, move it once Study Flow has 16+ folders
+.content .post_content .home-cat {
+	display: none;
+}
+@media (min-width: 1360px) {
+	.content .post_content .home-cat {
+		display: block;
+		position: absolute;
+		right: 90px;
+		bottom: 0;
+		width: 165px;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		box-shadow: none;
+		background: none;
+		pointer-events: none;
+	}
+}
