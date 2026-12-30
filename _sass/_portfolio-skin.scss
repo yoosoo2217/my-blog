@@ -913,8 +913,47 @@ nav.flow-folders {
 	visibility: hidden;
 }
 
-// The document grows into the window (.flow-zoom-doc is the sheet in between) and the cat keeps holding it.
+// Study Flow: the document grows (.flow-zoom-doc is the sheet in between) and stays, held by the cat (assets/js/study-flow.js).
 // Same pose as the end of the animation in flow-folders.js, so the cat does not jump.
+.flow-desk {
+	position: relative;
+
+	&.is-closing { transition: min-height 0.3s ease-out; } // the page gives the document's space back
+	.flow-zoom { position: absolute; }
+}
+.flow-desk .flow-held {
+	position: absolute;
+	z-index: 40;
+	width: 360px;
+	max-width: 100%;
+	margin: 0;
+	scroll-margin: 150px 0 64px;
+	transform-origin: 0 0;
+}
+// The small document's look at 360 / 260 of its size
+.content .post_content .flow-held {
+	.flow-win-title {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		box-sizing: border-box;
+		height: 146px;
+		padding: 16px 14px 0 !important;
+		border-bottom: 3px solid $pf-ink !important;
+		background: none !important;
+		color: $pf-ink !important;
+		font: 600 19px/1.3 $pf-font-display !important;
+	}
+	.flow-win-title b { font: 800 44px/1 $pf-font-display; letter-spacing: -0.02em; }
+	.flow-win-body { padding: 14px 22px 12px; }
+	.flow-win-q { margin: 0 0 6px !important; font-size: 17px !important; }
+	.flow-posts { columns: 1; }
+	.flow-posts li { padding: 4px 0 !important; border-top: 1px solid $pf-line; font-size: 15px !important; }
+	.flow-posts li span { display: none; }
+	.flow-win-foot { padding: 10px 22px; }
+}
 .flow-zoom-doc {
 	background: $pf-paper;
 	box-shadow: 8px 8px 0 $pf-shadow;
@@ -923,6 +962,7 @@ nav.flow-folders {
 		position: absolute;
 		left: calc(50% - 130px) !important;
 		top: -2px !important;
+		transform-origin: 50% 0;
 
 		img { visibility: hidden; } // the sheet has its own cat
 	}
@@ -941,24 +981,13 @@ nav.flow-folders {
 	overflow: hidden;
 
 	.flow-win {
+		max-width: none;
 		margin: -2px;
 		border-color: transparent;
 		box-shadow: none;
 	}
 }
-.flow-desk {
-	position: relative;
-
-	.flow-zoom { position: absolute; }
-}
-.flow-desk.is-ready .flow-folders {
-	margin-bottom: 136px; // room for the cat above the window
-}
-.flow-desk .flow-win[id] {
-	position: relative;
-	scroll-margin-top: 150px;
-}
-.flow-desk.is-ready .flow-win[id]::before,
+.flow-held .flow-win-cat,
 .flow-zoom-doc::before {
 	content: "";
 	position: absolute;
@@ -967,30 +996,31 @@ nav.flow-folders {
 	z-index: 1;
 	width: 183px;
 	height: 127px;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
 	background: url("../img/cat-paws.webp") 50% 0 / 183px 127px no-repeat;
 	transform-origin: 50% 100%;
-	pointer-events: none;
 }
-.flow-desk.is-ready .flow-win[id]::before {
+// Without the theme's button look, also on hover
+.content .post_content .flow-held .flow-win-cat:nth-child(n) {
+	border: 0 !important;
+	box-shadow: none !important;
+	background: url("../img/cat-paws.webp") 50% 0 / 183px 127px no-repeat !important;
+}
+.flow-held .flow-win-cat {
+	cursor: pointer;
 	animation: flow-cat-breathe 3.6s 1s ease-in-out infinite;
-	transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes flow-cat-breathe {
 	50% { transform: scale(1.012, 1.03); }
 }
-// It ducks behind the window to fetch the next document
-.flow-desk.is-ready:has(.is-opening) .flow-win[id]::before {
+// It ducks behind the document on the way back to the folder
+.flow-held.is-closing .flow-win-cat {
 	height: 0;
-	transition: height 0.22s cubic-bezier(0.4, 0, 0.8, 0.6);
+	transition: height 0.2s cubic-bezier(0.4, 0, 0.8, 0.6);
 }
-// Narrow screens: to the right, clear of the window's title
-@media (max-width: 640px) {
-	.flow-desk.is-ready .flow-win[id]::before,
-	.flow-zoom-doc::before { left: calc(100% - 187px); }
-	.flow-doc .flow-doc-box { left: 90px; }
-	.flow-doc .flow-doc-paw { left: 82px; }
-}
-
 // The document a clicked folder hands over: card, two pages, the cat and its reaching paw
 .flow-doc {
 	position: fixed;
@@ -1108,7 +1138,7 @@ nav.flow-folders {
 	.flow-folders .flow-icon i::before {
 		transition: none !important;
 	}
-	.flow-desk.is-ready .flow-win[id]::before {
+	.flow-held .flow-win-cat {
 		animation: none;
 	}
 }

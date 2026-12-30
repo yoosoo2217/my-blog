@@ -19,7 +19,7 @@ show_profile: true
 {% for stage in site.data.study_flow %}
 {% assign prev_no = forloop.index | minus: 1 %}{% assign next_no = forloop.index | plus: 1 %}{% assign prev_i = forloop.index | minus: 2 %}
 <section class="flow-win" id="stage-{{ forloop.index }}">
-  <h2 class="flow-win-title" tabindex="-1">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} {{ stage.name }}</h2>
+  <h2 class="flow-win-title" tabindex="-1"><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b> <span>{{ stage.name }}</span></h2>
   <div class="flow-win-body">
     <p class="flow-win-q">{{ stage.q }}</p>
     <ol class="flow-posts">
