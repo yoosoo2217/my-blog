@@ -1,51 +1,92 @@
-// Study folders: on click the cat pushes the front of the folder open, then the folder opens.
-// Hover, focus and "one cat at a time" are plain CSS (_portfolio-skin.scss).
+// Study folders: on click a document comes out of the folder, the cat climbs up behind it,
+// reaches over and swats it open. Styles: .flow-doc in _portfolio-skin.scss.
+// Hover, focus and "one cat at a time" are plain CSS.
 (function () {
-	var HEIGHT = 42, DEPTH = 160, ANGLE = 62, STEPS = 14, MS = 380; // HEIGHT: .flow-icon b, in px
+	var script = document.currentScript;
+	var img = script.src.replace(/js\/flow-folders\.js.*$/, 'img/');
+	var CARD = { w: 190, h: 108, open: 234, cat: 150 }; // px, same as .flow-doc; cat: room for the ears
+	var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 	var busy = false;
 
-	// The cat's paws follow the top edge of the front, so both are computed from the same angle.
-	var front = [], cat = [];
-	for (var k = 0; k <= STEPS; k++) {
-		var t = k / STEPS;
-		var a = ANGLE * (t * t * (3 - 2 * t));
-		var r = a * Math.PI / 180;
-		var edge = HEIGHT * Math.cos(r) * DEPTH / (DEPTH - HEIGHT * Math.sin(r));
-		front.push({ transform: 'perspective(' + DEPTH + 'px) rotateX(' + -a + 'deg)' });
-		cat.push({ transform: 'translateY(' + (HEIGHT - edge) + 'px)' });
+	function el(name, parent, tag) {
+		var n = document.createElement(tag || 'span');
+		n.className = name;
+		parent.appendChild(n);
+		return n;
 	}
 
-	// Plays the push, then calls done().
+	// Plays the document, then calls done(rect of the open document).
+	// done() may return false when the page is being left: the document then stays on screen.
 	window.openFlowFolder = function (folder, done) {
-		var box = folder.querySelector('.flow-icon i');
-		var lid = folder.querySelector('.flow-icon b');
-		if (!box.getAnimations || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+		var icon = folder.querySelector('.flow-icon');
+		if (!icon.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
 		if (busy) { return; }
 		busy = true;
 		folder.classList.add('is-opening');
-		// On touch and keyboard the cat may still be climbing out: wait for it.
-		var climbing = box.getAnimations({ subtree: true }).map(function (x) { return x.finished; });
-		Promise.all(climbing).catch(function () {}).then(function () {
-			box.style.overflow = 'visible';
-			var moves = [
-				lid.animate(front, { duration: MS, fill: 'forwards' }),
-				box.animate(cat, { duration: MS, fill: 'forwards', pseudoElement: '::before' })
-			];
-			function reset() {
-				moves.forEach(function (m) { m.cancel(); });
-				box.style.overflow = '';
-				folder.classList.remove('is-opening');
-				busy = false;
-			}
-			moves[0].onfinish = function () {
-				moves[0].onfinish = null;
-				window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
-				if (done() === false) { return; } // leaving the page: keep the folder open
-				moves.forEach(function (m) { m.reverse(); });
-				moves[0].onfinish = reset;
-			};
-		});
+
+		var from = icon.getBoundingClientRect();
+		var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+		var left = Math.max(12, Math.min(from.left + from.width / 2 - CARD.w / 2, vw - CARD.w - 12));
+		var top = Math.max(CARD.cat, Math.min(from.top - 10, vh - CARD.open - 48));
+
+		var doc = document.createElement('div');
+		doc.className = 'flow-doc';
+		doc.setAttribute('aria-hidden', 'true');
+		doc.style.left = left + 'px';
+		doc.style.top = top + 'px';
+		var card = el('flow-doc-card', doc);
+		el('flow-doc-no', card, 'b').textContent = folder.querySelector('.flow-icon b').textContent;
+		el('flow-doc-name', card).textContent = folder.querySelector('.flow-folder-name').textContent;
+		var page1 = el('flow-doc-page', doc);
+		var page2 = el('flow-doc-page', page1);
+		var box = el('flow-doc-box', doc);
+		var cat = el('flow-doc-cat', box, 'img');
+		var paw = el('flow-doc-paw', doc, 'img');
+		cat.src = img + 'cat-paws.webp';
+		paw.src = img + 'cat-paw.webp';
+		cat.alt = paw.alt = '';
+		document.body.appendChild(doc);
+
+		function play(node, frames, delay, ms, easing) {
+			return node.animate(frames, { delay: delay, duration: ms, easing: easing || EASE, fill: 'both' });
+		}
+		// 1. the document slides out of the folder
+		play(doc, [
+			{ opacity: 0, transform: 'translate(' + (from.left - left) + 'px,' + (from.top - top) + 'px) scale(' + from.width / CARD.w + ')' },
+			{ opacity: 1, offset: 0.3 },
+			{ opacity: 1, transform: 'none' }
+		], 0, 260);
+		// 2. the cat climbs up behind it, puts its paws over the edge and leans in
+		play(cat, [{ transform: 'translateY(104%)' }, { transform: 'none' }], 120, 420);
+		play(box, [{ clipPath: 'inset(0 -40px 8px)' }, { clipPath: 'inset(0 -40px 0)' }], 330, 80, 'linear');
+		play(box, [{ transform: 'none' }, { transform: 'scale(1.22) rotate(-3deg)' }], 440, 320, 'cubic-bezier(0.45, 0, 0.3, 1)');
+		// 3. one paw reaches out and swats down
+		play(paw, [
+			{ opacity: 0, transform: 'translate(6px, 4px) scale(0.55)' },
+			{ opacity: 1, offset: 0.12 },
+			{ opacity: 1, transform: 'translate(-6px, -16px) scale(1) rotate(8deg)', offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+			{ opacity: 1, transform: 'translate(-2px, 16px) scale(1.12) rotate(-6deg)' }
+		], 500, 330, 'linear');
+		// 4. the document unfolds
+		play(page1, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 790, 230, 'cubic-bezier(0.3, 0, 0.3, 1)');
+		var last = play(page2, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 930, 240);
+
+		function reset() {
+			doc.remove();
+			folder.classList.remove('is-opening');
+			busy = false;
+		}
+		last.onfinish = function () {
+			// Back button: the page may be restored exactly as it was left.
+			window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
+			if (done({ left: left, top: top, width: CARD.w, height: CARD.open }) !== false) { reset(); }
+		};
 	};
+
+	// Have the pictures ready before the first click.
+	window.addEventListener('load', function () {
+		['cat-paws.webp', 'cat-paw.webp'].forEach(function (n) { new Image().src = img + n; });
+	});
 
 	// Home page: the folders are links to the Study Flow page, which handles its own.
 	document.addEventListener('click', function (e) {

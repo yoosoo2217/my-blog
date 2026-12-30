@@ -899,8 +899,7 @@ nav.flow-folders {
 // The delay lets the previous cat hide first, so only one is out at a time.
 .flow-folders .flow-folder:hover .flow-icon i::before,
 .flow-folders .flow-folder:focus-visible .flow-icon i::before,
-.flow-folders .flow-folder[aria-current] .flow-icon i::before,
-.flow-folders .flow-folder.is-opening .flow-icon i::before {
+.flow-folders .flow-folder[aria-current] .flow-icon i::before {
 	transform: none;
 	transition: transform 0.45s 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -910,9 +909,95 @@ nav.flow-folders {
 	transform: translateY(104%) rotate(-6deg);
 	transition: transform 0.16s cubic-bezier(0.3, 0, 0.6, 1);
 }
-// Pushed open on click (assets/js/flow-folders.js)
-.flow-folders .flow-icon b {
-	transform-origin: 50% 100%;
+// While its document is out (assets/js/flow-folders.js) the folder's own cat is hidden: it is behind the document.
+.flow-folders .flow-folder.is-opening .flow-icon i::before {
+	visibility: hidden;
+}
+
+// It grows into the window as a sheet of paper, not an outline
+.flow-zoom-doc {
+	background: $pf-paper;
+}
+
+// The document a clicked folder hands over: card, two folded pages, the cat and its reaching paw
+.flow-doc {
+	position: fixed;
+	z-index: 60;
+	width: 190px;
+	height: 108px;
+	transform-origin: 0 0;
+	pointer-events: none;
+
+	img {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+}
+.flow-doc-card,
+.flow-doc-page {
+	position: absolute;
+	left: 0;
+	box-sizing: border-box;
+	width: 190px;
+	border: 3px solid $pf-ink;
+	background: $pf-paper;
+}
+.flow-doc-card {
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 108px;
+	padding-top: 12px;
+	color: $pf-ink;
+}
+.flow-doc-no {
+	font: 800 32px/1 $pf-font-display;
+	letter-spacing: -0.02em;
+}
+.flow-doc-name {
+	font: 600 14px/1.3 $pf-font-display;
+	word-break: keep-all;
+}
+.flow-doc-page {
+	top: 105px;
+	height: 66px;
+	// ruled lines
+	background: linear-gradient($pf-line, $pf-line) 20px 16px / 120px 3px no-repeat, linear-gradient($pf-line, $pf-line) 20px 30px / 140px 3px no-repeat, linear-gradient($pf-line, $pf-line) 20px 44px / 90px 3px no-repeat, $pf-paper;
+	transform-origin: 50% 0;
+
+	.flow-doc-page {
+		left: -3px;
+		top: 60px;
+	}
+}
+// Ends 5px below the card's top edge, where the paws end; hides the rest of the cat while it climbs
+.flow-doc-box {
+	position: absolute;
+	left: 20px;
+	bottom: calc(100% - 7px);
+	z-index: 2;
+	width: 150px;
+	height: 104px;
+	transform-origin: 50% 95%;
+}
+.flow-doc .flow-doc-cat {
+	display: block;
+	width: 150px;
+	height: 104px;
+}
+.flow-doc .flow-doc-paw {
+	position: absolute;
+	left: 12px;
+	top: -24px;
+	z-index: 3;
+	width: 66px;
+	height: auto;
 }
 @media (prefers-reduced-motion: reduce) {
 	.flow-folders .flow-icon i::before {

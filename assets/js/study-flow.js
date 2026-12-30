@@ -18,19 +18,20 @@
 	}
 
 	// The Windows 95 zoom: an outline grows from the folder to the window.
-	function open(i) {
+	// from: where the outline starts, when it is not the folder itself.
+	function open(i, from) {
 		show(i);
 		var win = wins[i];
 		win.scrollIntoView({ block: win.offsetHeight > window.innerHeight * 0.8 ? 'start' : 'nearest', behavior: 'instant' });
 		win.querySelector('.flow-win-title').focus({ preventScroll: true });
 		if (reduce || !win.animate) { return; }
-		var a = folders[i].querySelector('.flow-icon').getBoundingClientRect();
+		var a = from || folders[i].querySelector('.flow-icon').getBoundingClientRect();
 		var b = win.getBoundingClientRect();
 		var box = document.createElement('div');
-		box.className = 'flow-zoom';
+		box.className = from ? 'flow-zoom flow-zoom-doc' : 'flow-zoom';
 		document.body.appendChild(box);
 		function rect(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
-		box.animate([rect(a), rect(b)], { duration: 260, easing: 'steps(9, end)' }).onfinish = function () { box.remove(); };
+		box.animate([rect(a), rect(b)], { duration: 260, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
 		win.animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: 260 });
 	}
 
@@ -39,9 +40,9 @@
 		var i = link ? indexOf(link.getAttribute('href')) : -1;
 		if (i < 0) { return; }
 		e.preventDefault();
-		function go() {
+		function go(from) {
 			history.replaceState(null, '', link.getAttribute('href'));
-			open(i);
+			open(i, from);
 		}
 		if (link.classList.contains('flow-folder')) { window.openFlowFolder(link, go); } else { go(); }
 	});
