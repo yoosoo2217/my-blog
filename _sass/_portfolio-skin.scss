@@ -864,7 +864,7 @@ body {
 	height: auto;
 }
 
-// Study folders (home and Study Flow): a cat hides in each one and holds on to the front when out.
+// Study folders (home): a cat hides in each one and holds on to the front when out.
 // The sheet (i) becomes a clear box that ends at the front's edge and cuts off the rest of the cat.
 nav.flow-folders {
 	row-gap: 44px; // room for the ears
@@ -908,17 +908,17 @@ nav.flow-folders {
 	transform: translateY(104%) rotate(-6deg);
 	transition: transform 0.16s cubic-bezier(0.3, 0, 0.6, 1);
 }
-// While its document is out (assets/js/flow-folders.js) the folder's own cat is hidden: it is behind the document.
-.flow-folders .flow-folder.is-opening .flow-icon i::before {
+// While its document is out the folder's own cat is hidden: it is the one holding the document.
+.flow-folders .flow-folder.is-opening .flow-icon i::before,
+.flow-folders .flow-folder[aria-current] .flow-icon i::before {
 	visibility: hidden;
 }
 
-// Study Flow: the document grows (.flow-zoom-doc is the sheet in between) and stays, held by the cat (assets/js/study-flow.js).
+// The document grows (.flow-zoom-doc is the sheet in between) and stays, held by the cat (assets/js/study-flow.js).
 // Same pose as the end of the animation in flow-folders.js, so the cat does not jump.
 .flow-desk {
 	position: relative;
 
-	&.is-closing { transition: min-height 0.3s ease-out; } // the page gives the document's space back
 	.flow-zoom { position: absolute; }
 }
 .flow-desk .flow-held {
@@ -928,6 +928,7 @@ nav.flow-folders {
 	max-width: 100%;
 	margin: 0;
 	scroll-margin: 150px 0 64px;
+	word-break: keep-all;
 	transform-origin: 0 0;
 }
 // The small document's look at 360 / 260 of its size
@@ -1140,35 +1141,5 @@ nav.flow-folders {
 	}
 	.flow-held .flow-win-cat {
 		animation: none;
-	}
-}
-
-// Study Flow page: a cat holds on to the line under the title
-.content .post_content .page-hero.has-cat {
-	position: relative;
-	box-sizing: border-box;
-	padding-right: 150px;
-}
-.content .post_content .page-hero-cat {
-	position: absolute;
-	right: 16px;
-	bottom: -6px; // paws hang over the line
-	width: 124px;
-	height: auto;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	box-shadow: none;
-	background: none;
-	pointer-events: none;
-}
-@media (max-width: 640px) {
-	.content .post_content .page-hero.has-cat {
-		padding-right: 92px;
-	}
-	.content .post_content .page-hero-cat {
-		right: 0;
-		width: 84px;
-		bottom: -5px;
 	}
 }

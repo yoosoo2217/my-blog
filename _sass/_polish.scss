@@ -1540,7 +1540,8 @@ ul.win95-postbar > li {
 	scroll-margin: 20px 0 64px;
 }
 
-.flow-desk.is-ready .flow-win:not(.is-open) { display: none; }
+.flow-desk.is-ready .flow-win:not(.is-open),
+.flow-desk:not(.is-ready) .flow-win:not(:target) { display: none; } // without the script a folder link still shows its list
 
 .content .post_content .flow-win-title {
 	margin: 0 !important;

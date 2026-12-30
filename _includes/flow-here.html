@@ -3,7 +3,7 @@
 {% assign stage_no = forloop.index %}
 {% for slug in stage.posts %}{% if slug == page.slug %}{% assign post_no = forloop.index %}{% endif %}{% endfor %}
 <aside class="flow-here" aria-label="현재 학습 단계">
-	<a class="flow-folder" href="{{ site.baseurl }}/study-flow/#stage-{{ stage_no }}" aria-label="학습 흐름 {{ stage_no }}단계 {{ stage.name }} 폴더 열기"><span class="flow-icon"><i></i><b>{% if stage_no < 10 %}0{% endif %}{{ stage_no }}</b></span></a>
+	<a class="flow-folder" href="{{ site.baseurl }}/#stage-{{ stage_no }}" aria-label="학습 흐름 {{ stage_no }}단계 {{ stage.name }} 폴더 열기"><span class="flow-icon"><i></i><b>{% if stage_no < 10 %}0{% endif %}{{ stage_no }}</b></span></a>
 	<div class="flow-here-text">
 		<span class="flow-here-stage"><b>{{ stage.name }}</b><span>{{ stage.posts | size }}편 중 {{ post_no }}번째</span></span>
 		<span class="flow-here-bar" aria-hidden="true"><i style="width:{{ post_no | times: 100 | divided_by: stage.posts.size }}%"></i></span>

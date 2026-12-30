@@ -1,6 +1,5 @@
-// Study flow desktop: a clicked folder's cat brings its document (flow-folders.js), which grows and stays open.
+// Study flow (home): a clicked folder's cat brings its document (flow-folders.js), which grows and stays open.
 // The cat, the same folder or Esc sends it back; another folder sends it back first.
-// Without this script every document is simply listed.
 (function () {
 	var desk = document.getElementById('flow-desk');
 	if (!desk) { return; }
@@ -14,7 +13,7 @@
 		return wins.findIndex(function (w) { return '#' + w.id === hash; });
 	}
 
-	// Puts the document over its folder, inside the desk, with room for the cat above it.
+	// Puts the document over its folder, with room for the cat above it. It covers what is below instead of moving it.
 	function place() {
 		if (current < 0) { return; }
 		var win = wins[current];
@@ -23,12 +22,10 @@
 		var top = Math.max(116, f.top - d.top - 10);
 		win.style.left = Math.max(0, Math.min(left, d.width - win.offsetWidth)) + 'px';
 		win.style.top = top + 'px';
-		desk.style.minHeight = top + win.offsetHeight + 32 + 'px';
 	}
 
 	function show(i) {
 		current = i;
-		desk.classList.remove('is-closing');
 		wins[i].classList.add('is-open');
 		folders[i].setAttribute('aria-current', 'true');
 		place();
@@ -92,9 +89,7 @@
 			moving = false;
 			history.replaceState(null, '', location.pathname + location.search);
 			if (focused) { folder.focus({ preventScroll: true }); }
-			if (done) { done(); return; } // the next document needs the space
-			desk.classList.add('is-closing');
-			desk.style.minHeight = '0px';
+			if (done) { done(); }
 		}
 		if (reduce) { end(); return; }
 		win.classList.add('is-closing');
@@ -111,7 +106,7 @@
 		if (i === current) { close(); return; }
 		function next() {
 			moving = true;
-			window.openFlowFolder(folders[i], function (from) { open(i, from); });
+			window.openFlowFolder(folders[i], wins[i], function (from) { open(i, from); });
 		}
 		if (current < 0) { next(); } else { close(next); }
 	}

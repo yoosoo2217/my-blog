@@ -6,7 +6,6 @@
 	var img = script.src.replace(/js\/flow-folders\.js.*$/, 'img/');
 	var CARD = { w: 260, open: 334, cat: 150 }; // px, same as .flow-doc; cat: room for the ears
 	var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-	var busy = false;
 
 	function el(name, parent, tag) {
 		var n = document.createElement(tag || 'span');
@@ -20,13 +19,11 @@
 		el('flow-doc-row', this).textContent = title;
 	}
 
-	// Plays the document, then calls done(rect of the open document, with the element itself as .doc).
-	// done() may return false when the page is being left: the document then stays on screen.
-	window.openFlowFolder = function (folder, done) {
+	// Plays the small document with the first titles of win (the full one), then calls
+	// done(its rect, with the element itself as .doc); done() takes the element over.
+	window.openFlowFolder = function (folder, win, done) {
 		var icon = folder.querySelector('.flow-icon');
 		if (!icon.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
-		if (busy) { return; }
-		busy = true;
 		folder.classList.add('is-opening');
 
 		var from = icon.getBoundingClientRect();
@@ -43,13 +40,13 @@
 		el('flow-doc-no', card, 'b').textContent = folder.querySelector('.flow-icon b').textContent;
 		el('flow-doc-name', card).textContent = folder.querySelector('.flow-folder-name').textContent;
 		var page1 = el('flow-doc-page', el('flow-doc-slot', doc));
-		el('flow-doc-q', page1, 'b').textContent = folder.dataset.q;
-		var titles = folder.dataset.posts.split('||');
+		el('flow-doc-q', page1, 'b').textContent = win.querySelector('.flow-win-q').textContent;
+		var titles = Array.prototype.map.call(win.querySelectorAll('.flow-posts a'), function (a) { return a.textContent; });
 		titles.slice(0, 3).forEach(addRow, page1);
 		var page2 = el('flow-doc-page', page1);
-		titles.slice(3).forEach(addRow, page2);
-		if (folder.dataset.total > titles.length) {
-			el('flow-doc-more', page2).textContent = '외 ' + (folder.dataset.total - titles.length) + '편';
+		titles.slice(3, 6).forEach(addRow, page2);
+		if (titles.length > 6) {
+			el('flow-doc-more', page2).textContent = '외 ' + (titles.length - 6) + '편';
 		}
 		var box = el('flow-doc-box', doc);
 		var cat = el('flow-doc-cat', box, 'img');
@@ -104,33 +101,15 @@
 			last = drop(row, y + 24, n % 2 ? 3 : -3, 940 + n * 45, 360);
 		});
 
-		function reset() {
-			if (doc.parentNode === document.body) { doc.remove(); } // else done() took it over
-			folder.classList.remove('is-opening');
-			busy = false;
-		}
 		last.effect.updateTiming({ endDelay: 260 }); // a moment to read it
 		last.onfinish = function () {
-			// Back button: the page may be restored exactly as it was left.
-			window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
-			if (done({ left: left, top: top, width: CARD.w, height: CARD.open, doc: doc }) !== false) { reset(); }
+			done({ left: left, top: top, width: CARD.w, height: CARD.open, doc: doc });
+			folder.classList.remove('is-opening');
 		};
 	};
 
 	// Have the pictures ready before the first click.
 	window.addEventListener('load', function () {
 		['cat-paws.webp', 'cat-paw.webp'].forEach(function (n) { new Image().src = img + n; });
-	});
-
-	// Home page: the folders are links to the Study Flow page, which handles its own.
-	document.addEventListener('click', function (e) {
-		var folder = e.target.closest('.flow-folders .flow-folder');
-		if (!folder || folder.closest('#flow-desk')) { return; }
-		if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { return; }
-		e.preventDefault();
-		window.openFlowFolder(folder, function () {
-			window.location.href = folder.href;
-			return false;
-		});
 	});
 })();
