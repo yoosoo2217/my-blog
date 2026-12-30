@@ -909,3 +909,33 @@ nav.flow-folders {
 		transition: none !important;
 	}
 }
+
+// Study Flow page: a cat holds on to the line under the title
+.content .post_content .page-hero.has-cat {
+	position: relative;
+	box-sizing: border-box;
+	padding-right: 150px;
+}
+.content .post_content .page-hero-cat {
+	position: absolute;
+	right: 16px;
+	bottom: -6px; // paws hang over the line
+	width: 124px;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	pointer-events: none;
+}
+@media (max-width: 640px) {
+	.content .post_content .page-hero.has-cat {
+		padding-right: 92px;
+	}
+	.content .post_content .page-hero-cat {
+		right: 0;
+		width: 84px;
+		bottom: -5px;
+	}
+}

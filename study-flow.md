@@ -7,7 +7,8 @@ show_profile: true
 
 {% assign flow_slugs = "" | split: "" %}
 {% for stage in site.data.study_flow %}{% assign flow_slugs = flow_slugs | concat: stage.posts %}{% endfor %}
-<header class="page-hero">
+<header class="page-hero has-cat">
+  <img class="page-hero-cat" src="{{ site.baseurl }}/assets/img/cat-paws.webp" width="600" height="416" alt="">
   <p class="page-hero-eyebrow">Study Flow</p>
   <h1 class="page-hero-title">폴더를 하나씩 열어 보세요</h1>
   <p class="page-hero-lead">글 {{ flow_slugs | size }}편을 이해하기 쉬운 순서로 폴더 {{ site.data.study_flow | size }}개에 나눠 담았어요. 01번부터 차례로 읽으면 하나로 이어집니다.</p>
