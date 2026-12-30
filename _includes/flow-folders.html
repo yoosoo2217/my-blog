@@ -1,7 +1,8 @@
-{% comment %} Study flow folders. base: page the links open ("" = same page). {% endcomment %}
+{% comment %} Study flow folders. base: page the links open ("" = same page). data-q and data-posts fill the document shown on click (flow-folders.js). {% endcomment %}
 <nav class="flow-folders" aria-label="학습 단계">
 {% for stage in site.data.study_flow %}
-  <a class="flow-folder" href="{{ include.base }}#stage-{{ forloop.index }}"><span class="flow-icon"><i></i><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b></span><span class="flow-folder-name">{{ stage.name }}</span><span class="flow-folder-count">{{ stage.posts | size }}편</span></a>
+{% assign titles = "" | split: "" %}{% for slug in stage.posts limit: 6 %}{% assign post = site.posts | where: "slug", slug | first %}{% if post %}{% assign titles = titles | push: post.title %}{% endif %}{% endfor %}
+  <a class="flow-folder" data-q="{{ stage.q | escape }}" data-posts="{{ titles | join: "||" | escape }}" data-total="{{ stage.posts | size }}" href="{{ include.base }}#stage-{{ forloop.index }}"><span class="flow-icon"><i></i><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b></span><span class="flow-folder-name">{{ stage.name }}</span><span class="flow-folder-count">{{ stage.posts | size }}편</span></a>
 {% endfor %}
 </nav>
 <script src="{{ site.baseurl }}/assets/js/flow-folders.js"></script>

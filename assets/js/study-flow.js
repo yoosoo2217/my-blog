@@ -31,8 +31,10 @@
 		box.className = from ? 'flow-zoom flow-zoom-doc' : 'flow-zoom';
 		document.body.appendChild(box);
 		function rect(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
-		box.animate([rect(a), rect(b)], { duration: 260, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
-		win.animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: 260 });
+		var start = rect(a), end = rect(b);
+		if (from) { end.opacity = 0; } // the sheet fades into the window
+		box.animate([start, end], { duration: 260, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
+		win.animate([{ opacity: 0 }, { opacity: 0, offset: from ? 0.3 : 0.99 }, { opacity: 1 }], { duration: 260 });
 	}
 
 	desk.addEventListener('click', function (e) {

@@ -4,7 +4,7 @@
 (function () {
 	var script = document.currentScript;
 	var img = script.src.replace(/js\/flow-folders\.js.*$/, 'img/');
-	var CARD = { w: 190, h: 108, open: 234, cat: 150 }; // px, same as .flow-doc; cat: room for the ears
+	var CARD = { w: 260, open: 334, cat: 150 }; // px, same as .flow-doc; cat: room for the ears
 	var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 	var busy = false;
 
@@ -13,6 +13,11 @@
 		n.className = name;
 		parent.appendChild(n);
 		return n;
+	}
+
+	// One post title; `this` is the page it goes on.
+	function addRow(title) {
+		el('flow-doc-row', this).textContent = title;
 	}
 
 	// Plays the document, then calls done(rect of the open document).
@@ -38,7 +43,14 @@
 		el('flow-doc-no', card, 'b').textContent = folder.querySelector('.flow-icon b').textContent;
 		el('flow-doc-name', card).textContent = folder.querySelector('.flow-folder-name').textContent;
 		var page1 = el('flow-doc-page', doc);
+		el('flow-doc-q', page1, 'b').textContent = folder.dataset.q;
+		var titles = folder.dataset.posts.split('||');
+		titles.slice(0, 3).forEach(addRow, page1);
 		var page2 = el('flow-doc-page', page1);
+		titles.slice(3).forEach(addRow, page2);
+		if (folder.dataset.total > titles.length) {
+			el('flow-doc-more', page2).textContent = '외 ' + (folder.dataset.total - titles.length) + '편';
+		}
 		var box = el('flow-doc-box', doc);
 		var cat = el('flow-doc-cat', box, 'img');
 		var paw = el('flow-doc-paw', doc, 'img');
@@ -76,6 +88,7 @@
 			folder.classList.remove('is-opening');
 			busy = false;
 		}
+		last.effect.updateTiming({ endDelay: 350 }); // a moment to read it
 		last.onfinish = function () {
 			// Back button: the page may be restored exactly as it was left.
 			window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
