@@ -17,6 +17,7 @@ end the inline <script> early.
   {% assign quiz_total = quiz_total | plus: quiz_file[1].size %}
 {% endfor %}
 <header class="quiz-head">
+  <img class="quiz-head-cat" src="{{ site.baseurl }}/assets/img/cat-paws.webp" width="600" height="416" alt="">
   <p class="quiz-eyebrow">Study Quiz · {{ quiz_total }}문제</p>
   <h1 class="quiz-head-title">배운 걸 문제로 확인하기</h1>
   <p class="quiz-head-lead">블로그 글에서 만든 문제를 Java · Spring · Git · SQL 등 주제별로 풀어 보세요. 결과는 이 브라우저에만 저장됩니다.</p>
@@ -36,6 +37,16 @@ end the inline <script> early.
   };
   var STATS_KEY = 'yusu-quiz-stats';
   var TOPIC_ORDER = ['Java', 'Spring', 'Git', 'SQL', 'HTML', 'CSS', 'Markdown'];
+
+  // What the cat has to say.
+  var SAY_RIGHT = ['츄르 하나 적립!', '고양이가 꾹꾹이를 보냅니다.', '골골송이 들려요.', '집사 자격이 충분해요.'];
+  var SAY_WRONG = ['고양이는 못 본 척해 줍니다.', '정답은 고양이가 밀어서 떨어뜨렸나 봐요.', '괜찮아요. 고양이도 가끔 점프에 실패해요.', '고양이가 답을 깔고 앉아 있었네요.'];
+  function sayResult(pct) {
+    if (pct === 100) { return '전부 맞혔어요! 고양이가 집사로 인정했습니다.'; }
+    if (pct >= 80) { return '훌륭해요. 고양이가 배를 보여 줄지 고민 중이에요.'; }
+    if (pct >= 50) { return '절반은 넘었어요. 고양이가 옆자리를 내줬습니다.'; }
+    return '고양이도 처음엔 캣타워에서 떨어져요. 한 번 더 해 볼까요?';
+  }
 
   var root = document.getElementById('quiz');
   var quizHead = document.querySelector('.quiz-head');
@@ -66,6 +77,15 @@ end the inline <script> early.
     if (text !== undefined && text !== null) { node.textContent = text; }
     return node;
   }
+  // Same as el(), but `text` in backticks becomes <code>.
+  function rich(tag, cls, text) {
+    var node = el(tag, cls);
+    String(text).split(/`([^`\n]+)`/).forEach(function (part, i) {
+      if (part) { node.appendChild(i % 2 ? el('code', null, part) : document.createTextNode(part)); }
+    });
+    return node;
+  }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
   function shuffle(list) {
     var a = list.slice();
@@ -112,11 +132,10 @@ end the inline <script> early.
 
     var stats = loadStats();
 
-    root.appendChild(el('p', 'quiz-lead', '풀고 싶은 주제를 고르세요.'));
-
     // topics
     var g1 = el('fieldset', 'quiz-group');
     g1.appendChild(el('legend', null, '주제 선택'));
+    var grid = g1.appendChild(el('div', 'quiz-topics'));
     var boxes = [];
     topics.forEach(function (topic) {
       var label = el('label', 'quiz-topic');
@@ -133,7 +152,7 @@ end the inline <script> early.
           '정답률 ' + Math.round((s.correct / s.done) * 100) + '%'));
       }
       boxes.push(box);
-      g1.appendChild(label);
+      grid.appendChild(label);
     });
     var allBtn = el('button', 'quiz-btn quiz-btn-small', '전체 선택 / 해제');
     allBtn.type = 'button';
@@ -148,8 +167,9 @@ end the inline <script> early.
     // options
     var g2 = el('fieldset', 'quiz-group');
     g2.appendChild(el('legend', null, '옵션'));
-    var row = el('div', 'quiz-option');
-    row.appendChild(el('label', null, '문제 수'));
+    g2.className += ' quiz-options';
+    var row = el('label', 'quiz-option');
+    row.appendChild(el('span', null, '문제 수'));
     var sel = document.createElement('select');
     [5, 10, 20, 30, 0].forEach(function (n) {
       var o = document.createElement('option');
@@ -229,18 +249,28 @@ end the inline <script> early.
     var total = state.items.length;
     var locked = false;
 
+    // The cat sits on the bar at the current progress. A right answer makes it hop, a wrong one makes it duck.
+    var walk = el('div', 'quiz-walk');
+    var cat = el('div', 'quiz-walk-cat');
+    cat.setAttribute('aria-hidden', 'true');
+    walk.appendChild(cat);
+    var track = el('div', 'quiz-progress');
+    var fill = el('div', 'quiz-progress-fill');
+    track.appendChild(fill);
+    walk.appendChild(track);
+    root.appendChild(walk);
+    function walkTo(done) {
+      fill.style.width = (done / total) * 100 + '%';
+      cat.style.left = 'calc((100% - 60px) * ' + done / total + ')';
+    }
+    walkTo(state.index);
+
     var meta = el('div', 'quiz-meta');
     meta.appendChild(el('span', 'quiz-count', 'Q ' + (state.index + 1) + ' / ' + total));
     meta.appendChild(el('span', 'quiz-tag', q.src.topic));
     root.appendChild(meta);
 
-    var track = el('div', 'quiz-progress');
-    var fill = el('div', 'quiz-progress-fill');
-    fill.style.width = Math.round((state.index / total) * 100) + '%';
-    track.appendChild(fill);
-    root.appendChild(track);
-
-    root.appendChild(el('p', 'quiz-q', q.src.q));
+    root.appendChild(rich('p', 'quiz-q', q.src.q));
     if (q.src.code) {
       var pre = el('pre', 'quiz-code');
       pre.textContent = String(q.src.code).replace(/\n+$/, '');
@@ -253,7 +283,7 @@ end the inline <script> early.
       var b = el('button', 'quiz-choice');
       b.type = 'button';
       b.appendChild(el('span', 'quiz-choice-no', String(i + 1)));
-      b.appendChild(el('span', 'quiz-choice-text', String(text)));
+      b.appendChild(rich('span', 'quiz-choice-text', text));
       b.addEventListener('click', function () { choose(i); });
       buttons.push(b);
       list.appendChild(b);
@@ -284,6 +314,9 @@ end the inline <script> early.
       locked = true;
       var ok = (i === q.answer);
       state.results.push({ src: q.src, correct: ok });
+      walkTo(state.index + 1);
+      cat.classList.add(ok ? 'is-hop' : 'is-duck');
+      if (ok) { buttons[i].classList.add('is-stamped'); }
 
       buttons.forEach(function (b, k) {
         b.disabled = true;
@@ -300,11 +333,13 @@ end the inline <script> early.
 
       feedbackBox.hidden = false;
       feedbackBox.className = 'quiz-feedback ' + (ok ? 'is-correct' : 'is-wrong');
-      feedbackBox.appendChild(el('div', 'quiz-feedback-title', ok ? '✔ 정답입니다!' : '✘ 오답입니다'));
+      var title = el('div', 'quiz-feedback-title', ok ? '✔ 정답입니다!' : '✘ 오답입니다');
+      title.appendChild(el('span', 'quiz-say', pick(ok ? SAY_RIGHT : SAY_WRONG)));
+      feedbackBox.appendChild(title);
       if (!ok) {
-        feedbackBox.appendChild(el('div', 'quiz-feedback-answer', '정답: ' + q.choices[q.answer]));
+        feedbackBox.appendChild(rich('div', 'quiz-feedback-answer', '정답: ' + q.choices[q.answer]));
       }
-      if (q.src.explain) { feedbackBox.appendChild(el('div', 'quiz-feedback-text', q.src.explain)); }
+      if (q.src.explain) { feedbackBox.appendChild(rich('div', 'quiz-feedback-text', q.src.explain)); }
       var link = postLink(q.src.post);
       if (link) {
         var src = el('div', 'quiz-feedback-src', '출처: ');
@@ -365,6 +400,7 @@ end the inline <script> early.
     fill.style.width = pct + '%';
     track.appendChild(fill);
     box.appendChild(track);
+    box.appendChild(el('p', 'quiz-score-say', sayResult(pct)));
     root.appendChild(box);
 
     // per topic
@@ -392,16 +428,14 @@ end the inline <script> early.
       var ol = el('ol', 'quiz-wrong');
       wrong.forEach(function (r) {
         var li = el('li');
-        li.appendChild(el('div', 'quiz-wrong-q', r.src.q));
-        li.appendChild(el('div', 'quiz-wrong-a', '정답: ' + r.src.choices[r.src.answer]));
+        li.appendChild(rich('div', 'quiz-wrong-q', r.src.q));
+        li.appendChild(rich('div', 'quiz-wrong-a', '정답: ' + r.src.choices[r.src.answer]));
         var link = postLink(r.src.post, '다시 읽기: ' + (POSTS[r.src.post] ? POSTS[r.src.post].t : ''));
         if (link) { li.appendChild(link); }
         ol.appendChild(li);
       });
       wg.appendChild(ol);
       root.appendChild(wg);
-    } else {
-      root.appendChild(el('p', 'quiz-lead', '전부 맞혔어요! ヽ(・∀・)ﾉ'));
     }
 
     var actions = el('div', 'quiz-actions');
