@@ -18,8 +18,9 @@
 	}
 
 	// The Windows 95 zoom: an outline grows from the folder to the window.
-	// from: where the outline starts, when it is not the folder itself.
+	// from: the open document (flow-folders.js), which then grows into the window instead.
 	function open(i, from) {
+		var y0 = window.scrollY;
 		show(i);
 		var win = wins[i];
 		win.scrollIntoView({ block: win.offsetHeight > window.innerHeight * 0.8 ? 'start' : 'nearest', behavior: 'instant' });
@@ -29,16 +30,35 @@
 		var b = win.getBoundingClientRect();
 		var box = document.createElement('div');
 		box.className = from ? 'flow-zoom flow-zoom-doc' : 'flow-zoom';
-		document.body.appendChild(box);
-		function rect(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
-		var ms = from ? 380 : 260;
-		box.animate([rect(a), rect(b)], { duration: ms, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
+		desk.appendChild(box);
+		var y1 = window.scrollY, d = desk.getBoundingClientRect();
+		function rect(r, scrolled) { return { left: r.left - d.left + 'px', top: r.top - d.top + (scrolled || 0) + 'px', width: r.width + 'px', height: r.height + 'px' }; }
+		var ms = from ? 520 : 260;
+		var grow = box.animate([rect(a, from && y0 - y1), rect(b)], { duration: ms, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' });
+		grow.onfinish = function () { box.remove(); };
 		win.animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: ms });
 		if (!from) { return; }
-		// The sheet is replaced by the window, then the text appears on it.
-		Array.prototype.forEach.call(win.children, function (part) {
-			part.animate([{ opacity: 0 }, { opacity: 1 }], { delay: ms, duration: 220, fill: 'backwards' });
-		});
+
+		// The document's text fades into the window's, so the sheet is never blank.
+		var text = document.createElement('div');
+		text.className = 'flow-zoom-text';
+		text.setAttribute('aria-hidden', 'true');
+		var copy = win.cloneNode(true);
+		copy.removeAttribute('id');
+		copy.inert = true;
+		copy.style.width = b.width + 'px';
+		text.appendChild(copy);
+		box.appendChild(text);
+		box.appendChild(from.doc);
+		text.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 100, duration: 260, fill: 'both' });
+		from.doc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+
+		// The page scrolls along with the sheet instead of jumping.
+		(function follow() {
+			var p = grow.effect.getComputedTiming().progress;
+			window.scrollTo({ top: p === null ? y1 : y0 + (y1 - y0) * p, behavior: 'instant' });
+			if (p !== null) { requestAnimationFrame(follow); }
+		})();
 	}
 
 	desk.addEventListener('click', function (e) {

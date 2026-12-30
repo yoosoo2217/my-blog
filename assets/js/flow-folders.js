@@ -20,7 +20,7 @@
 		el('flow-doc-row', this).textContent = title;
 	}
 
-	// Plays the document, then calls done(rect of the open document).
+	// Plays the document, then calls done(rect of the open document, with the element itself as .doc).
 	// done() may return false when the page is being left: the document then stays on screen.
 	window.openFlowFolder = function (folder, done) {
 		var icon = folder.querySelector('.flow-icon');
@@ -68,31 +68,37 @@
 			{ opacity: 1, offset: 0.3 },
 			{ opacity: 1, transform: 'none' }
 		], 0, 260);
-		// 2. the cat climbs up behind it, puts its paws over the edge and leans in
-		play(cat, [{ transform: 'translateY(104%)' }, { transform: 'none' }], 120, 420);
-		play(box, [{ clipPath: 'inset(0 -40px 8px)' }, { clipPath: 'inset(0 -40px 0)' }], 330, 80, 'linear');
-		play(box, [{ transform: 'none' }, { transform: 'scale(1.22) rotate(-3deg)' }], 440, 320, 'cubic-bezier(0.45, 0, 0.3, 1)');
-		// 3. one paw reaches out and swats down
+		// 2. the cat climbs up behind it, puts its paws over the edge, leans in for the swat and sits back
+		play(cat, [{ transform: 'translateY(104%)' }, { transform: 'none' }], 120, 480, 'cubic-bezier(0.3, 0, 0.2, 1)');
+		play(box, [{ clipPath: 'inset(0 -40px 8px)' }, { clipPath: 'inset(0 -40px 0)' }], 400, 100, 'linear');
+		play(box, [
+			{ transform: 'none', easing: 'cubic-bezier(0.45, 0, 0.3, 1)' },
+			{ transform: 'scale(1.22) rotate(-4deg)', offset: 0.45, easing: 'cubic-bezier(0.45, 0, 0.4, 1)' },
+			{ transform: 'scale(1.22)' }
+		], 480, 800, 'linear');
+		// 3. one paw reaches out, swats down and goes back to the edge
 		play(paw, [
-			{ opacity: 0, transform: 'translate(6px, 4px) scale(0.55)' },
-			{ opacity: 1, offset: 0.12 },
-			{ opacity: 1, transform: 'translate(-6px, -16px) scale(1) rotate(8deg)', offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
-			{ opacity: 1, transform: 'translate(-2px, 16px) scale(1.12) rotate(-6deg)' }
-		], 500, 330, 'linear');
+			{ opacity: 0, transform: 'translate(2px, 0) scale(0.66)' },
+			{ opacity: 1, offset: 0.08, easing: 'cubic-bezier(0.3, 0, 0.4, 1)' },
+			{ opacity: 1, transform: 'translate(-4px, -10px) scale(0.95) rotate(8deg)', offset: 0.33, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+			{ opacity: 1, transform: 'translate(0, 18px) scale(1.05) rotate(-6deg)', offset: 0.52, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+			{ opacity: 1, transform: 'translate(-6px, 0) scale(0.7)', offset: 0.9 },
+			{ opacity: 0, transform: 'translate(-6px, 0) scale(0.7)' }
+		], 520, 680, 'linear');
 		// 4. the document unfolds
-		play(page1, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 790, 230, 'cubic-bezier(0.3, 0, 0.3, 1)');
-		var last = play(page2, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 930, 240);
+		play(page1, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 840, 280, 'cubic-bezier(0.3, 0, 0.3, 1)');
+		var last = play(page2, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 1000, 300);
 
 		function reset() {
-			doc.remove();
+			if (doc.parentNode === document.body) { doc.remove(); } // else done() took it over
 			folder.classList.remove('is-opening');
 			busy = false;
 		}
-		last.effect.updateTiming({ endDelay: 350 }); // a moment to read it
+		last.effect.updateTiming({ endDelay: 180 });
 		last.onfinish = function () {
 			// Back button: the page may be restored exactly as it was left.
 			window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
-			if (done({ left: left, top: top, width: CARD.w, height: CARD.open }) !== false) { reset(); }
+			if (done({ left: left, top: top, width: CARD.w, height: CARD.open, doc: doc }) !== false) { reset(); }
 		};
 	};
 

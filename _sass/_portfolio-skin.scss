@@ -918,6 +918,38 @@ nav.flow-folders {
 .flow-zoom-doc {
 	background: $pf-paper;
 	box-shadow: 8px 8px 0 $pf-shadow;
+
+	.flow-doc {
+		position: absolute;
+		left: calc(50% - 130px) !important;
+		top: -2px !important;
+
+		img { visibility: hidden; } // the sheet has its own cat
+	}
+	.flow-doc-card,
+	.flow-doc-page {
+		border-right-color: transparent;
+		border-left-color: transparent;
+	}
+}
+.flow-zoom-text {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	overflow: hidden;
+
+	.flow-win {
+		margin: -2px;
+		border-color: transparent;
+		box-shadow: none;
+	}
+}
+.flow-desk {
+	position: relative;
+
+	.flow-zoom { position: absolute; }
 }
 .flow-desk.is-ready .flow-folders {
 	margin-bottom: 136px; // room for the cat above the window
@@ -930,40 +962,31 @@ nav.flow-folders {
 .flow-zoom-doc::before {
 	content: "";
 	position: absolute;
-	left: calc(50% - 75px);
+	left: calc(50% - 92px);
 	bottom: calc(100% - 5px);
 	z-index: 1;
-	width: 150px;
-	height: 104px;
-	background: url("../img/cat-paws.webp") center / contain no-repeat;
-	transform: scale(1.22) rotate(-3deg);
-	transform-origin: 50% 95%;
+	width: 183px;
+	height: 127px;
+	background: url("../img/cat-paws.webp") 50% 0 / 183px 127px no-repeat;
+	transform-origin: 50% 100%;
 	pointer-events: none;
 }
-.flow-desk.is-ready .flow-win[id]::after,
-.flow-zoom-doc::after {
-	content: "";
-	position: absolute;
-	left: calc(50% - 85px);
-	top: -10px;
-	z-index: 2;
-	width: 66px;
-	height: 48px;
-	background: url("../img/cat-paw.webp") center / contain no-repeat;
-	transform: scale(1.12) rotate(-6deg);
-	pointer-events: none;
+.flow-desk.is-ready .flow-win[id]::before {
+	animation: flow-cat-breathe 3.6s 1s ease-in-out infinite;
+	transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-// It lets go of the window while it fetches the next document
-.flow-desk:has(.is-opening) .flow-win[id]::before,
-.flow-desk:has(.is-opening) .flow-win[id]::after {
-	visibility: hidden;
+@keyframes flow-cat-breathe {
+	50% { transform: scale(1.012, 1.03); }
 }
-// Narrow screens: to the right and without the reaching paw, clear of the window's title
+// It ducks behind the window to fetch the next document
+.flow-desk.is-ready:has(.is-opening) .flow-win[id]::before {
+	height: 0;
+	transition: height 0.22s cubic-bezier(0.4, 0, 0.8, 0.6);
+}
+// Narrow screens: to the right, clear of the window's title
 @media (max-width: 640px) {
 	.flow-desk.is-ready .flow-win[id]::before,
-	.flow-zoom-doc::before { left: calc(100% - 170px); }
-	.flow-desk.is-ready .flow-win[id]::after,
-	.flow-zoom-doc::after { display: none; }
+	.flow-zoom-doc::before { left: calc(100% - 187px); }
 	.flow-doc .flow-doc-box { left: 90px; }
 	.flow-doc .flow-doc-paw { left: 82px; }
 }
@@ -1058,7 +1081,7 @@ nav.flow-folders {
 	z-index: 2;
 	width: 150px;
 	height: 104px;
-	transform-origin: 50% 95%;
+	transform-origin: 50% 100%;
 }
 .flow-doc .flow-doc-cat {
 	display: block;
@@ -1076,6 +1099,9 @@ nav.flow-folders {
 @media (prefers-reduced-motion: reduce) {
 	.flow-folders .flow-icon i::before {
 		transition: none !important;
+	}
+	.flow-desk.is-ready .flow-win[id]::before {
+		animation: none;
 	}
 }
 
