@@ -991,7 +991,7 @@ nav.flow-folders {
 	.flow-doc .flow-doc-paw { left: 82px; }
 }
 
-// The document a clicked folder hands over: card, two folded pages, the cat and its reaching paw
+// The document a clicked folder hands over: card, two pages, the cat and its reaching paw
 .flow-doc {
 	position: fixed;
 	z-index: 60;
@@ -1036,13 +1036,21 @@ nav.flow-folders {
 	font: 600 14px/1.3 $pf-font-display;
 	word-break: keep-all;
 }
-.flow-doc-page {
+// Starts at the card's lower edge: the paper and its lines fall out from behind the card
+.flow-doc-slot {
+	position: absolute;
 	top: 105px;
+	left: 0;
+	width: 260px;
+	height: 229px;
+	overflow: hidden;
+}
+.flow-doc-page {
+	top: 0;
 	height: 116px;
 	padding: 10px 16px;
 	color: $pf-ink;
 	font: 600 12px/22px $pf-font-display;
-	transform-origin: 50% 0;
 
 	.flow-doc-page {
 		left: -3px;

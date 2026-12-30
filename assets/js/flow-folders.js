@@ -1,5 +1,5 @@
 // Study folders: on click a document comes out of the folder, the cat climbs up behind it,
-// reaches over and swats it open. Styles: .flow-doc in _portfolio-skin.scss.
+// presses a paw on it, and when the paw lifts the post titles drop out. Styles: .flow-doc in _portfolio-skin.scss.
 // Hover, focus and "one cat at a time" are plain CSS.
 (function () {
 	var script = document.currentScript;
@@ -42,7 +42,7 @@
 		var card = el('flow-doc-card', doc);
 		el('flow-doc-no', card, 'b').textContent = folder.querySelector('.flow-icon b').textContent;
 		el('flow-doc-name', card).textContent = folder.querySelector('.flow-folder-name').textContent;
-		var page1 = el('flow-doc-page', doc);
+		var page1 = el('flow-doc-page', el('flow-doc-slot', doc));
 		el('flow-doc-q', page1, 'b').textContent = folder.dataset.q;
 		var titles = folder.dataset.posts.split('||');
 		titles.slice(0, 3).forEach(addRow, page1);
@@ -68,7 +68,7 @@
 			{ opacity: 1, offset: 0.3 },
 			{ opacity: 1, transform: 'none' }
 		], 0, 260);
-		// 2. the cat climbs up behind it, puts its paws over the edge, leans in for the swat and sits back
+		// 2. the cat climbs up behind it, puts its paws over the edge, leans in and sits back
 		play(cat, [{ transform: 'translateY(104%)' }, { transform: 'none' }], 120, 480, 'cubic-bezier(0.3, 0, 0.2, 1)');
 		play(box, [{ clipPath: 'inset(0 -40px 8px)' }, { clipPath: 'inset(0 -40px 0)' }], 400, 100, 'linear');
 		play(box, [
@@ -76,25 +76,40 @@
 			{ transform: 'scale(1.22) rotate(-4deg)', offset: 0.45, easing: 'cubic-bezier(0.45, 0, 0.4, 1)' },
 			{ transform: 'scale(1.22)' }
 		], 480, 800, 'linear');
-		// 3. one paw reaches out, swats down and goes back to the edge
+		// 3. one paw presses on the document, lifts at 760ms and goes back to the edge
 		play(paw, [
 			{ opacity: 0, transform: 'translate(2px, 0) scale(0.66)' },
-			{ opacity: 1, offset: 0.08, easing: 'cubic-bezier(0.3, 0, 0.4, 1)' },
-			{ opacity: 1, transform: 'translate(-4px, -10px) scale(0.95) rotate(8deg)', offset: 0.33, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
-			{ opacity: 1, transform: 'translate(0, 18px) scale(1.05) rotate(-6deg)', offset: 0.52, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
-			{ opacity: 1, transform: 'translate(-6px, 0) scale(0.7)', offset: 0.9 },
+			{ opacity: 1, offset: 0.06, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+			{ opacity: 1, transform: 'translate(0, 16px) scale(1) rotate(-4deg)', offset: 0.24 },
+			{ opacity: 1, transform: 'translate(0, 16px) scale(1) rotate(-4deg)', offset: 0.3, easing: 'cubic-bezier(0.2, 0, 0.2, 1)' },
+			{ opacity: 1, transform: 'translate(-6px, -18px) scale(1) rotate(10deg)', offset: 0.5 },
+			{ opacity: 1, transform: 'translate(-6px, -18px) scale(1) rotate(10deg)', offset: 0.66, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+			{ opacity: 1, transform: 'translate(-6px, 0) scale(0.7)', offset: 0.94 },
 			{ opacity: 0, transform: 'translate(-6px, 0) scale(0.7)' }
-		], 520, 680, 'linear');
-		// 4. the document unfolds
-		play(page1, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 840, 280, 'cubic-bezier(0.3, 0, 0.3, 1)');
-		var last = play(page2, [{ visibility: 'hidden', transform: 'perspective(600px) rotateX(-92deg)' }, { visibility: 'visible', transform: 'perspective(600px) rotateX(0)' }], 1000, 300);
+		], 520, 800, 'linear');
+		// 4. nothing holds the paper any more: it falls out, then its lines, the lowest first
+		function drop(node, from, tilt, delay, ms) {
+			var fall = 'cubic-bezier(0.5, 0, 0.9, 0.6)';
+			return play(node, [
+				{ visibility: 'hidden', transform: 'translateY(' + -from + 'px) rotate(' + tilt + 'deg)', easing: fall },
+				{ visibility: 'visible', transform: 'rotate(' + tilt / 2 + 'deg)', offset: 0.6, easing: 'cubic-bezier(0.1, 0.4, 0.5, 1)' },
+				{ visibility: 'visible', transform: 'translateY(-5px)', offset: 0.78, easing: fall },
+				{ visibility: 'visible', transform: 'none' }
+			], delay, ms, 'linear');
+		}
+		drop(page1, CARD.open - 105, 0, 770, 340);
+		var last;
+		Array.prototype.slice.call(page1.querySelectorAll('.flow-doc-q, .flow-doc-row, .flow-doc-more')).reverse().forEach(function (row, n) {
+			var y = row.offsetTop + (row.parentNode === page2 ? page2.offsetTop : 0);
+			last = drop(row, y + 24, n % 2 ? 3 : -3, 940 + n * 45, 360);
+		});
 
 		function reset() {
 			if (doc.parentNode === document.body) { doc.remove(); } // else done() took it over
 			folder.classList.remove('is-opening');
 			busy = false;
 		}
-		last.effect.updateTiming({ endDelay: 180 });
+		last.effect.updateTiming({ endDelay: 260 }); // a moment to read it
 		last.onfinish = function () {
 			// Back button: the page may be restored exactly as it was left.
 			window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); } }, { once: true });
