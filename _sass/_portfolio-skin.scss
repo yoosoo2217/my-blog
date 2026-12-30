@@ -864,35 +864,48 @@ body {
 	height: auto;
 }
 
-// Home: a cat hides in every study folder and holds on to the front when out.
-// Only the background moves: the box ends at the front's edge and cuts off the rest.
-// It pops out on hover or focus, in place of the sheet of paper.
-.is-home .flow-folders {
-	row-gap: 42px;
+// Study folders (home and Study Flow): a cat hides in each one and holds on to the front when out.
+// The sheet (i) becomes a clear box that ends at the front's edge and cuts off the rest of the cat.
+nav.flow-folders {
+	row-gap: 44px; // room for the ears
 }
-.is-home .flow-icon {
-	isolation: isolate;
-}
-.is-home .flow-icon i {
-	display: none;
-}
-.is-home .flow-icon::after {
-	content: "";
-	position: absolute;
-	left: 0;
+.flow-folders .flow-icon i {
+	left: -6px;
+	right: auto;
+	top: auto;
 	bottom: 37.5px;
 	z-index: 2;
-	width: 72px;
-	height: 60px; // cat 50px + 10px headroom for the bounce
-	background: url("../img/cat-paws.webp") 0 60px / 72px 50px no-repeat;
-	transition: background-position 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+	width: 84px;
+	height: 60px;
+	border: 0;
+	background: none;
+	overflow: hidden;
+	transform: none !important;
+	pointer-events: none;
 }
-.is-home .flow-folder:hover .flow-icon::after,
-.is-home .flow-folder:focus-visible .flow-icon::after {
-	background-position: 0 10px;
+.flow-folders .flow-icon i::before {
+	content: "";
+	position: absolute;
+	left: 6px;
+	bottom: 0;
+	width: 72px;
+	height: 50px;
+	background: url("../img/cat-paws.webp") center / contain no-repeat;
+	transform: translateY(104%) rotate(-7deg);
+	transform-origin: 50% 100%;
+	transition: transform 0.3s cubic-bezier(0.45, 0, 0.7, 0.6); // ducks back in
+}
+.flow-folders .flow-folder:hover .flow-icon i::before,
+.flow-folders .flow-folder:focus-visible .flow-icon i::before,
+.flow-folders .flow-folder[aria-current] .flow-icon i::before {
+	transform: none;
+	transition-duration: 0.65s;
+	transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1); // browsers without linear()
+	// eyes first, a short look around, then it pulls itself up and settles
+	transition-timing-function: linear(0, 0.164, 0.301, 0.411, 0.497, 0.559, 0.598, 0.617, 0.62, 0.651, 0.733, 0.823, 0.899, 0.954, 0.989, 1.007, 1.014, 1.014, 1.012, 1.008, 1.005, 1.003, 1.001, 1, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-	.is-home .flow-icon::after {
-		transition: none;
+	.flow-folders .flow-icon i::before {
+		transition: none !important;
 	}
 }
