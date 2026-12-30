@@ -6,6 +6,7 @@
 	var folders = Array.prototype.slice.call(desk.querySelectorAll('.flow-folder'));
 	var wins = Array.prototype.slice.call(desk.querySelectorAll('.flow-win[id]'));
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !desk.animate;
+	var PER_PAGE = 7;
 	var current = -1;
 	var moving = false;
 
@@ -24,9 +25,27 @@
 		win.style.top = top + 'px';
 	}
 
+	// Shows page n of a document's posts. Same pager as the archive pages (_layouts/tag.html).
+	function turn(win, n) {
+		var rows = win.querySelectorAll('.flow-posts li'), pager = win.querySelector('.tag-pager');
+		var pages = Math.ceil(rows.length / PER_PAGE);
+		if (pages < 2) { return; }
+		Array.prototype.forEach.call(rows, function (row, k) { row.hidden = Math.floor(k / PER_PAGE) !== n - 1; });
+		var html = '<button type="button" data-p="' + (n - 1) + '"' + (n === 1 ? ' disabled' : '') + ' aria-label="이전 페이지">◀</button>';
+		for (var p = 1; p <= pages; p++) {
+			html += '<button type="button" data-p="' + p + '"' + (p === n ? ' aria-current="page"' : '') + '>' + p + '</button>';
+		}
+		pager.innerHTML = html + '<button type="button" data-p="' + (n + 1) + '"' + (n === pages ? ' disabled' : '') + ' aria-label="다음 페이지">▶</button>';
+	}
+
 	function show(i) {
 		current = i;
 		wins[i].classList.add('is-open');
+		turn(wins[i], 1);
+		// A shorter last page must not move the pager.
+		var list = wins[i].querySelector('.flow-posts');
+		list.style.minHeight = '';
+		list.style.minHeight = list.offsetHeight + 'px';
 		folders[i].setAttribute('aria-current', 'true');
 		place();
 		var fits = wins[i].offsetHeight <= window.innerHeight * 0.7;
@@ -113,6 +132,18 @@
 
 	wins.forEach(function (win) {
 		win.classList.add('flow-held');
+		if (win.querySelectorAll('.flow-posts li').length > PER_PAGE) {
+			var pager = document.createElement('nav');
+			pager.className = 'tag-pager';
+			pager.setAttribute('aria-label', '글 목록 페이지');
+			pager.addEventListener('click', function (e) {
+				var b = e.target.closest('button');
+				if (!b) { return; }
+				turn(win, +b.getAttribute('data-p'));
+				pager.querySelector('[aria-current]').focus({ preventScroll: true });
+			});
+			win.querySelector('.flow-win-body').appendChild(pager);
+		}
 		var cat = document.createElement('button');
 		cat.type = 'button';
 		cat.className = 'flow-win-cat';

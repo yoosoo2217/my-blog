@@ -956,7 +956,9 @@ nav.flow-folders {
 	.flow-win-q { margin: 0 0 6px !important; font-size: 17px !important; }
 	.flow-posts { columns: 1; }
 	.flow-posts li { padding: 4px 0 !important; border-top: 1px solid $pf-line; font-size: 15px !important; }
-	.flow-posts li span { display: none; }
+	.flow-posts li span,
+	.flow-posts li[hidden] { display: none; }
+	.tag-pager { margin: 12px auto 2px; }
 	.flow-win-foot { padding: 10px 22px; }
 }
 .flow-zoom-doc {
