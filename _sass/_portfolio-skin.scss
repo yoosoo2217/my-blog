@@ -891,18 +891,28 @@ nav.flow-folders {
 	width: 72px;
 	height: 50px;
 	background: url("../img/cat-paws.webp") center / contain no-repeat;
-	transform: translateY(104%) rotate(-7deg);
+	transform: translateY(104%) rotate(-6deg);
 	transform-origin: 50% 100%;
-	transition: transform 0.3s cubic-bezier(0.45, 0, 0.7, 0.6); // ducks back in
+	will-change: transform;
+	transition: transform 0.16s cubic-bezier(0.3, 0, 0.6, 1); // ducks back in
 }
+// The delay lets the previous cat hide first, so only one is out at a time.
 .flow-folders .flow-folder:hover .flow-icon i::before,
 .flow-folders .flow-folder:focus-visible .flow-icon i::before,
-.flow-folders .flow-folder[aria-current] .flow-icon i::before {
+.flow-folders .flow-folder[aria-current] .flow-icon i::before,
+.flow-folders .flow-folder.is-opening .flow-icon i::before {
 	transform: none;
-	transition-duration: 0.65s;
-	transition-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1); // browsers without linear()
-	// eyes first, a short look around, then it pulls itself up and settles
-	transition-timing-function: linear(0, 0.164, 0.301, 0.411, 0.497, 0.559, 0.598, 0.617, 0.62, 0.651, 0.733, 0.823, 0.899, 0.954, 0.989, 1.007, 1.014, 1.014, 1.012, 1.008, 1.005, 1.003, 1.001, 1, 1);
+	transition: transform 0.45s 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+// One cat at a time: the hovered folder wins, then the focused one, then the open one.
+.flow-folders:has(.flow-folder:hover) .flow-folder:not(:hover) .flow-icon i::before,
+.flow-folders:has(.flow-folder:focus-visible):not(:has(.flow-folder:hover)) .flow-folder:not(:focus-visible) .flow-icon i::before {
+	transform: translateY(104%) rotate(-6deg);
+	transition: transform 0.16s cubic-bezier(0.3, 0, 0.6, 1);
+}
+// Pushed open on click (assets/js/flow-folders.js)
+.flow-folders .flow-icon b {
+	transform-origin: 50% 100%;
 }
 @media (prefers-reduced-motion: reduce) {
 	.flow-folders .flow-icon i::before {

@@ -39,8 +39,11 @@
 		var i = link ? indexOf(link.getAttribute('href')) : -1;
 		if (i < 0) { return; }
 		e.preventDefault();
-		history.replaceState(null, '', link.getAttribute('href'));
-		open(i);
+		function go() {
+			history.replaceState(null, '', link.getAttribute('href'));
+			open(i);
+		}
+		if (link.classList.contains('flow-folder')) { window.openFlowFolder(link, go); } else { go(); }
 	});
 
 	desk.classList.add('is-ready');

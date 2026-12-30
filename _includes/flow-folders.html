@@ -4,3 +4,4 @@
   <a class="flow-folder" href="{{ include.base }}#stage-{{ forloop.index }}"><span class="flow-icon"><i></i><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b></span><span class="flow-folder-name">{{ stage.name }}</span><span class="flow-folder-count">{{ stage.posts | size }}편</span></a>
 {% endfor %}
 </nav>
+<script src="{{ site.baseurl }}/assets/js/flow-folders.js"></script>
