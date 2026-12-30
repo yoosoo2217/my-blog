@@ -865,16 +865,16 @@ body {
 }
 
 // Home: a cat hides in every study folder and holds on to the front when out.
-// The clip moves with the cat, so it is only ever visible above the front's edge.
-// It pops out on hover or focus; the last folder's cat pops out on load and stays.
+// Only the background moves: the box ends at the front's edge and cuts off the rest.
+// It pops out on hover or focus, in place of the sheet of paper.
 .is-home .flow-folders {
 	row-gap: 42px;
 }
 .is-home .flow-icon {
 	isolation: isolate;
 }
-.is-home .flow-icon b {
-	z-index: 1;
+.is-home .flow-icon i {
+	display: none;
 }
 .is-home .flow-icon::after {
 	content: "";
@@ -883,27 +883,16 @@ body {
 	bottom: 37.5px;
 	z-index: 2;
 	width: 72px;
-	height: 50px;
-	background: url("../img/cat-paws.webp") center / contain no-repeat;
-	transform: translateY(100%);
-	clip-path: inset(0 0 100% 0);
-	transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), clip-path 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+	height: 60px; // cat 50px + 10px headroom for the bounce
+	background: url("../img/cat-paws.webp") 0 60px / 72px 50px no-repeat;
+	transition: background-position 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .is-home .flow-folder:hover .flow-icon::after,
-.is-home .flow-folder:focus-visible .flow-icon::after,
-.is-home .flow-folder:last-child .flow-icon::after {
-	transform: none;
-	clip-path: inset(0);
-}
-.is-home .flow-folder:last-child .flow-icon::after {
-	animation: folder-cat-pop 0.5s 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
-}
-@keyframes folder-cat-pop {
-	from { transform: translateY(100%); clip-path: inset(0 0 100% 0); }
+.is-home .flow-folder:focus-visible .flow-icon::after {
+	background-position: 0 10px;
 }
 @media (prefers-reduced-motion: reduce) {
 	.is-home .flow-icon::after {
 		transition: none;
-		animation: none !important;
 	}
 }
