@@ -31,10 +31,14 @@
 		box.className = from ? 'flow-zoom flow-zoom-doc' : 'flow-zoom';
 		document.body.appendChild(box);
 		function rect(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
-		var start = rect(a), end = rect(b);
-		if (from) { end.opacity = 0; } // the sheet fades into the window
-		box.animate([start, end], { duration: 260, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
-		win.animate([{ opacity: 0 }, { opacity: 0, offset: from ? 0.3 : 0.99 }, { opacity: 1 }], { duration: 260 });
+		var ms = from ? 380 : 260;
+		box.animate([rect(a), rect(b)], { duration: ms, easing: from ? 'cubic-bezier(0.4, 0, 0.2, 1)' : 'steps(9, end)' }).onfinish = function () { box.remove(); };
+		win.animate([{ opacity: 0 }, { opacity: 0, offset: 0.99 }, { opacity: 1 }], { duration: ms });
+		if (!from) { return; }
+		// The sheet is replaced by the window, then the text appears on it.
+		Array.prototype.forEach.call(win.children, function (part) {
+			part.animate([{ opacity: 0 }, { opacity: 1 }], { delay: ms, duration: 220, fill: 'backwards' });
+		});
 	}
 
 	desk.addEventListener('click', function (e) {

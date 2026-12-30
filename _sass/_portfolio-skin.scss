@@ -898,12 +898,11 @@ nav.flow-folders {
 }
 // The delay lets the previous cat hide first, so only one is out at a time.
 .flow-folders .flow-folder:hover .flow-icon i::before,
-.flow-folders .flow-folder:focus-visible .flow-icon i::before,
-.flow-folders .flow-folder[aria-current] .flow-icon i::before {
+.flow-folders .flow-folder:focus-visible .flow-icon i::before {
 	transform: none;
 	transition: transform 0.45s 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
-// One cat at a time: the hovered folder wins, then the focused one, then the open one.
+// One cat at a time: the hovered folder wins over the focused one.
 .flow-folders:has(.flow-folder:hover) .flow-folder:not(:hover) .flow-icon i::before,
 .flow-folders:has(.flow-folder:focus-visible):not(:has(.flow-folder:hover)) .flow-folder:not(:focus-visible) .flow-icon i::before {
 	transform: translateY(104%) rotate(-6deg);
@@ -914,9 +913,59 @@ nav.flow-folders {
 	visibility: hidden;
 }
 
-// It grows into the window as a sheet of paper, not an outline
+// The document grows into the window (.flow-zoom-doc is the sheet in between) and the cat keeps holding it.
+// Same pose as the end of the animation in flow-folders.js, so the cat does not jump.
 .flow-zoom-doc {
 	background: $pf-paper;
+	box-shadow: 8px 8px 0 $pf-shadow;
+}
+.flow-desk.is-ready .flow-folders {
+	margin-bottom: 136px; // room for the cat above the window
+}
+.flow-desk .flow-win[id] {
+	position: relative;
+	scroll-margin-top: 150px;
+}
+.flow-desk.is-ready .flow-win[id]::before,
+.flow-zoom-doc::before {
+	content: "";
+	position: absolute;
+	left: calc(50% - 75px);
+	bottom: calc(100% - 5px);
+	z-index: 1;
+	width: 150px;
+	height: 104px;
+	background: url("../img/cat-paws.webp") center / contain no-repeat;
+	transform: scale(1.22) rotate(-3deg);
+	transform-origin: 50% 95%;
+	pointer-events: none;
+}
+.flow-desk.is-ready .flow-win[id]::after,
+.flow-zoom-doc::after {
+	content: "";
+	position: absolute;
+	left: calc(50% - 85px);
+	top: -10px;
+	z-index: 2;
+	width: 66px;
+	height: 48px;
+	background: url("../img/cat-paw.webp") center / contain no-repeat;
+	transform: scale(1.12) rotate(-6deg);
+	pointer-events: none;
+}
+// It lets go of the window while it fetches the next document
+.flow-desk:has(.is-opening) .flow-win[id]::before,
+.flow-desk:has(.is-opening) .flow-win[id]::after {
+	visibility: hidden;
+}
+// Narrow screens: to the right and without the reaching paw, clear of the window's title
+@media (max-width: 640px) {
+	.flow-desk.is-ready .flow-win[id]::before,
+	.flow-zoom-doc::before { left: calc(100% - 170px); }
+	.flow-desk.is-ready .flow-win[id]::after,
+	.flow-zoom-doc::after { display: none; }
+	.flow-doc .flow-doc-box { left: 90px; }
+	.flow-doc .flow-doc-paw { left: 82px; }
 }
 
 // The document a clicked folder hands over: card, two folded pages, the cat and its reaching paw
