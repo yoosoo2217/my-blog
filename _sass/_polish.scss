@@ -2043,62 +2043,10 @@ ul.win95-postbar > li {
 	border-color: $line !important;
 }
 
-// Quiz cats: one on the header line, one that walks along the progress bar, one on the result box.
-// They only use empty space and take no clicks.
+// Quiz layout
 .quiz-head {
-	position: relative;
 	box-sizing: border-box;
 	margin: 0 auto 26px !important; // same left edge as .quiz
-	padding-right: 150px;
-}
-
-.content .post_content .quiz-head-cat {
-	position: absolute;
-	right: 14px;
-	bottom: -6px; // paws hang over the line
-	width: 118px;
-	height: auto;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	box-shadow: none;
-	background: none;
-	pointer-events: none;
-}
-
-.quiz-walk-cat,
-.quiz-home-cat {
-	position: absolute;
-	overflow: hidden;
-	pointer-events: none;
-
-	&::before {
-		content: "";
-		display: block;
-		height: 100%;
-		background: url("../img/cat-paws.webp") center bottom / contain no-repeat;
-		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-}
-
-.quiz .quiz-walk {
-	position: relative;
-	padding-top: 40px;
-}
-
-.quiz-walk-cat {
-	top: 0;
-	z-index: 1;
-	width: 60px;
-	height: 43px;
-	transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-
-	&.is-duck::before { transform: translateY(48%); } // only the ears and eyes stay out
-	&.is-hop { animation: quiz-cat-hop 0.3s 2 ease-out; }
-}
-
-@keyframes quiz-cat-hop {
-	50% { transform: translateY(-9px); }
 }
 
 .quiz .quiz-progress {
@@ -2133,8 +2081,7 @@ ul.win95-postbar > li {
 .quiz .quiz-choices { gap: 8px; }
 
 .quiz .quiz-choice {
-	position: relative;
-	padding: 12px 58px 12px 14px; // right: room for the paw stamp
+	padding: 12px 14px;
 	word-break: keep-all;
 
 	&:hover:not(:disabled) code,
@@ -2142,22 +2089,6 @@ ul.win95-postbar > li {
 		border-color: #666666;
 		background: #222222;
 	}
-
-	&.is-stamped::after {
-		content: "";
-		position: absolute;
-		right: 12px;
-		top: calc(50% - 14px);
-		width: 38px;
-		height: 28px;
-		background: url("../img/cat-paw.webp") center / contain no-repeat;
-		transform: rotate(-12deg);
-		animation: quiz-stamp 0.28s cubic-bezier(0.5, 0, 0.9, 0.6);
-	}
-}
-
-@keyframes quiz-stamp {
-	from { opacity: 0; transform: rotate(8deg) scale(2.4); }
 }
 
 .quiz .quiz-feedback {
@@ -2170,13 +2101,6 @@ ul.win95-postbar > li {
 	word-break: keep-all;
 
 	&.is-wrong { border-left-color: $ink; }
-}
-
-.quiz-say {
-	margin-left: 10px;
-	font-size: 12.5px;
-	font-weight: 500;
-	color: $mute;
 }
 
 .quiz .quiz-actions {
@@ -2212,21 +2136,9 @@ ul.win95-postbar > li {
 }
 
 .quiz .quiz-score-box {
-	position: relative;
-	margin: 78px 0 22px;
+	margin: 0 0 22px;
 	padding: 20px 22px 18px;
 	border: 2px solid $ink;
-
-	&::before {
-		content: "";
-		position: absolute;
-		right: 24px;
-		bottom: calc(100% - 5px);
-		width: 124px;
-		height: 86px;
-		background: url("../img/cat-paws.webp") center bottom / contain no-repeat;
-		pointer-events: none;
-	}
 }
 
 .quiz .quiz-score { font-size: 34px; }
@@ -2250,44 +2162,13 @@ ul.win95-postbar > li {
 	}
 }
 
-// Home card: the cat waits behind the lower edge and stands up on hover
-.home-row .quiz-home {
-	position: relative;
-	padding-right: 116px;
-}
-
-.quiz-home-cat {
-	right: 16px;
-	bottom: 0;
-	width: 84px;
-	height: 60px;
-
-	&::before { transform: translateY(34%); }
-}
-
-.quiz-home:hover .quiz-home-cat::before,
-.quiz-home:focus-within .quiz-home-cat::before { transform: none; }
-
 @media (max-width: 640px) {
-	.quiz-head { padding-right: 88px; }
-	.content .post_content .quiz-head-cat { right: 0; width: 80px; bottom: -4px; }
 	.quiz .quiz-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.quiz-say { display: block; margin: 2px 0 0; }
-	.quiz .quiz-choice { padding: 11px 50px 11px 10px; }
-}
-
-@media (max-width: 420px) {
-	.home-row .quiz-home { padding-right: 96px !important; }
-	.quiz-home-cat { right: 8px; }
+	.quiz .quiz-choice { padding: 11px 12px 11px 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.quiz-walk-cat,
-	.quiz-walk-cat::before,
-	.quiz-home-cat::before,
 	.quiz .quiz-progress-fill { transition: none; }
-	.quiz-walk-cat.is-hop,
-	.quiz .quiz-choice.is-stamped::after { animation: none; }
 }
 
 .result-list:empty {
