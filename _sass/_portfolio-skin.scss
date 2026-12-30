@@ -921,6 +921,10 @@ nav.flow-folders {
 
 	.flow-zoom { position: absolute; }
 }
+// Lets the cat of a top-row folder reach above the content box
+.content .post_content.is-home {
+	overflow: visible;
+}
 .flow-desk .flow-held {
 	position: absolute;
 	z-index: 40;
